@@ -80,7 +80,8 @@ def pio_run(project, envs):
     if not pio:
         fail("pio not found (PlatformIO)")
     say(f"Building {', '.join(envs)} in {project}")
-    subprocess.run([pio, "run", *sum((["-e", env] for env in envs), [])], cwd=project, check=True)
+    if subprocess.run([pio, "run", *sum((["-e", env] for env in envs), [])], cwd=project).returncode:
+        fail(f"pio run failed in {project}; nothing was published")
 
 
 def check_built_after_commit(repo, paths, image):
