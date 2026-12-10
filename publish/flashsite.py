@@ -32,9 +32,11 @@ CHIP_IDS = {"ESP32": 0, "ESP32-S2": 2, "ESP32-C3": 5, "ESP32-S3": 9, "ESP32-C2":
 BOOTLOADER_OFFSET = {"ESP32": 0x1000, "ESP32-S2": 0x1000, "ESP32-P4": 0x2000}
 APP_DESC_MAGIC = 0xABCD5432
 PART_TYPE_DATA, PART_SUBTYPE_NVS = 1, 0x02
-# The R53 screens' boot clip partition (bootclip.py in the R53 repo): "R5CLIP01", the clip's
-# length and the lettering frames, then the MJPEG. A board with no clip gets 16 bytes of 0xFF.
-CLIP_MAGIC = b"R5CLIP01"
+# The screens' boot clip partition (bootclip.py in each screen project): one or more records of an
+# 8-byte magic, the clip's length (u32) and four lettering bytes, then the MJPEG. "R5CLIP01" is the
+# R53 screens' (one clip), "PWCLIP01" the methanol screen's (one record per clip, back to back).
+# A board with no clip gets 16 bytes of 0xFF.
+CLIP_MAGICS = (b"R5CLIP01", b"PWCLIP01")
 CLIP_EMPTY = b"\xff" * 16
 
 
@@ -332,10 +334,17 @@ def stage_bootclip(built, dest, env, part, rel):
     shutil.copyfile(built / "bootclip.bin", dest / "bootclip.bin")
     clip = (dest / "bootclip.bin").read_bytes()
     if clip != CLIP_EMPTY:
-        if clip[:8] != CLIP_MAGIC or struct.unpack_from("<I", clip, 8)[0] != len(clip) - 16:
-            fail(f"{env}: bootclip.bin has no R5CLIP01 header or its length is wrong")
-        if clip[16:18] != b"\xff\xd8":
-            fail(f"{env}: the boot clip doesn't start with a JPEG frame")
+        # Walk the records: each needs a known magic, a JPEG start, and they must end exactly at the end.
+        at = 0
+        while at < len(clip):
+            if len(clip) - at < 18 or clip[at:at + 8] not in CLIP_MAGICS:
+                fail(f"{env}: bootclip.bin has no clip header at {at}")
+            length = struct.unpack_from("<I", clip, at + 8)[0]
+            if clip[at + 16:at + 18] != b"\xff\xd8":
+                fail(f"{env}: the boot clip at {at} doesn't start with a JPEG frame")
+            at += 16 + length
+        if at != len(clip):
+            fail(f"{env}: bootclip.bin's clip lengths don't add up to its size")
     if len(clip) > size:
         fail(f"{env}: the boot clip is {len(clip)} bytes, its partition {size}")
     return describe(dest / "bootclip.bin", "bootclip", offset, rel("bootclip.bin"))

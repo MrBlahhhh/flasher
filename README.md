@@ -24,6 +24,7 @@ publish/              the publishers (Linux, Python 3)
   publish_r53.py        R53 K-line + CAN board and dash screens
   publish_shiftlight.py a shift light, one car at a time
   publish_pressure.py   the pressure CAN node
+  publish_methanol.py   the F56 methanol controller and its round screen
   prune.py              keep each device's newest build
   check_site.py         check every file the manifest names, and the Bluetooth signatures
   migrate_legacy.py     one-off: what the old site had, copied in unchanged (2026-12-10)
@@ -251,6 +252,18 @@ builds. Marked not yet verified on the car until `--verified`:
 
 ```sh
 python3 ~/work/flasher/publish/publish_pressure.py --notes "What changed, one line"
+```
+
+**The methanol controller** (F56), from PWM_Controller_Canbus (default `~/work/PWM_Controller_Canbus`):
+the Rev E controller (`xiao-s3-ptcan`, the PT-CAN car build) and its round screen (`screen-lcd21`).
+Marked verified, since 0.5.43-ptcan runs on several cars (Matt, 2026-12-10), unless `--unverified`.
+The controller and the shift lights use platform 55.03.37 and the R53 screens 55.03.312-1, and
+building both in one `~/.platformio` swaps the toolchain out from under the other. Give the 55.03.37
+builds their own core dir:
+
+```sh
+PLATFORMIO_CORE_DIR=~/.platformio-methanol python3 ~/work/flasher/publish/publish_methanol.py --notes "..."
+PLATFORMIO_CORE_DIR=~/.platformio-methanol python3 ~/work/flasher/publish/publish_shiftlight.py --car 86 --notes "..."
 ```
 
 **A bench test** from a working tree: `--bench --site /tmp/flasher` (never the live site). No
