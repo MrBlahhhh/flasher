@@ -2,7 +2,8 @@
   "schema": 1,
   "comment": "Every device the flasher knows. Page text and detection live here; builds live in releases.json. A device id is family/model and is also the page's deep link (#shiftlight/86). Edit this file in the flasher repo's site/ folder; the publishers copy it to the site.",
   "tags": {
-    "r53": "MINI R53"
+    "r53": "MINI R53",
+    "f56": "MINI F56"
   },
   "families": [
     {
@@ -67,6 +68,22 @@
       "after": [
         "The node restarts on its own. On the plain build its USB console prints every reading once a second at 115200; on the LCD build that console is on TP19/TP20.",
         "Open the Pressure Node app and connect over Bluetooth to check the readings and set up the channels."
+      ]
+    },
+    {
+      "id": "methanol",
+      "name": "Methanol controller",
+      "pickPrompt": "Which board?",
+      "art": {
+        "kind": "module",
+        "label": "S3",
+        "color": "#0f5c5c"
+      },
+      "versionLabel": "Firmware",
+      "about": "<strong>Methanol controller.</strong> The Rev E pump controller, a Seeed XIAO ESP32-S3 Plus (16 MB flash, 8 MB PSRAM), on the F56's PT-CAN, and its round Waveshare 2.1in screen. Flash each on its own. The controller's USB-C is the screen's USB host, so to flash it hold <strong>BOOT</strong> on the XIAO while you plug it into the computer. Every boot starts disarmed, and an update keeps the saved config, curve and learned pump model.",
+      "after": [
+        "The board restarts on its own, disarmed, as it does on every boot.",
+        "Open the Methanol Controller app, connect, and check the config and curve before you Arm."
       ]
     }
   ],
@@ -571,6 +588,58 @@
       "keepsText": "Its channel setups, CAN ID and bitrate stay as they are.",
       "freshText": "It's restarting on the defaults: CAN at 500 kbit/s from ID 0x520, no channel setups. Set them up from the Pressure Node app.",
       "afterText": "From now on J3 belongs to the screen: to flash it again, hold BOOT while you plug it into the computer, or use TP19/TP20."
+    },
+    "methanol/controller": {
+      "family": "methanol",
+      "series": "methanol",
+      "source": "PWM_Controller_Canbus",
+      "env": "xiao-s3-ptcan",
+      "name": "Methanol controller, Rev E (F56 PT-CAN)",
+      "short": "Rev E controller",
+      "module": "Seeed XIAO ESP32-S3 Plus",
+      "chip": "ESP32-S3",
+      "flashMB": 16,
+      "psramMB": 8,
+      "spec": "ESP32-S3 · 16 MB flash · 8 MB PSRAM",
+      "blurb": "The car build: RPM and boost from the F56's PT-CAN, DME reads, the shift-light strip and the round screen on its USB-C.",
+      "art": {
+        "kind": "module",
+        "label": "S3",
+        "color": "#0f5c5c"
+      },
+      "updateGroup": "methanol/controller",
+      "tags": [
+        "f56"
+      ],
+      "ledText": "it starts disarmed; the Methanol Controller app finds it over Bluetooth",
+      "keepsText": "Its saved config, curve, learned pump model and fault log stay as they are.",
+      "freshText": "It's restarting on the defaults with no config or pump model. Set it up from the Methanol Controller app and learn the pump before you Arm.",
+      "afterText": "Its USB-C belongs to the screen: to flash it again, hold BOOT on the XIAO while you plug it into the computer."
+    },
+    "methanol/screen-lcd21": {
+      "family": "methanol",
+      "series": "methanol",
+      "source": "PWM_Controller_Canbus",
+      "env": "screen-lcd21",
+      "name": "Methanol screen, Waveshare 2.1in round LCD",
+      "short": "2.1in round screen",
+      "module": "Waveshare ESP32-S3-Touch-LCD-2.1",
+      "chip": "ESP32-S3",
+      "flashMB": 16,
+      "psramMB": 8,
+      "spec": "ESP32-S3 · 16 MB flash · 8 MB PSRAM",
+      "blurb": "The round 2.1in or 2.1B LCD, wired to the controller's USB-C. Either of its USB-C ports flashes it. Not the R53 dash screen build: same hardware, different firmware.",
+      "art": {
+        "kind": "screen",
+        "shape": "round"
+      },
+      "updateGroup": "methanol/screen-lcd21",
+      "tags": [
+        "f56"
+      ],
+      "ledText": "the screen plays its boot clip and waits for the controller",
+      "keepsText": "Its brightness, night hours, boot clip choice and page stay as they are.",
+      "freshText": "It plays the boot clip, then waits for the controller's link."
     }
   }
 }
