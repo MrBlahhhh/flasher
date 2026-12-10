@@ -1,0 +1,576 @@
+{
+  "schema": 1,
+  "comment": "Every device the flasher knows. Page text and detection live here; builds live in releases.json. A device id is family/model and is also the page's deep link (#shiftlight/86). Edit this file in the flasher repo's site/ folder; the publishers copy it to the site.",
+  "tags": {
+    "r53": "MINI R53"
+  },
+  "families": [
+    {
+      "id": "shiftlight",
+      "name": "Shift light",
+      "pickPrompt": "Which car?",
+      "art": {
+        "kind": "strip"
+      },
+      "about": "<strong>Shift light.</strong> The 54 &times; 58 mm board with an ESP32-C3 SuperMini soldered in the middle, USB-C at the top. Every car has the same board and a build of its own that a fresh install starts as. Plug the cable into the SuperMini; a bare SuperMini on the bench takes the same build. Every car's board has the same chip and layout, so the first time the page asks which car it is, and after that it knows from the firmware. It won't Update a board running another car's firmware; Fresh install switches it. The R53's board can also carry an ESP32-S3 SuperMini in place of the C3, to drive a dash screen over its USB-C.",
+      "after": [
+        "The board restarts on its own. Away from the car its status LED blinks once a second: blue on the C3 SuperMini, red on the S3 SuperMini. That's \"no CAN\", which is what it should say on the bench.",
+        "Open the Shift Light app on Android and connect (for the R53, also <a href=\"https://logs.geekopolis.com/shiftlight/\" target=\"_blank\" rel=\"noopener\">logs.geekopolis.com/shiftlight</a> in Chrome, or Bluefy on an iPhone). There's no pairing and no PIN.",
+        "After a fresh install it runs that car's default thresholds and colours. Set yours and press <strong>Save</strong>. An update keeps what was saved."
+      ],
+      "link": {
+        "text": "The shift light page",
+        "href": "https://mrblahhhh.github.io/car/tech/2026/07/11/r53-esp32-shift-light.html"
+      }
+    },
+    {
+      "id": "r53-screen",
+      "name": "R53 dash screen",
+      "pickPrompt": "Which screen?",
+      "art": {
+        "kind": "screen",
+        "shape": "round"
+      },
+      "versionLabel": "Screen firmware",
+      "about": "<strong>R53 dash screens.</strong> The Waveshare ESP32-S3 2.1in and 2.8in round LCDs, the 1.75in round AMOLED and the 2.41in AMOLED. Flash the screen on its own, unplugged from the board it runs off. They all have the same chip, so the first time the page asks which one it is; after that it knows from the firmware. Not sure whether a 2.41 is the V1 or V2 board: flash the V2 build, and if the screen stays dark, the V1. The 2.1 and 2.8C also have a Bluetooth build, for the R53 Shift Light C3 board, which can't drive a screen through a cable.",
+      "after": [
+        "The screen plays its boot animation and starts on the Gauges page.",
+        "A wired screen says <strong>No bridge</strong> until it's plugged into the S3 SuperMini shift light board or the K-line + CAN board's screen build. One USB-C cable between them: the board powers the screen.",
+        "A Bluetooth screen says <strong>Searching</strong>, then pairs with the nearest R53 Shift Light C3 board it hears. Power it from any USB supply."
+      ]
+    },
+    {
+      "id": "r53-bridge",
+      "name": "R53 K-line + CAN board",
+      "pickPrompt": "Which build?",
+      "art": {
+        "kind": "module",
+        "label": "S3",
+        "color": "#2b2f36"
+      },
+      "versionLabel": "K-line + CAN firmware",
+      "about": "<strong>R53 K-line + CAN board.</strong> The wideband, K-line and CAN board, rev C, with a Seeed XIAO ESP32-S3 soldered flat and its USB-C over the top edge. Plug the cable into the XIAO with the 12 V disconnected: power it from USB or 12 V, never both. It takes a second build that drives a Waveshare dash screen on the XIAO's USB-C. In that build the USB-C belongs to the screen, so to flash the board again, hold <strong>BOOT</strong> on the XIAO while you plug it in.",
+      "after": [
+        "The board restarts on its own. Away from the car the orange LED on the XIAO blinks once a second: \"no CAN\", which is what it should say on the bench.",
+        "Set up the shift light in the R53 Shift app and the K-line polling from R53 Logger. An update keeps both."
+      ]
+    },
+    {
+      "id": "pressure-node",
+      "name": "Pressure CAN node",
+      "pickPrompt": "Which build?",
+      "art": {
+        "kind": "node"
+      },
+      "versionLabel": "Firmware",
+      "about": "<strong>Pressure CAN node.</strong> Six pressure inputs, eight analog inputs, a barometer and eight outputs on one board, with an ESP32-S3-WROOM-1-N4 (4 MB flash, no PSRAM). Flash it over its USB-C (J3). The LCD build makes J3 the screen's USB host, so to flash it again hold <strong>BOOT</strong> while plugging it in, or use a 3.3 V USB-UART on TP19/TP20.",
+      "after": [
+        "The node restarts on its own. On the plain build its USB console prints every reading once a second at 115200; on the LCD build that console is on TP19/TP20.",
+        "Open the Pressure Node app and connect over Bluetooth to check the readings and set up the channels."
+      ]
+    }
+  ],
+  "devices": {
+    "shiftlight/r53": {
+      "family": "shiftlight",
+      "series": "r53",
+      "source": "esp32-shift-light-twins",
+      "env": "c3-r53",
+      "car": "MINI Cooper S R53",
+      "name": "R53 Shift Light C3 board",
+      "short": "MINI R53",
+      "module": "ESP32-C3 SuperMini",
+      "chip": "ESP32-C3",
+      "flashMB": 4,
+      "psramMB": 0,
+      "spec": "ESP32-C3 · 4 MB flash",
+      "blurb": "The R53 shift light as it ships, with the C3 SuperMini soldered on.",
+      "art": {
+        "kind": "module",
+        "label": "C3",
+        "color": "#1b3a8a"
+      },
+      "updateGroup": "shiftlight/r53",
+      "tags": [
+        "r53"
+      ],
+      "ledText": "the blue LED on the SuperMini blinks once a second",
+      "keepsText": "Thresholds, colours and brightness you saved stay as they are.",
+      "freshText": "It's restarting on the R53's default settings. Set it up in the app and press Save."
+    },
+    "shiftlight/r53-s3": {
+      "family": "shiftlight",
+      "series": "r53",
+      "source": "esp32-shift-light-twins",
+      "env": "s3mini-r53",
+      "car": "MINI Cooper S R53",
+      "name": "R53 Shift Light board, S3 SuperMini with dash screen",
+      "short": "MINI R53, S3 + screen",
+      "module": "ESP32-S3 SuperMini",
+      "chip": "ESP32-S3",
+      "flashMB": 4,
+      "psramMB": 2,
+      "spec": "ESP32-S3 · 4 MB flash · 2 MB PSRAM",
+      "blurb": "The same board with an S3 SuperMini in place of the C3, driving a wired 2.1 or 2.8C dash screen over one USB-C cable. Burn the module's UART_PRINT_CONTROL eFuse before it goes on the car.",
+      "art": {
+        "kind": "module",
+        "label": "S3",
+        "color": "#1b3a8a"
+      },
+      "updateGroup": "shiftlight/r53-s3",
+      "tags": [
+        "r53"
+      ],
+      "ledText": "the RGB LED on the SuperMini blinks red once a second",
+      "keepsText": "Thresholds, colours and brightness you saved stay as they are.",
+      "freshText": "It's restarting on the R53's default settings. Set it up in the app and press Save, then plug the wired screen into its USB-C.",
+      "afterText": "From now on its USB-C belongs to the screen: to flash it again, hold BOOT on the SuperMini while you plug it into the computer."
+    },
+    "shiftlight/86": {
+      "family": "shiftlight",
+      "series": "86",
+      "source": "esp32-shift-light-twins",
+      "env": "c3-86",
+      "car": "Toyota 86 / Subaru BRZ / Scion FR-S",
+      "name": "86 / BRZ Shift Light C3 board",
+      "short": "86 / BRZ / FR-S",
+      "module": "ESP32-C3 SuperMini",
+      "chip": "ESP32-C3",
+      "flashMB": 4,
+      "psramMB": 0,
+      "spec": "ESP32-C3 · 4 MB flash",
+      "blurb": "For the Toyota 86, Subaru BRZ and Scion FR-S, first generation.",
+      "art": {
+        "kind": "module",
+        "label": "C3",
+        "color": "#1b3a8a"
+      },
+      "updateGroup": "shiftlight/86",
+      "ledText": "the blue LED on the SuperMini blinks once a second",
+      "keepsText": "Thresholds, colours, brightness and the RPM frame you saved stay as they are.",
+      "freshText": "It's restarting on the 86's default settings. Set it up in the Shift Light app and press Save."
+    },
+    "shiftlight/e8x": {
+      "family": "shiftlight",
+      "series": "e8x",
+      "source": "esp32-shift-light-twins",
+      "env": "c3-bmw-e8x",
+      "car": "BMW 1 Series E8x",
+      "name": "BMW E8x Shift Light C3 board",
+      "short": "BMW E8x",
+      "module": "ESP32-C3 SuperMini",
+      "chip": "ESP32-C3",
+      "flashMB": 4,
+      "psramMB": 0,
+      "spec": "ESP32-C3 · 4 MB flash",
+      "blurb": "For the BMW 1 Series E8x, on PT-CAN.",
+      "art": {
+        "kind": "module",
+        "label": "C3",
+        "color": "#1b3a8a"
+      },
+      "updateGroup": "shiftlight/e8x",
+      "ledText": "the blue LED on the SuperMini blinks once a second",
+      "keepsText": "Thresholds, colours, brightness and the RPM frame you saved stay as they are.",
+      "freshText": "It's restarting on the E8x's default settings. Set it up in the Shift Light app and press Save."
+    },
+    "shiftlight/e9x": {
+      "family": "shiftlight",
+      "series": "e9x",
+      "source": "esp32-shift-light-twins",
+      "env": "c3-bmw-e9x",
+      "car": "BMW 3 Series E9x",
+      "name": "BMW E9x Shift Light C3 board",
+      "short": "BMW E9x",
+      "module": "ESP32-C3 SuperMini",
+      "chip": "ESP32-C3",
+      "flashMB": 4,
+      "psramMB": 0,
+      "spec": "ESP32-C3 · 4 MB flash",
+      "blurb": "For the BMW 3 Series E9x, on PT-CAN.",
+      "art": {
+        "kind": "module",
+        "label": "C3",
+        "color": "#1b3a8a"
+      },
+      "updateGroup": "shiftlight/e9x",
+      "verified": false,
+      "verifiedNote": "The E9x's RPM frame hasn't been read off the car yet.",
+      "ledText": "the blue LED on the SuperMini blinks once a second",
+      "keepsText": "Thresholds, colours, brightness and the RPM frame you saved stay as they are.",
+      "freshText": "It's restarting on the E9x's default settings. Set it up in the Shift Light app and press Save."
+    },
+    "shiftlight/haltech": {
+      "family": "shiftlight",
+      "series": "haltech",
+      "source": "esp32-shift-light-twins",
+      "env": "c3-haltech",
+      "car": "Haltech ECU",
+      "name": "Haltech Shift Light C3 board",
+      "short": "Haltech ECU",
+      "module": "ESP32-C3 SuperMini",
+      "chip": "ESP32-C3",
+      "flashMB": 4,
+      "psramMB": 0,
+      "spec": "ESP32-C3 · 4 MB flash",
+      "blurb": "For any car on a Haltech ECU, from its CAN broadcast.",
+      "art": {
+        "kind": "module",
+        "label": "C3",
+        "color": "#1b3a8a"
+      },
+      "updateGroup": "shiftlight/haltech",
+      "ledText": "the blue LED on the SuperMini blinks once a second",
+      "keepsText": "Thresholds, colours, brightness and the RPM frame you saved stay as they are.",
+      "freshText": "It's restarting on the Haltech defaults. Set it up in the Shift Light app and press Save."
+    },
+    "shiftlight/f56": {
+      "family": "shiftlight",
+      "series": "f56",
+      "source": "esp32-shift-light-twins",
+      "env": "c3-mini-f56",
+      "car": "MINI F55 / F56 / F57",
+      "name": "MINI F56 Shift Light C3 board",
+      "short": "MINI F55 / F56 / F57",
+      "module": "ESP32-C3 SuperMini",
+      "chip": "ESP32-C3",
+      "flashMB": 4,
+      "psramMB": 0,
+      "spec": "ESP32-C3 · 4 MB flash",
+      "blurb": "For the MINI Cooper F55, F56 and F57, on a PT-CAN tap.",
+      "art": {
+        "kind": "module",
+        "label": "C3",
+        "color": "#1b3a8a"
+      },
+      "updateGroup": "shiftlight/f56",
+      "verified": false,
+      "verifiedNote": "The F56's RPM frame hasn't been read off the car yet.",
+      "ledText": "the blue LED on the SuperMini blinks once a second",
+      "keepsText": "Thresholds, colours, brightness and the RPM frame you saved stay as they are.",
+      "freshText": "It's restarting on the F56's default settings. Set it up in the Shift Light app and press Save."
+    },
+    "r53-bridge/plain": {
+      "family": "r53-bridge",
+      "series": "r53",
+      "source": "R53_Mini_Kline_Canbus_Logger_Shiftlight",
+      "env": "xiao_esp32s3",
+      "name": "R53 K-line + CAN board",
+      "short": "K-line + CAN",
+      "module": "Seeed XIAO ESP32-S3",
+      "chip": "ESP32-S3",
+      "flashMB": 8,
+      "psramMB": 8,
+      "spec": "ESP32-S3 · 8 MB flash · 8 MB PSRAM",
+      "blurb": "Rev C, with the XIAO soldered flat: K-line, CAN, wideband and the shift light on one board.",
+      "art": {
+        "kind": "module",
+        "label": "S3",
+        "color": "#2b2f36"
+      },
+      "updateGroup": "r53-bridge",
+      "variantGroup": "r53-bridge",
+      "variantLabel": "Plain",
+      "variantDefault": true,
+      "tags": [
+        "r53"
+      ],
+      "ledText": "the orange LED on the XIAO blinks once a second",
+      "keepsText": "The K-line polling set and the shift light settings you saved stay as they are.",
+      "freshText": "It's restarting on the defaults. Set up the shift light in the R53 Shift app and the K-line polling from R53 Logger."
+    },
+    "r53-bridge/screen": {
+      "family": "r53-bridge",
+      "series": "r53",
+      "source": "R53_Mini_Kline_Canbus_Logger_Shiftlight",
+      "env": "xiao_esp32s3_lcd",
+      "name": "R53 K-line + CAN board, with dash screen",
+      "short": "K-line + CAN + screen",
+      "module": "Seeed XIAO ESP32-S3",
+      "chip": "ESP32-S3",
+      "flashMB": 8,
+      "psramMB": 8,
+      "spec": "ESP32-S3 · 8 MB flash · 8 MB PSRAM",
+      "blurb": "The same rev C board, built to drive a Waveshare dash screen on the XIAO's USB-C. Its serial console moves to D4 and D5.",
+      "art": {
+        "kind": "module",
+        "label": "S3",
+        "color": "#2b2f36"
+      },
+      "updateGroup": "r53-bridge",
+      "variantGroup": "r53-bridge",
+      "variantLabel": "Drives a dash screen",
+      "tags": [
+        "r53"
+      ],
+      "ledText": "the orange LED on the XIAO blinks once a second",
+      "keepsText": "The K-line polling set and the shift light settings you saved stay as they are.",
+      "freshText": "It's restarting on the defaults. Set up the shift light in the R53 Shift app and the K-line polling from R53 Logger.",
+      "afterText": "From now on its USB-C belongs to the screen: to flash it again, hold BOOT on the XIAO while you plug it into the computer."
+    },
+    "r53-screen/lcd21": {
+      "family": "r53-screen",
+      "series": "r53",
+      "source": "R53_Mini_Kline_Canbus_Logger_Shiftlight",
+      "env": "screen-lcd21",
+      "name": "Dash screen, Waveshare 2.1in round LCD",
+      "short": "2.1in round LCD",
+      "module": "Waveshare ESP32-S3-Touch-LCD-2.1",
+      "chip": "ESP32-S3",
+      "flashMB": 16,
+      "psramMB": 8,
+      "spec": "ESP32-S3 · 16 MB flash · 8 MB PSRAM",
+      "blurb": "480 round IPS with touch. Wired: one USB-C cable to the S3 SuperMini shift light board or the K-line + CAN board's screen build. Either USB-C flashes it.",
+      "art": {
+        "kind": "screen",
+        "shape": "round"
+      },
+      "updateGroup": "r53-screen/lcd21",
+      "variantGroup": "r53-screen/lcd21",
+      "variantLabel": "Wired",
+      "variantDefault": true,
+      "tags": [
+        "r53"
+      ],
+      "ledText": "the screen lights up and says No bridge",
+      "keepsText": "Its brightness, boost units, graph set and the page it was on stay as they are.",
+      "freshText": "It plays its boot animation, then starts on the Gauges page and says No bridge until it's plugged into the S3 SuperMini shift light board or the K-line + CAN board's screen build."
+    },
+    "r53-screen/lcd21-ble": {
+      "family": "r53-screen",
+      "series": "r53",
+      "source": "R53_Mini_Kline_Canbus_Logger_Shiftlight",
+      "env": "screen-lcd21-ble",
+      "name": "Dash screen, Waveshare 2.1in round LCD, Bluetooth",
+      "short": "2.1in round LCD, Bluetooth",
+      "module": "Waveshare ESP32-S3-Touch-LCD-2.1",
+      "chip": "ESP32-S3",
+      "flashMB": 16,
+      "psramMB": 8,
+      "spec": "ESP32-S3 · 16 MB flash · 8 MB PSRAM",
+      "blurb": "The 2.1 for the R53 Shift Light C3 board, over Bluetooth with no cable: RPM, coolant, throttle, speed, fuel, an AEM wideband, and boost and timing from a DME with the CAN broadcast patch.",
+      "art": {
+        "kind": "screen",
+        "shape": "round"
+      },
+      "updateGroup": "r53-screen/lcd21",
+      "variantGroup": "r53-screen/lcd21",
+      "variantLabel": "Bluetooth, for the C3 board",
+      "tags": [
+        "r53"
+      ],
+      "ledText": "the screen lights up and says Searching",
+      "keepsText": "Its brightness, boost units, graph set and the page it was on stay as they are.",
+      "freshText": "It plays its boot animation, then pairs with the nearest R53 Shift Light C3 board it hears and keeps it. To pair with another one: Display page, hold the shift light line."
+    },
+    "r53-screen/lcd28c": {
+      "family": "r53-screen",
+      "series": "r53",
+      "source": "R53_Mini_Kline_Canbus_Logger_Shiftlight",
+      "env": "screen-lcd28c",
+      "name": "Dash screen, Waveshare 2.8in round LCD",
+      "short": "2.8in round LCD",
+      "module": "Waveshare ESP32-S3-Touch-LCD-2.8C",
+      "chip": "ESP32-S3",
+      "flashMB": 16,
+      "psramMB": 8,
+      "spec": "ESP32-S3 · 16 MB flash · 8 MB PSRAM",
+      "blurb": "480 round IPS with touch. Wired: one USB-C cable to the S3 SuperMini shift light board or the K-line + CAN board's screen build. Either USB-C flashes it.",
+      "art": {
+        "kind": "screen",
+        "shape": "round"
+      },
+      "updateGroup": "r53-screen/lcd28c",
+      "variantGroup": "r53-screen/lcd28c",
+      "variantLabel": "Wired",
+      "variantDefault": true,
+      "tags": [
+        "r53"
+      ],
+      "ledText": "the screen lights up and says No bridge",
+      "keepsText": "Its brightness, boost units, graph set and the page it was on stay as they are.",
+      "freshText": "It plays its boot animation, then starts on the Gauges page and says No bridge until it's plugged into the S3 SuperMini shift light board or the K-line + CAN board's screen build."
+    },
+    "r53-screen/lcd28c-ble": {
+      "family": "r53-screen",
+      "series": "r53",
+      "source": "R53_Mini_Kline_Canbus_Logger_Shiftlight",
+      "env": "screen-lcd28c-ble",
+      "name": "Dash screen, Waveshare 2.8in round LCD, Bluetooth",
+      "short": "2.8in round LCD, Bluetooth",
+      "module": "Waveshare ESP32-S3-Touch-LCD-2.8C",
+      "chip": "ESP32-S3",
+      "flashMB": 16,
+      "psramMB": 8,
+      "spec": "ESP32-S3 · 16 MB flash · 8 MB PSRAM",
+      "blurb": "The 2.8C for the R53 Shift Light C3 board, over Bluetooth with no cable: RPM, coolant, throttle, speed, fuel, an AEM wideband, and boost and timing from a DME with the CAN broadcast patch.",
+      "art": {
+        "kind": "screen",
+        "shape": "round"
+      },
+      "updateGroup": "r53-screen/lcd28c",
+      "variantGroup": "r53-screen/lcd28c",
+      "variantLabel": "Bluetooth, for the C3 board",
+      "tags": [
+        "r53"
+      ],
+      "ledText": "the screen lights up and says Searching",
+      "keepsText": "Its brightness, boost units, graph set and the page it was on stay as they are.",
+      "freshText": "It plays its boot animation, then pairs with the nearest R53 Shift Light C3 board it hears and keeps it. To pair with another one: Display page, hold the shift light line."
+    },
+    "r53-screen/amoled175": {
+      "family": "r53-screen",
+      "series": "r53",
+      "source": "R53_Mini_Kline_Canbus_Logger_Shiftlight",
+      "env": "screen-amoled175",
+      "name": "Dash screen, Waveshare 1.75in round AMOLED",
+      "short": "1.75in round AMOLED",
+      "module": "Waveshare ESP32-S3-Touch-AMOLED-1.75",
+      "chip": "ESP32-S3",
+      "flashMB": 16,
+      "psramMB": 8,
+      "spec": "ESP32-S3 · 16 MB flash · 8 MB PSRAM",
+      "blurb": "466 round AMOLED, 700 nits. Fits a 52 mm gauge pod.",
+      "art": {
+        "kind": "screen",
+        "shape": "round"
+      },
+      "updateGroup": "r53-screen/amoled175",
+      "tags": [
+        "r53"
+      ],
+      "ledText": "the screen lights up and says No bridge",
+      "keepsText": "Its brightness, boost units, graph set and the page it was on stay as they are.",
+      "freshText": "It plays its boot animation, then starts on the Gauges page and says No bridge until it's plugged into the S3 SuperMini shift light board or the K-line + CAN board's screen build."
+    },
+    "r53-screen/amoled241": {
+      "family": "r53-screen",
+      "series": "r53",
+      "source": "R53_Mini_Kline_Canbus_Logger_Shiftlight",
+      "env": "screen-amoled241",
+      "name": "Dash screen, Waveshare 2.41in AMOLED",
+      "short": "2.41in AMOLED",
+      "module": "Waveshare ESP32-S3-Touch-AMOLED-2.41 (V2)",
+      "chip": "ESP32-S3",
+      "flashMB": 16,
+      "psramMB": 8,
+      "spec": "ESP32-S3 · 16 MB flash · 8 MB PSRAM",
+      "blurb": "600 x 450 AMOLED, 800 nits, the current V2 board. Stays dark after flashing? It's a V1: flash that one.",
+      "art": {
+        "kind": "screen",
+        "shape": "rect"
+      },
+      "updateGroup": "r53-screen/amoled241",
+      "variantGroup": "r53-screen/amoled241",
+      "variantLabel": "V2 board",
+      "variantDefault": true,
+      "tags": [
+        "r53"
+      ],
+      "ledText": "the screen lights up and says No bridge",
+      "keepsText": "Its brightness, boost units, graph set and the page it was on stay as they are.",
+      "freshText": "It plays its boot animation, then starts on the Gauges page and says No bridge until it's plugged into the S3 SuperMini shift light board or the K-line + CAN board's screen build."
+    },
+    "r53-screen/amoled241v1": {
+      "family": "r53-screen",
+      "series": "r53",
+      "source": "R53_Mini_Kline_Canbus_Logger_Shiftlight",
+      "env": "screen-amoled241v1",
+      "name": "Dash screen, Waveshare 2.41in AMOLED, V1 board",
+      "short": "2.41in AMOLED, V1",
+      "module": "Waveshare ESP32-S3-Touch-AMOLED-2.41 (V1)",
+      "chip": "ESP32-S3",
+      "flashMB": 16,
+      "psramMB": 8,
+      "spec": "ESP32-S3 · 16 MB flash · 8 MB PSRAM",
+      "blurb": "The first revision of the 2.41, wired differently. Only if the V2 build leaves the screen dark.",
+      "art": {
+        "kind": "screen",
+        "shape": "rect"
+      },
+      "updateGroup": "r53-screen/amoled241",
+      "variantGroup": "r53-screen/amoled241",
+      "variantLabel": "V1 board",
+      "tags": [
+        "r53"
+      ],
+      "ledText": "the screen lights up and says No bridge",
+      "keepsText": "Its brightness, boost units, graph set and the page it was on stay as they are.",
+      "freshText": "It plays its boot animation, then starts on the Gauges page and says No bridge until it's plugged into the S3 SuperMini shift light board or the K-line + CAN board's screen build."
+    },
+    "r53-screen/amoled216": {
+      "family": "r53-screen",
+      "series": "r53",
+      "source": "R53_Mini_Kline_Canbus_Logger_Shiftlight",
+      "env": null,
+      "comingSoon": true,
+      "name": "2.16in AMOLED dash screen (ESP32-C6)",
+      "short": "2.16in AMOLED, C6",
+      "module": "ESP32-C6 2.16in AMOLED",
+      "chip": "ESP32-C6",
+      "flashMB": null,
+      "psramMB": null,
+      "spec": "ESP32-C6",
+      "blurb": "Coming soon: no build for it yet.",
+      "art": {
+        "kind": "screen",
+        "shape": "round"
+      },
+      "updateGroup": "r53-screen/amoled216",
+      "tags": [
+        "r53"
+      ],
+      "ledText": "the screen lights up",
+      "keepsText": "Its saved settings stay as they are.",
+      "freshText": "It restarts on its defaults."
+    },
+    "pressure-node/plain": {
+      "family": "pressure-node",
+      "series": "pressure-node",
+      "source": "pressure-can-node",
+      "env": "pressure_s3",
+      "name": "Pressure CAN node",
+      "short": "Pressure node",
+      "module": "ESP32-S3-WROOM-1-N4",
+      "chip": "ESP32-S3",
+      "flashMB": 4,
+      "psramMB": 0,
+      "spec": "ESP32-S3 · 4 MB flash · no PSRAM",
+      "blurb": "The plain build: CAN, Bluetooth and the USB console on J3.",
+      "art": {
+        "kind": "node"
+      },
+      "updateGroup": "pressure-node",
+      "variantGroup": "pressure-node",
+      "variantLabel": "Plain",
+      "variantDefault": true,
+      "ledText": "its USB console prints the readings once a second",
+      "keepsText": "Its channel setups, CAN ID and bitrate stay as they are.",
+      "freshText": "It's restarting on the defaults: CAN at 500 kbit/s from ID 0x520, no channel setups. Set them up from the Pressure Node app."
+    },
+    "pressure-node/lcd": {
+      "family": "pressure-node",
+      "series": "pressure-node",
+      "source": "pressure-can-node",
+      "env": "pressure_s3_lcd",
+      "name": "Pressure CAN node, with LCD screen",
+      "short": "Pressure node + LCD",
+      "module": "ESP32-S3-WROOM-1-N4",
+      "chip": "ESP32-S3",
+      "flashMB": 4,
+      "psramMB": 0,
+      "spec": "ESP32-S3 · 4 MB flash · no PSRAM",
+      "blurb": "The same firmware driving a Waveshare LCD screen on J3 as its USB host. The console moves to TP19/TP20.",
+      "art": {
+        "kind": "node"
+      },
+      "updateGroup": "pressure-node",
+      "variantGroup": "pressure-node",
+      "variantLabel": "Drives an LCD screen",
+      "ledText": "the screen on J3 lights up with the readings",
+      "keepsText": "Its channel setups, CAN ID and bitrate stay as they are.",
+      "freshText": "It's restarting on the defaults: CAN at 500 kbit/s from ID 0x520, no channel setups. Set them up from the Pressure Node app.",
+      "afterText": "From now on J3 belongs to the screen: to flash it again, hold BOOT while you plug it into the computer, or use TP19/TP20."
+    }
+  }
+}
