@@ -606,17 +606,17 @@
     },
     {
       "series": "pressure-node",
-      "build": 1,
-      "date": "2026-12-10",
+      "build": 2,
+      "date": "2026-12-12",
       "bench": false,
-      "notes": "First pressure node build on the flasher: firmware 0.4.9, with channel setups shared on CAN and CRC-checked writes from a screen.",
+      "notes": "Board Test in Pressure Node for Android 0.6.0 checks the board's inputs and outputs with a loopback harness. Rev H and Rev I use the same firmware.",
       "boards": {
         "pressure-node/plain": {
           "env": "pressure_s3",
           "source": "pressure-can-node",
           "sourceRepo": null,
-          "sourceCommit": "3c613a06ef4f78d21ff23ada59b0817b2d3746c4",
-          "version": "0.4.9",
+          "sourceCommit": "f5a972326724712ca765d13bbbd44d9de6f62224",
+          "version": "0.5.0",
           "verified": false,
           "partitionTable": {
             "offset": "0x8000",
@@ -634,15 +634,15 @@
           "update": [
             {
               "what": "app",
-              "path": "firmware/pressure-node/1/pressure_s3/pressure_s3-0.4.9-build1.bin",
+              "path": "firmware/pressure-node/2/pressure_s3/pressure_s3-0.5.0-build2.bin",
               "offset": "0x10000",
-              "size": 682064,
-              "md5": "5ba43c569ab86e6a06b472c56ed0f42d",
-              "sha256": "6977a6d983285ad2832324b0b17234a76fef82967d0fcf71a6caed60cc2d3268"
+              "size": 692848,
+              "md5": "269395f836a097c7fa2537947f9353a5",
+              "sha256": "9774f553e3e9523187d00867b117b52ebfb57068d50326eec3cbe1963b0de9a2"
             },
             {
               "what": "otadata",
-              "path": "firmware/pressure-node/1/pressure_s3/boot_app0.bin",
+              "path": "firmware/pressure-node/2/pressure_s3/boot_app0.bin",
               "offset": "0xe000",
               "size": 8192,
               "md5": "e6327541e2dc394ca2c3b3280ac0f39f",
@@ -652,7 +652,7 @@
           "fresh": [
             {
               "what": "bootloader",
-              "path": "firmware/pressure-node/1/pressure_s3/bootloader.bin",
+              "path": "firmware/pressure-node/2/pressure_s3/bootloader.bin",
               "offset": "0x0",
               "size": 19984,
               "md5": "9bf7db5f88cc32351cf31e8c3a4dc325",
@@ -660,7 +660,7 @@
             },
             {
               "what": "partitions",
-              "path": "firmware/pressure-node/1/pressure_s3/partitions.bin",
+              "path": "firmware/pressure-node/2/pressure_s3/partitions.bin",
               "offset": "0x8000",
               "size": 3072,
               "md5": "a039c66cd3488176037b616b7595fe72",
@@ -668,7 +668,7 @@
             },
             {
               "what": "otadata",
-              "path": "firmware/pressure-node/1/pressure_s3/boot_app0.bin",
+              "path": "firmware/pressure-node/2/pressure_s3/boot_app0.bin",
               "offset": "0xe000",
               "size": 8192,
               "md5": "e6327541e2dc394ca2c3b3280ac0f39f",
@@ -676,22 +676,22 @@
             },
             {
               "what": "app",
-              "path": "firmware/pressure-node/1/pressure_s3/pressure_s3-0.4.9-build1.bin",
+              "path": "firmware/pressure-node/2/pressure_s3/pressure_s3-0.5.0-build2.bin",
               "offset": "0x10000",
-              "size": 682064,
-              "md5": "5ba43c569ab86e6a06b472c56ed0f42d",
-              "sha256": "6977a6d983285ad2832324b0b17234a76fef82967d0fcf71a6caed60cc2d3268"
+              "size": 692848,
+              "md5": "269395f836a097c7fa2537947f9353a5",
+              "sha256": "9774f553e3e9523187d00867b117b52ebfb57068d50326eec3cbe1963b0de9a2"
             }
           ],
           "ota": null,
-          "verifiedNote": "Not yet verified on the car: bring-up firmware, so far run on the bench only."
+          "verifiedNote": "Firmware 0.5.0 has not been verified on the car. Board Test switches the outputs. Use it only off the car with the loopback harness."
         },
         "pressure-node/lcd": {
           "env": "pressure_s3_lcd",
           "source": "pressure-can-node",
           "sourceRepo": null,
-          "sourceCommit": "3c613a06ef4f78d21ff23ada59b0817b2d3746c4",
-          "version": "0.4.9",
+          "sourceCommit": "f5a972326724712ca765d13bbbd44d9de6f62224",
+          "version": "0.5.0",
           "verified": false,
           "partitionTable": {
             "offset": "0x8000",
@@ -709,15 +709,15 @@
           "update": [
             {
               "what": "app",
-              "path": "firmware/pressure-node/1/pressure_s3_lcd/pressure_s3_lcd-0.4.9-build1.bin",
+              "path": "firmware/pressure-node/2/pressure_s3_lcd/pressure_s3_lcd-0.5.0-build2.bin",
               "offset": "0x10000",
-              "size": 759840,
-              "md5": "40878bbc3047ae932390b86bd769f8af",
-              "sha256": "73465af6e073c73e9a08a0f8598113b56fbbb1e9c39f4eda0ac71a9ddcf5a1a7"
+              "size": 770672,
+              "md5": "4d747aa8b1c9e15732f6052f8da8c783",
+              "sha256": "e48160788e9995dc82ce08e0b18541a28de2db154b9a3cd54909b333c52a3c64"
             },
             {
               "what": "otadata",
-              "path": "firmware/pressure-node/1/pressure_s3_lcd/boot_app0.bin",
+              "path": "firmware/pressure-node/2/pressure_s3_lcd/boot_app0.bin",
               "offset": "0xe000",
               "size": 8192,
               "md5": "e6327541e2dc394ca2c3b3280ac0f39f",
@@ -727,7 +727,7 @@
           "fresh": [
             {
               "what": "bootloader",
-              "path": "firmware/pressure-node/1/pressure_s3_lcd/bootloader.bin",
+              "path": "firmware/pressure-node/2/pressure_s3_lcd/bootloader.bin",
               "offset": "0x0",
               "size": 19984,
               "md5": "9bf7db5f88cc32351cf31e8c3a4dc325",
@@ -735,7 +735,7 @@
             },
             {
               "what": "partitions",
-              "path": "firmware/pressure-node/1/pressure_s3_lcd/partitions.bin",
+              "path": "firmware/pressure-node/2/pressure_s3_lcd/partitions.bin",
               "offset": "0x8000",
               "size": 3072,
               "md5": "a039c66cd3488176037b616b7595fe72",
@@ -743,7 +743,7 @@
             },
             {
               "what": "otadata",
-              "path": "firmware/pressure-node/1/pressure_s3_lcd/boot_app0.bin",
+              "path": "firmware/pressure-node/2/pressure_s3_lcd/boot_app0.bin",
               "offset": "0xe000",
               "size": 8192,
               "md5": "e6327541e2dc394ca2c3b3280ac0f39f",
@@ -751,15 +751,15 @@
             },
             {
               "what": "app",
-              "path": "firmware/pressure-node/1/pressure_s3_lcd/pressure_s3_lcd-0.4.9-build1.bin",
+              "path": "firmware/pressure-node/2/pressure_s3_lcd/pressure_s3_lcd-0.5.0-build2.bin",
               "offset": "0x10000",
-              "size": 759840,
-              "md5": "40878bbc3047ae932390b86bd769f8af",
-              "sha256": "73465af6e073c73e9a08a0f8598113b56fbbb1e9c39f4eda0ac71a9ddcf5a1a7"
+              "size": 770672,
+              "md5": "4d747aa8b1c9e15732f6052f8da8c783",
+              "sha256": "e48160788e9995dc82ce08e0b18541a28de2db154b9a3cd54909b333c52a3c64"
             }
           ],
           "ota": null,
-          "verifiedNote": "Not yet verified on the car: bring-up firmware, so far run on the bench only."
+          "verifiedNote": "Firmware 0.5.0 has not been verified on the car. Board Test switches the outputs. Use it only off the car with the loopback harness."
         }
       }
     },

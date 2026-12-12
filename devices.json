@@ -59,12 +59,13 @@
     {
       "id": "pressure-node",
       "name": "Pressure CAN node",
-      "pickPrompt": "Which build?",
+      "pickPrompt": "Which pressure node build?",
+      "pickVariants": true,
       "art": {
         "kind": "node"
       },
       "versionLabel": "Firmware",
-      "about": "<strong>Pressure CAN node.</strong> Six pressure inputs, eight analog inputs, a barometer and eight outputs on one board, with an ESP32-S3-WROOM-1-N4 (4 MB flash, no PSRAM). Flash it over its USB-C (J3). The LCD build makes J3 the screen's USB host, so to flash it again hold <strong>BOOT</strong> while plugging it in, or use a 3.3 V USB-UART on TP19/TP20.",
+      "about": "<strong>Pressure CAN node.</strong> Rev H and Rev I use the same firmware. Six pressure inputs, eight analog inputs, a barometer and eight outputs on one board, with an ESP32-S3-WROOM-1-N4 (4 MB flash, no PSRAM). Flash it over its USB-C (J3). The LCD build makes J3 the screen's USB host, so to flash it again hold <strong>BOOT</strong> while plugging it in, or use a 3.3 V USB-UART on TP19/TP20.",
       "after": [
         "The node restarts on its own. On the plain build its USB console prints every reading once a second at 115200; on the LCD build that console is on TP19/TP20.",
         "Open the Pressure Node app and connect over Bluetooth to check the readings and set up the channels."
@@ -606,14 +607,15 @@
       "series": "pressure-node",
       "source": "pressure-can-node",
       "env": "pressure_s3",
-      "name": "Pressure CAN node",
+      "tags": ["r53"],
+      "name": "Pressure CAN node (plain)",
       "short": "Pressure node",
       "module": "ESP32-S3-WROOM-1-N4",
       "chip": "ESP32-S3",
       "flashMB": 4,
       "psramMB": 0,
       "spec": "ESP32-S3 · 4 MB flash · no PSRAM",
-      "blurb": "The plain build: CAN, Bluetooth and the USB console on J3.",
+      "blurb": "Rev H and Rev I. Use this build without a display. J3 provides the USB console.",
       "art": {
         "kind": "node"
       },
@@ -630,14 +632,15 @@
       "series": "pressure-node",
       "source": "pressure-can-node",
       "env": "pressure_s3_lcd",
-      "name": "Pressure CAN node, with LCD screen",
+      "tags": ["r53"],
+      "name": "Pressure CAN node with LCD",
       "short": "Pressure node + LCD",
       "module": "ESP32-S3-WROOM-1-N4",
       "chip": "ESP32-S3",
       "flashMB": 4,
       "psramMB": 0,
       "spec": "ESP32-S3 · 4 MB flash · no PSRAM",
-      "blurb": "The same firmware driving a Waveshare LCD screen on J3 as its USB host. The console moves to TP19/TP20.",
+      "blurb": "Rev H and Rev I. The node drives a Waveshare LCD over J3. The console moves to TP19/TP20.",
       "art": {
         "kind": "node"
       },
