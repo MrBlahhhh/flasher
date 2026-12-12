@@ -52,12 +52,14 @@ guides stay available below the library. The theme switch saves your preference 
 Connect reads the chip name, its flash size and its PSRAM, and keeps the devices whose
 `chip`, `flashMB` and `psramMB` in `devices.json` match exactly. Nothing assumes a chip family:
 an ESP32-C6 device is just one whose `chip` says so. Then it reads the partition table md5 at
-`0x8000` and the md5 of the app region of each of those devices' newest builds (up to three), so
-a board running a published build is recognised by its firmware. If nothing is recognised:
+`0x8000` and the md5 of the app region of each of those devices' published build (the site keeps
+one build per device, see Publishing), so a board running the published build is recognised by its
+firmware. A board running an older build isn't. If nothing is recognised:
 
-- one device (or one group of variants of the same hardware) fits: it's that one, on its
-  default variant (`variantDefault`);
-- several fit (every car's C3 board, every 16 MB screen): the picker opens with just those;
+- exactly one device fits: it's that one;
+- several fit (every car's C3 board, every 16 MB screen, or the variants of one board such as the
+  pressure node's plain and LCD builds): the picker opens with just those, every variant listed,
+  because nothing on the board says which variant it runs;
 - none fit: "Not a board this page knows", or for a chip with only `comingSoon` devices, that its
   firmware isn't published yet. Nothing is flashed.
 
@@ -97,8 +99,17 @@ when the flash dialog closes, and on leaving the page (never mid-write). The res
 `CustomReset` with `D0|R1|W200|R0|W200`: EN pulsed with the boot strap high. esptool-js 0.7.0's
 `after("hard_reset")` only drops RTS, which is already low, so it resets nothing.
 
+**Unplugging and swapping boards.** Every C3, C6 and S3 on its own USB is `303a:1001`, so the
+flash finds the port picked at Connect again by USB IDs and doesn't ask twice. It checks the MAC
+it reads against the one read at Connect and refuses a different board ("press Connect again").
+The page also listens for `navigator.serial` disconnects: unplugging the board it read clears the
+chip and a device that was detected rather than chosen (a disconnect within 5 s of the page's own
+reset is the board re-enumerating, and is ignored). A board unplugged mid-flash with a detected
+device has to be read again with Connect before the next try.
+
 **A batch.** After a good flash, "Flash the next board" asks for the port again, reads the chip
-(it has to fit the same device) and flashes in the same mode.
+(it has to fit the same device; it's a new board, so there's no MAC to match) and flashes in the
+same mode.
 
 **Also:** a red banner for a bench build; each build's source commit (the firmware repos are
 private, so no link); a warning for a build or device not yet verified on the car; a yellow
@@ -255,8 +266,9 @@ python3 ~/work/flasher/publish/publish_shiftlight.py --car r53 r53-s3 --notes ".
 python3 ~/work/flasher/publish/publish_shiftlight.py --car e9x --unverified --notes "..."
 ```
 
-**The pressure CAN node**, from pressure-can-node (default `~/work/pressure-can-node`), both
-builds. Marked not yet verified on the car until `--verified`:
+**The pressure CAN node**, both builds, from its firmware repo: `--repo`, else
+`$PRESSURE_NODE_REPO`, else a checkout named after the devices' `source` beside this repo. Marked
+not yet verified on the car until `--verified`:
 
 ```sh
 python3 ~/work/flasher/publish/publish_pressure.py --notes "What changed, one line"

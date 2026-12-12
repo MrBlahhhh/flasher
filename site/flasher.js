@@ -28,6 +28,11 @@ const RUN_FIRMWARE_RESET = "D0|R1|W200|R0|W200";
 // md5 of the app region, well under a second with the stub.
 const RUNNING_CHECK_MAX = 3;
 
+// The page's own resets drop a native-USB board off the bus for a moment. A disconnect this soon
+// after one is that, not the user unplugging the board.
+const RESET_GRACE_MS = 5000;
+let lastResetAt = 0;
+
 // ---------------------------------------------------------------- state
 
 const state = {
@@ -204,7 +209,9 @@ async function releaseBoard() {
   if (!transport) return;
   try {
     const { CustomReset } = await esptool();
+    lastResetAt = Date.now();
     await new CustomReset(transport, RUN_FIRMWARE_RESET).reset();
+    lastResetAt = Date.now();
     log("Board restarted into its firmware.");
   } catch { /* port never opened, or already gone */ }
   try { await transport.disconnect(); } catch { /* already gone */ }
@@ -219,6 +226,21 @@ function onUnplugged() {
   if (AUTO_SOURCES.includes(state.pickSource)) setDevice(null, null);
   log("Board unplugged.");
   render();
+}
+
+// The port is closed again after Connect, so its own disconnect listener is gone by then. Every
+// granted port's disconnect also reaches navigator.serial, which is how the page learns that the
+// board it read was unplugged: the next board could be a different one with the same USB IDs.
+function onSerialDisconnect(event) {
+  // A flow in progress has the port open and its own listener; the page's own reset re-enumerates.
+  if (state.busy || Date.now() - lastResetAt < RESET_GRACE_MS) return;
+  // Another serial device (a USB-UART, say) going away says nothing about the board.
+  const info = event.target && event.target.getInfo ? event.target.getInfo() : {};
+  if (state.portInfo && info.usbVendorId !== undefined && (info.usbVendorId !== state.portInfo.usbVendorId
+    || info.usbProductId !== state.portInfo.usbProductId)) return;
+  // Nothing was read (after a flash, say): only forget the port, and keep the pick for a batch.
+  if (state.chip) onUnplugged();
+  else state.portInfo = null;
 }
 
 async function readChip(loader) {
@@ -296,14 +318,20 @@ async function connectAndDetect() {
       choose(running.deviceId, "firmware");
     } else {
       const groups = [...new Set(candidates.map(defaultVariant))];
-      if (groups.length === 1) {
-        choose(groups[0], "chip");
-      } else if (groups.length > 1) {
+      if (candidates.length === 1) {
+        choose(candidates[0], "chip");
+      } else if (candidates.length > 1) {
+        // Variants of one board (plain or LCD, wired or Bluetooth) share the chip, and often the
+        // layout, so Update would happily put one over the other. With no published build
+        // recognised, nothing says which is on it: ask, and offer every variant.
         setDevice(null, null);
-        const family = [...new Set(groups.map((id) => DEVICES[id].family))];
+        const family = [...new Set(candidates.map((id) => DEVICES[id].family))];
         const prompt = family.length === 1 ? FAMILIES[family[0]].pickPrompt : "Which device is it?";
-        openPicker({ mode: "candidates", ids: groups, title: prompt,
-          note: `An ${chipText(chip)} with none of these builds on it yet. More than one device uses this chip, so the page can't tell which this is. Flasher checks the chip and flash size before writing.` });
+        const why = groups.length === 1
+          ? "These builds run on the same board, so the page can't tell which one it needs."
+          : "More than one device uses this chip, so the page can't tell which this is.";
+        openPicker({ mode: "candidates", ids: candidates, title: prompt,
+          note: `An ${chipText(chip)} running no build this page lists. ${why} Flasher checks the chip and flash size before writing.` });
       } else if (!picked) {
         setDevice(null, null);
         const coming = Object.keys(DEVICES).filter((id) => DEVICES[id].comingSoon && DEVICES[id].chip === chip.name);
@@ -569,11 +597,22 @@ class Refusal extends Error {}
 // and flashes the same device in the same mode.
 async function startFlash(nextBoard = false) {
   if (state.busy) return;
-  state.busy = true;
   const mode = selectedMode();
   const release = state.release;
   const id = state.deviceId;
   const device = DEVICES[id];
+  // Unplugging a board the page detected forgets what it was detected as, so there's nothing to
+  // write until it's read again.
+  if (!device || !release) {
+    showResult(false, "Nothing flashed. The board was unplugged, so the page no longer knows which device it is. Close this and press Connect again.");
+    $("btn-start").disabled = true;
+    $("btn-next").hidden = true;
+    return;
+  }
+  // The board read at Connect, or at the last try: a different one on the port isn't what the
+  // page detected, even when it has the same chip. A batch's next board is new on purpose.
+  const expectedMac = nextBoard ? null : state.chip && state.chip.mac;
+  state.busy = true;
   let wroteSomething = false;
   $("btn-start").disabled = true;
   $("btn-next").hidden = true;
@@ -589,6 +628,13 @@ async function startFlash(nextBoard = false) {
     setStage("Connecting", null);
     const loader = await openLoader();
     state.chip = await readChip(loader);
+    const mac = state.chip.mac;
+    if (expectedMac && mac !== expectedMac) {
+      // Swapped since Connect. What Connect worked out was about the other board.
+      state.chip = null;
+      if (AUTO_SOURCES.includes(state.pickSource)) setDevice(null, null);
+      throw new Refusal(`The board on the port (${mac}) isn't the one read at Connect (${expectedMac}). Close this and press Connect again to check this board.`);
+    }
     const plan = release.boards[id];
     if (!plan) throw new Refusal(`Build ${release.build} has no image for the ${device.name}.`);
     checkChipAgainstPick(id);
@@ -648,7 +694,6 @@ async function startFlash(nextBoard = false) {
       }
     }
 
-    const mac = state.chip.mac;
     setStage("Restarting the board", 1);
     await releaseBoard();
     state.chip = null;
@@ -673,6 +718,10 @@ async function startFlash(nextBoard = false) {
       showResult(false, nothing
         ? `Nothing flashed. ${escapeHtml(reason)}`
         : `Flashing failed partway: ${escapeHtml(reason)} The board may not start until it's flashed again. Unplug it, plug it back in and run it again; if it won't connect, hold BOOT while plugging it in.`);
+      // Unplugged mid-flash: an automatic pick went with the board, so Start can't run it again.
+      if (!(err instanceof Refusal) && (!state.deviceId || !state.release)) {
+        $("result").insertAdjacentHTML("beforeend", " <strong>Close this and press Connect again: the page has to read the board before it can flash it.</strong>");
+      }
     }
     setStage(nothing ? "Stopped" : "Failed", null);
     $("progress").classList.remove("indeterminate");
@@ -685,10 +734,12 @@ async function startFlash(nextBoard = false) {
     $("flash-choices").querySelectorAll("input").forEach((input) => { input.disabled = false; });
     // Update stays off for a board known not to have the layout, or running another device.
     if (layoutOnBoard() === "other" || otherDeviceOnBoard()) $("flash-choices").querySelector("input[value=update]").disabled = true;
-    $("btn-start").disabled = false;
+    // Nothing to retry once an unplug or a swapped board cleared an automatic pick.
+    const target = !!state.deviceId && !!state.release;
+    $("btn-start").disabled = !target;
     // Once a batch has started, Start is hidden; a failed board in the batch retries from the
     // next-board button, which asks for the port again.
-    if ($("btn-start").hidden) $("btn-next").hidden = false;
+    if ($("btn-start").hidden && target) $("btn-next").hidden = false;
     render();
   }
 }
@@ -1098,6 +1149,7 @@ async function init() {
     $("device-hint").querySelector("h1").textContent = "Find your firmware";
     $("device-hint").querySelector("p").textContent = "Choose your device to check the latest version, release notes and hardware options.";
   }
+  if ("serial" in navigator) navigator.serial.addEventListener("disconnect", onSerialDisconnect);
   $("btn-connect").addEventListener("click", connectAndDetect);
   $("btn-manual").addEventListener("click", () => openPicker({ mode: "hand" }));
   $("release-select").addEventListener("change", () => {
