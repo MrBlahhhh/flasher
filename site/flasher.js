@@ -345,7 +345,8 @@ function openPicker({ mode, family, ids, title, note }) {
   groupsEl.textContent = "";
   let list;
   if (mode === "family") {
-    list = Object.keys(DEVICES).filter((id) => DEVICES[id].family === family && visible(id) && defaultVariant(id) === id);
+    list = Object.keys(DEVICES).filter((id) => DEVICES[id].family === family && visible(id)
+      && (FAMILIES[family].pickVariants || defaultVariant(id) === id));
     title = title || FAMILIES[family].pickPrompt;
     note = note || (family === "shiftlight"
       ? "Several models share a chip. Choose your setup. Flasher checks the chip and flash size before writing."

@@ -9,7 +9,7 @@ computer, over Web Serial with Espressif's esptool-js (pinned to 0.7.0 on jsDeli
   1.75 round AMOLED, the 2.41 AMOLED (V2 and V1), and the square 2.16 AMOLED
   (wired or Bluetooth on ESP32-S3, wired on ESP32-C6)
 - **R53 K-line + CAN board** (XIAO ESP32-S3), plain and dash screen builds
-- **Pressure CAN node** (ESP32-S3-WROOM-1-N4), plain and LCD builds
+- **Pressure CAN node** (ESP32-S3-WROOM-1-N4), plain and LCD builds shared by Rev H and Rev I
 - **F56 methanol controller** and its round display
 
 Live at **https://mrblahhhh.github.io/flasher/**. It replaced the R53 flasher at
@@ -69,6 +69,10 @@ flash (an unknown flash size refuses).
 **Variants.** Devices sharing a `variantGroup` are the same hardware with more than one build
 (bridge plain or with screen, a screen wired or Bluetooth, the 2.41 V2 or V1, the pressure node
 plain or LCD). Choose between them under Hardware variant in the Firmware panel.
+
+Set `pickVariants: true` on a family in `site/devices.json` to show its individual builds in the
+family picker as well. The pressure node uses this so both USB roles are clear before selection.
+Both builds appear in the R53 library. Link directly to `#pressure-node/plain` or `#pressure-node/lcd`.
 
 **Review & flash** offers two options.
 
