@@ -1,5 +1,5 @@
 // One flasher for every device: the shift light for each car, the R53 dash screens, the R53
-// K-line + CAN board and the pressure CAN node. Talks to the board over Web Serial with
+// K-line + CAN board, pressure CAN node and methanol devices. Uses Web Serial with
 // esptool-js, works out which device it is from the chip and the firmware already on it, and
 // writes a build listed in releases.json. What each device is lives in devices.json; the builds
 // are added by the publishers in the flasher repo (publish/). The repo's README has the story.
@@ -34,7 +34,7 @@ const state = {
   catalog: null,       // devices.json
   manifest: null,      // releases.json
   deviceId: null,
-  // How the device was chosen: "link" (#family/model), "picker", "hand" ("I know what this is"),
+  // How the device was chosen: "link" (#family/model), "picker", "hand" ("Advanced picker"),
   // "chip" (the only device this chip can be) or "firmware" (a published build is on it).
   // A hand pick is trusted except for the chip family and flash size; every other pick has to
   // fit the chip exactly before anything is written.
@@ -252,8 +252,14 @@ function setDevice(id, source) {
 function choose(id, source) {
   setDevice(id, source);
   $("device-error").hidden = true;
-  if ($("device-dialog").open) $("device-dialog").close();
+  const picking = $("device-dialog").open;
+  if (picking) $("device-dialog").close();
   render();
+  if (picking || source === "link") {
+    $("device-picked-name").tabIndex = -1;
+    $("device-picked-name").focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }
 }
 
 async function connectAndDetect() {
@@ -297,13 +303,13 @@ async function connectAndDetect() {
         const family = [...new Set(groups.map((id) => DEVICES[id].family))];
         const prompt = family.length === 1 ? FAMILIES[family[0]].pickPrompt : "Which device is it?";
         openPicker({ mode: "candidates", ids: groups, title: prompt,
-          note: `An ${chipText(chip)} with none of these builds on it yet. More than one device uses this chip, so the page can't tell which this is. The page still checks the chip and its flash before writing anything.` });
+          note: `An ${chipText(chip)} with none of these builds on it yet. More than one device uses this chip, so the page can't tell which this is. Flasher checks the chip and flash size before writing.` });
       } else if (!picked) {
         setDevice(null, null);
         const coming = Object.keys(DEVICES).filter((id) => DEVICES[id].comingSoon && DEVICES[id].chip === chip.name);
         showDeviceError(coming.length
           ? `An ${chipText(chip)}: firmware for the ${coming.map((id) => DEVICES[id].name).join(", ")} isn't published yet. Nothing flashed.`
-          : `Not a board this page knows (${chipText(chip)}). Nothing flashed. If you're sure what it is, use "I know what this is".`);
+          : `Not a board this page knows (${chipText(chip)}). Nothing flashed. If you're sure what it is, use "Advanced picker".`);
       } else {
         setDevice(null, null);
       }
@@ -313,7 +319,7 @@ async function connectAndDetect() {
     if (err && err.name === "NotFoundError") {
       log("No port picked.");
     } else {
-      showDeviceError(`Couldn't talk to the board: ${messageOf(err)}. See "If it won't connect" below.`);
+      showDeviceError(`Couldn't talk to the board: ${messageOf(err)}. See Connection troubleshooting below.`);
       log(String(err && err.stack || err));
     }
     await releaseBoard();
@@ -333,7 +339,7 @@ function chipText(chip) {
 }
 
 // The device picker. mode "family": one family's devices (one card per variant group); "candidates":
-// the devices a chip can be; "hand": everything, for "I know what this is".
+// the devices a chip can be; "hand": everything, for "Advanced picker".
 function openPicker({ mode, family, ids, title, note }) {
   const groupsEl = $("device-groups");
   groupsEl.textContent = "";
@@ -342,14 +348,14 @@ function openPicker({ mode, family, ids, title, note }) {
     list = Object.keys(DEVICES).filter((id) => DEVICES[id].family === family && visible(id) && defaultVariant(id) === id);
     title = title || FAMILIES[family].pickPrompt;
     note = note || (family === "shiftlight"
-      ? "Every car's board is the same C3, so the page can't tell the car from the chip until one of these builds is on it. The page still checks the chip and its flash before writing anything."
-      : "The page still checks the chip and its flash before writing anything.");
+      ? "Several models share a chip. Choose your setup. Flasher checks the chip and flash size before writing."
+      : "Flasher checks the chip and flash size before writing.");
   } else if (mode === "candidates") {
     list = ids;
   } else {
     list = Object.keys(DEVICES);
-    title = "Pick by hand";
-    note = "Only do this if the automatic check got it wrong or couldn't run. A hand pick is trusted: the page still checks the chip family and that the image fits its flash, and nothing else.";
+    title = "Advanced picker";
+    note = "Use only if auto-detection failed. Selecting a board here skips model matching. The flasher only checks the chip family and available flash space.";
   }
   $("device-dialog-title").textContent = title || "Pick the device";
   $("device-dialog-note").textContent = note || "";
@@ -371,7 +377,29 @@ function openPicker({ mode, family, ids, title, note }) {
     for (const id of familyIds) grid.appendChild(deviceCard(id, mode === "hand" ? "hand" : "picker"));
     groupsEl.appendChild(grid);
   }
+  $("device-search").value = "";
+  $("picker-search").hidden = list.length < 5;
+  $("no-matches").hidden = true;
+  $("device-dialog-note").classList.toggle("note-warn", mode === "hand");
   if (!$("device-dialog").open) $("device-dialog").showModal();
+  groupsEl.parentElement.scrollTop = 0;
+}
+
+function filterDevices() {
+  const terms = $("device-search").value.trim().toLowerCase().split(/\s+/);
+  let total = 0;
+  for (const grid of $("device-groups").querySelectorAll(".device-grid")) {
+    let visible = 0;
+    for (const card of grid.children) {
+      card.hidden = !terms.every((term) => card.dataset.search.includes(term));
+      if (!card.hidden) visible++;
+    }
+    grid.hidden = !visible;
+    const title = grid.previousElementSibling;
+    if (title?.classList.contains("group-head")) title.hidden = grid.hidden;
+    total += visible;
+  }
+  $("no-matches").hidden = total > 0;
 }
 
 function deviceCard(id, source) {
@@ -379,12 +407,14 @@ function deviceCard(id, source) {
   const card = document.createElement("button");
   card.type = "button";
   card.className = "device-card";
+  card.dataset.search = [id, device.name, device.short, device.module, device.spec, device.blurb,
+    familyOf(id).name, device.variantLabel].join(" ").toLowerCase();
   const builds = releasesFor(id);
   const badges = [];
   if (device.comingSoon) badges.push(`<span class="badge">Coming soon</span>`);
   else if (!builds.length) badges.push(`<span class="badge">No build yet</span>`);
   if (device.verified === false) badges.push(`<span class="badge badge-warn">Not verified on the car</span>`);
-  card.innerHTML = `${art(device.art)}
+  card.innerHTML = `${deviceArt(device)}
     <span class="name">${escapeHtml(device.family === "shiftlight" ? device.short : device.name.replace(/^Dash screen, /, ""))}</span>
     <span class="module">${escapeHtml(device.module)}</span>
     <span class="spec">${escapeHtml(device.spec)}</span>
@@ -408,6 +438,11 @@ async function loadData() {
   } catch (err) {
     $("release-detail").textContent = `Couldn't load the device list or the builds (${messageOf(err)}). Reload the page.`;
     $("btn-connect").disabled = true;
+    $("family-buttons").setAttribute("aria-busy", "false");
+    $("release-panel").hidden = false;
+    $("step-flash").hidden = true;
+    $("release-detail").classList.add("note-bad");
+    $("release-detail").setAttribute("role", "alert");
     return false;
   }
   DEVICES = state.catalog.devices;
@@ -466,7 +501,7 @@ function otherDeviceOnBoard() {
 function openFlashDialog() {
   const device = DEVICES[state.deviceId];
   const release = state.release;
-  $("flash-art").innerHTML = art(device.art);
+  $("flash-art").innerHTML = deviceArt(device);
   $("flash-what").innerHTML = `<strong>${escapeHtml(device.name)}</strong> (${escapeHtml(device.module)}), build ${release.build}<br>
     <span class="note">${escapeHtml(howText())}</span>`;
   $("progress-wrap").hidden = true;
@@ -512,6 +547,8 @@ function setStage(text, fraction) {
   const indeterminate = fraction === null;
   $("progress").classList.toggle("indeterminate", indeterminate);
   $("progress-bar").style.width = indeterminate ? "" : `${Math.round(fraction * 100)}%`;
+  if (indeterminate) $("progress").removeAttribute("aria-valuenow");
+  else $("progress").setAttribute("aria-valuenow", String(Math.round(fraction * 100)));
   $("progress-pct").textContent = indeterminate ? "" : `${Math.round(fraction * 100)}%`;
 }
 
@@ -673,7 +710,7 @@ function checkChipAgainstPick(id) {
     throw new Refusal(`This chip has ${chip.flashMB} MB of flash and the ${device.name} image needs ${device.flashMB} MB.`);
   }
   if (state.pickSource !== "hand" && !fits(device, chip)) {
-    throw new Refusal(`The board on this port is an ${chipText(chip)}, and the ${device.name} is ${device.spec}. Press Connect again, or use "I know what this is" if you're sure.`);
+    throw new Refusal(`The board on this port is an ${chipText(chip)}, and the ${device.name} is ${device.spec}. Press Connect again, or use "Advanced picker" if you're sure.`);
   }
 }
 
@@ -724,14 +761,21 @@ function shortName(file) {
 
 // ---------------------------------------------------------------- render
 
+function boardMismatch() {
+  const device = DEVICES[state.deviceId];
+  if (!device || !state.chip) return false;
+  return state.pickSource === "hand" ? !fitsByHand(device, state.chip) : !fits(device, state.chip);
+}
+
 function howText() {
+  if (boardMismatch()) return "The last board detected doesn’t match this model.";
   const chipRead = !!state.chip;
   switch (state.pickSource) {
     case "firmware": return "Detected from the chip and the firmware on it";
     case "chip": return "Detected from the chip";
     case "hand": return "Picked by hand";
-    case "link": return chipRead ? "From the link; the chip fits" : "From the link. Connect checks the chip";
-    default: return chipRead ? "Picked; the chip fits" : "Picked. Connect checks the chip";
+    case "link": return chipRead ? "Selected by link · Chip matches" : "Selected by link · Connect to check your board";
+    default: return chipRead ? "Selected from library · Chip matches" : "Selected from library · Connect to check your board";
   }
 }
 
@@ -743,12 +787,33 @@ function render() {
   // not that the port is open.
   const connected = !!state.chip;
 
+  const detecting = state.busy && !$("flash-dialog").open;
+  $("usb-state").dataset.state = state.busy ? "busy" : connected ? "read" : "idle";
+  $("usb-state").textContent = state.busy ? (detecting ? "Detecting…" : "In progress")
+    : connected ? "Board detected" : "serial" in navigator ? "Not connected" : "Browse only";
   $("step-device").classList.toggle("ready", !!device);
+  $("setup-link").hidden = !!device;
+  const canConnect = "serial" in navigator;
+  $("btn-connect").hidden = !canConnect;
+  $("change-device").hidden = !device && canConnect;
+  $("change-device").textContent = device ? "Change device" : "Browse devices";
+  $("change-device").classList.toggle("on-dark", canConnect);
+  $("change-device").classList.toggle("btn-connect", !canConnect);
+  const image = device ? deviceImage(device) : "esp32.svg";
+  if ($("device-picked-art").getAttribute("src") !== image) $("device-picked-art").src = image;
+  $("release-panel").hidden = !device;
+  $("btn-manual").disabled = state.busy || !state.catalog;
+  $("change-device").disabled = state.busy;
+  for (const button of $("family-buttons").children) {
+    button.disabled = state.busy;
+    button.classList.toggle("selected", button.dataset.family === device?.family);
+  }
   $("device-picked").hidden = !device;
   $("device-hint").hidden = !!device;
   if (device) {
-    $("device-picked-art").innerHTML = art(device.art);
-    $("device-picked-name").textContent = `${device.name} · ${device.module}`;
+    $("device-family").textContent = familyOf(id).name;
+    $("device-picked-name").textContent = device.name;
+    $("device-module").textContent = device.module;
     $("device-picked-how").textContent = howText();
   }
 
@@ -766,8 +831,10 @@ function render() {
       input.name = "variant";
       input.value = variant;
       input.checked = variant === id;
+      input.disabled = state.busy;
       input.addEventListener("change", () => {
         choose(variant, state.pickSource === "hand" ? "hand" : "picker");
+        options.querySelector("input:checked")?.focus({ preventScroll: true });
       });
       const text = document.createElement("span");
       text.textContent = DEVICES[variant].variantLabel || DEVICES[variant].short;
@@ -779,9 +846,10 @@ function render() {
   $("chip-line").hidden = !state.chip;
   if (state.chip) $("chip-line").textContent = `${chipText(state.chip)} · ${state.chip.mac}`;
 
-  const layout = device ? layoutOnBoard() : null;
+  const mismatch = boardMismatch();
+  const layout = device && !mismatch ? layoutOnBoard() : null;
   const running = state.chip && state.chip.running;
-  const other = otherDeviceOnBoard();
+  const other = mismatch ? null : otherDeviceOnBoard();
   const latest = device ? latestBuildFor(id) : null;
   $("other-line").hidden = !other;
   if (other) {
@@ -804,12 +872,14 @@ function render() {
             : `Running build ${running.build}. Build ${latest} is newer, and Update keeps its settings.`;
   }
   $("btn-connect").disabled = state.busy || !("serial" in navigator) || !state.catalog;
-  $("btn-connect").textContent = state.busy && !$("flash-dialog").open ? "Connecting..." : connected ? "Connect again" : "Connect";
+  $("connect-text").textContent = detecting ? "Connecting…" : connected ? "Connect again" : "Connect via USB";
 
   $("step-firmware").classList.toggle("ready", !!release);
   $("bench-banner").hidden = !(release && release.bench);
   const plan = device && release && release.boards[id];
   $("release-unverified").hidden = true;
+  $("release-version").hidden = !plan;
+  if (plan) $("release-version").textContent = plan.version ? `${familyOf(id).versionLabel || "Version"} ${plan.version}` : `Build ${release.build}`;
   if (!device) {
     $("release-detail").textContent = "";
     $("release-source").textContent = "";
@@ -820,9 +890,7 @@ function render() {
     $("release-detail").textContent = `No build published for the ${device.name} yet.`;
     $("release-source").textContent = "";
   } else {
-    const family = familyOf(id);
-    $("release-detail").textContent = (release.notes || "") +
-      (plan.version ? ` ${family.versionLabel || "Firmware"} ${plan.version}.` : "");
+    $("release-detail").textContent = release.notes || "";
     const unverified = plan.verified === false || device.verified === false;
     if (unverified) {
       $("release-unverified").hidden = false;
@@ -837,16 +905,42 @@ function render() {
         : `Source: ${escapeHtml(plan.source || device.source)}@${escapeHtml(commit.slice(0, 7))}, a private repo.`;
   }
 
-  const canFlash = !!plan && ("serial" in navigator) && !state.busy;
+  const canFlash = !!plan && canConnect && !state.busy && !mismatch;
   $("btn-flash").disabled = !canFlash;
   $("step-flash").classList.toggle("ready", canFlash);
-  $("flash-hint").textContent = canFlash
-    ? `Build ${release.build} for the ${device.name}. You'll choose between Update and Fresh install next.`
+  $("flash-hint").classList.toggle("note-warn", mismatch);
+  $("flash-hint").textContent = mismatch
+    ? "This model doesn’t match the detected board. Change device or connect again to check another board."
+    : canFlash
+    ? "Review the selected firmware, then choose Update or Fresh install. Nothing is written until you confirm."
     : !("serial" in navigator)
       ? "Flashing needs Chrome or Edge on a computer."
       : device && !plan ? "Nothing to flash for this device yet." : "Pick a device and a build first.";
 
   renderAfter();
+}
+
+const FAMILY_ART = {
+  shiftlight: "shift.svg",
+  "r53-screen": "dash.svg",
+  "r53-bridge": "bridge.svg",
+  "pressure-node": "pressure.svg",
+  methanol: "methanol.svg",
+};
+
+function deviceImage(device) {
+  if (device.art?.kind === "screen") {
+    if (device.art.shape === "square") return "square.svg";
+    if (device.art.shape === "rect") return "rect.svg";
+    return "dash.svg";
+  }
+  return FAMILY_ART[device.family] || "esp32.svg";
+}
+
+function deviceArt(device) {
+  // Show C3 versus S3 when the same shift light can take either module.
+  if (device.family === "shiftlight" && device.art?.kind === "module") return art(device.art);
+  return `<img src="${deviceImage(device)}" alt="">`;
 }
 
 function renderFamilies() {
@@ -857,10 +951,19 @@ function renderFamilies() {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "btn btn-family";
-    button.innerHTML = `${art(family.art)}<span>${escapeHtml(family.name)}</span>`;
+    button.dataset.family = family.id;
+    const models = Object.keys(DEVICES).filter((id) => DEVICES[id].family === family.id && visible(id) && defaultVariant(id) === id);
+    const count = models.length;
+    const variantCount = count === 1 ? variantsOf(models[0]).length : 0;
+    const description = variantCount > 1 ? variantCount + " variants" : count === 1 ? "1 model" : count + " models";
+    const image = FAMILY_ART[family.id];
+    button.innerHTML = `<span class="family-art">${image ? `<img src="${image}" alt="" width="200" height="124">` : art(family.art)}</span>
+      <span class="family-name">${escapeHtml(family.name)}</span>
+      <span class="family-meta">${description}<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span>`;
     button.addEventListener("click", () => openPicker({ mode: "family", family: family.id }));
     buttons.appendChild(button);
   }
+  buttons.setAttribute("aria-busy", "false");
   const about = $("about-families");
   about.textContent = "";
   for (const family of state.catalog.families) {
@@ -932,9 +1035,9 @@ function art(spec) {
   if (!spec) return "";
   switch (spec.kind) {
     case "module": return moduleArt(spec.label, spec.color);
-    case "screen": return screenArt(spec.shape);
-    case "node": return nodeArt();
-    case "strip": return stripArt();
+    case "screen": return `<img src="${deviceImage({ art: spec })}" alt="">`;
+    case "node": return '<img src="pressure.svg" alt="">';
+    case "strip": return '<img src="shift.svg" alt="">';
     default: return "";
   }
 }
@@ -958,48 +1061,42 @@ function moduleArt(label, pcb) {
   </svg>`;
 }
 
-// A plain drawing of a dash screen: a round or a rectangular face with a gauge arc and a number.
-function screenArt(shape) {
-  const face = shape === "round"
-    ? `<circle cx="60" cy="55" r="44" fill="#0b0f14" stroke="#4b5563" stroke-width="3"/>
-       <path d="M 30 78 A 38 38 0 1 1 90 78" fill="none" stroke="#FFB000" stroke-width="6" stroke-linecap="round"/>`
-    : `<rect x="28" y="10" width="64" height="90" rx="8" fill="#0b0f14" stroke="#4b5563" stroke-width="3"/>
-       <rect x="36" y="20" width="36" height="6" rx="3" fill="#FFB000"/>`;
-  return `<svg viewBox="0 0 120 110" role="img" aria-label="${shape} dash screen">
-    ${face}
-    <text x="60" y="${shape === "round" ? 62 : 58}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="18" font-weight="500" fill="#F2F2F2">5940</text>
-  </svg>`;
-}
-
-// The pressure node: a square board with the six sensor barbs and the module on its left edge.
-function nodeArt() {
-  const barbs = [0, 1, 2].flatMap((col) => [0, 1].map((row) =>
-    `<circle cx="${50 + col * 16}" cy="${30 + row * 16}" r="5" fill="#e5e7eb" stroke="#4b5563"/>`)).join("");
-  return `<svg viewBox="0 0 120 110" role="img" aria-label="pressure node board">
-    <rect x="14" y="12" width="92" height="86" rx="5" fill="#14532d" stroke="#4b5563" stroke-width="1.5"/>
-    <rect x="18" y="20" width="20" height="34" rx="2" fill="#9ca3af"/>
-    ${barbs}
-    <rect x="46" y="64" width="22" height="16" rx="2" fill="#0b0f14" stroke="#374151"/>
-    <text x="57" y="76" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="500" fill="#FFB000">S3</text>
-    <rect x="80" y="84" width="20" height="10" rx="2" fill="#e5e7eb"/>
-    <rect x="78" y="64" width="22" height="8" rx="2" fill="#e5e7eb"/>
-  </svg>`;
-}
-
-// The shift light's strip: green, amber, red.
-function stripArt() {
-  const colours = ["#2BF06A", "#2BF06A", "#2BF06A", "#FFB000", "#FFB000", "#FF2E2E"];
-  const leds = colours.map((fill, i) => `<circle cx="${22 + i * 15.2}" cy="55" r="5.6" fill="${fill}"/>`).join("");
-  return `<svg viewBox="0 0 120 110" role="img" aria-label="shift light strip">
-    <rect x="10" y="42" width="100" height="26" rx="13" fill="#08110C" stroke="#4b5563" stroke-width="1.5"/>
-    ${leds}
-  </svg>`;
-}
-
 // ---------------------------------------------------------------- wire up
 
+function showGuide(id) {
+  const detail = $(id);
+  detail.open = true;
+  detail.querySelector("summary").focus({ preventScroll: true });
+  detail.scrollIntoView({ block: "start" });
+}
+
+function setTheme(dark) {
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  $("theme").setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+}
+
 async function init() {
-  if (!("serial" in navigator)) $("no-serial").hidden = false;
+  setTheme(document.documentElement.dataset.theme === "dark");
+  $("theme").addEventListener("click", () => {
+    setTheme(document.documentElement.dataset.theme !== "dark");
+    try { localStorage.setItem("flasher-theme", document.documentElement.dataset.theme); } catch {}
+  });
+  $("setup-link").addEventListener("click", () => showGuide("setup"));
+  $("help-link").addEventListener("click", () => showGuide("troubleshooting"));
+  $("change-device").addEventListener("click", () => {
+    $("device-title").focus({ preventScroll: true });
+    $("device-title").scrollIntoView({ block: "start" });
+  });
+  $("device-search").addEventListener("input", filterDevices);
+  document.querySelector(".skip").addEventListener("click", (event) => {
+    event.preventDefault();
+    $("device-title").focus();
+  });
+  if (!("serial" in navigator)) {
+    $("no-serial").hidden = false;
+    $("device-hint").querySelector("h1").textContent = "Find your firmware";
+    $("device-hint").querySelector("p").textContent = "Choose your device to check the latest version, release notes and hardware options.";
+  }
   $("btn-connect").addEventListener("click", connectAndDetect);
   $("btn-manual").addEventListener("click", () => openPicker({ mode: "hand" }));
   $("release-select").addEventListener("change", () => {

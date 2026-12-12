@@ -6,9 +6,11 @@ computer, over Web Serial with Espressif's esptool-js (pinned to 0.7.0 on jsDeli
 - **Shift light**, for every car: the R53 (C3 board, or the S3 SuperMini board that drives a dash
   screen), 86 / BRZ / FR-S, BMW E8x, BMW E9x, Haltech, MINI F55 / F56 / F57
 - **R53 dash screens**: the Waveshare 2.1 and 2.8C round LCDs (wired and Bluetooth builds), the
-  1.75 round AMOLED, the 2.41 AMOLED (V2 and V1), and a 2.16 AMOLED on an ESP32-C6 coming soon
+  1.75 round AMOLED, the 2.41 AMOLED (V2 and V1), and the square 2.16 AMOLED
+  (wired or Bluetooth on ESP32-S3, wired on ESP32-C6)
 - **R53 K-line + CAN board** (XIAO ESP32-S3), plain and dash screen builds
 - **Pressure CAN node** (ESP32-S3-WROOM-1-N4), plain and LCD builds
+- **F56 methanol controller** and its round display
 
 Live at **https://mrblahhhh.github.io/flasher/**. It replaced the R53 flasher at
 https://mrblahhhh.github.io/esp32-shift-light-R53-mini/ (and its per-car pages such as `86/`) on
@@ -18,7 +20,7 @@ they were for anything still pointing at them.
 ## The repo
 
 ```
-site/                 the page: index.html, flasher.js, style.css, devices.json
+site/                 the page: index.html, flasher.js, style.css, devices.json and SVG artwork
 publish/              the publishers (Linux, Python 3)
   flashsite.py          what they share: image checks, partition tables, signing, prune, verify
   publish_r53.py        R53 K-line + CAN board and dash screens
@@ -42,8 +44,11 @@ git -C ~/work/flasher worktree add ~/work/flasher-pages gh-pages   # on a new ma
 
 ## What the page does
 
-**Pick or detect.** Step 1 has Connect and, under it, one button per family ("Shift light",
-"R53 dash screen", ...) that opens a picker: the car for a shift light, the model for a screen.
+**Pick or detect.** Choose **Connect via USB** or browse the illustrated device library.
+The larger pickers let you search by model, module or chip. Selecting hardware shows the
+firmware version, release notes, available variants and installation options. Help and setup
+guides stay available below the library. The theme switch saves your preference in this browser.
+
 Connect reads the chip name, its flash size and its PSRAM, and keeps the devices whose
 `chip`, `flashMB` and `psramMB` in `devices.json` match exactly. Nothing assumes a chip family:
 an ESP32-C6 device is just one whose `chip` says so. Then it reads the partition table md5 at
@@ -57,15 +62,15 @@ a board running a published build is recognised by its firmware. If nothing is r
   firmware isn't published yet. Nothing is flashed.
 
 A device picked before Connect (from the picker or a link) is kept if the chip fits it exactly;
-if not, the page says so and goes by the board. **I know what this is** opens every device for a
+if not, the page says so and goes by the board. **Advanced picker** opens every device for a
 hand pick, which is trusted except that the chip family must match and the image must fit the
 flash (an unknown flash size refuses).
 
 **Variants.** Devices sharing a `variantGroup` are the same hardware with more than one build
 (bridge plain or with screen, a screen wired or Bluetooth, the 2.41 V2 or V1, the pressure node
-plain or LCD). A switch under the device picks between them.
+plain or LCD). Choose between them under Hardware variant in the Firmware panel.
 
-**Update vs Fresh install** (step 3's dialog), as on the old page:
+**Review & flash** offers two options.
 
 - **Update** writes the manifest's `update` list: the app, then otadata at `0xe000` (boot_app0,
   so the bootloader runs app0) on boards that have otadata, and a screen's boot clip. Never NVS,
@@ -93,8 +98,7 @@ when the flash dialog closes, and on leaving the page (never mid-write). The res
 
 **Also:** a red banner for a bench build; each build's source commit (the firmware repos are
 private, so no link); a warning for a build or device not yet verified on the car; a yellow
-banner and no Connect on browsers without Web Serial (Firefox, Safari, phones), where the
-devices and builds still show. esptool-js is only loaded on Connect.
+banner and a Browse devices button on browsers without Web Serial (Firefox, Safari, phones). esptool-js is only loaded on Connect.
 
 **Links.** `#family/model` picks a device (`#shiftlight/86`, `#r53-screen/lcd28c`,
 `#r53-bridge/screen`, `#pressure-node/plain`), `#family` opens that family's picker

@@ -19,7 +19,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGE_DIR = ROOT / "site"
-PAGE_FILES = ["index.html", "flasher.js", "style.css", "devices.json"]
+PAGE_FILES = [
+    "index.html", "flasher.js", "style.css", "devices.json",
+    "esp32.svg", "shift.svg", "dash.svg", "square.svg", "rect.svg",
+    "bridge.svg", "pressure.svg", "methanol.svg",
+]
 DEFAULT_SITE = Path(os.environ.get("FLASHER_SITE", ROOT.parent / "flasher-pages")).expanduser()
 OTA_KEY = Path("~/.config/methanol-keys/shiftlight-ota-signing.pem").expanduser()
 PIO = Path("~/.platformio/penv/bin/pio").expanduser()

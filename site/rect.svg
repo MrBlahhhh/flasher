@@ -1,0 +1,26 @@
+<svg viewBox="0 0 200 124" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="side" x2=".4" y2="1"><stop stop-color="#a2a9b9"/><stop offset=".18" stop-color="#191d24"/><stop offset=".77" stop-color="#4d525c"/><stop offset=".97" stop-color="#090b10"/></linearGradient>
+    <linearGradient id="glass" x2=".7" y2="1"><stop stop-color="#474e5a"/><stop offset=".55" stop-color="#0a1019"/><stop offset="1" stop-color="#080a0d"/></linearGradient>
+    <filter id="shade" x="-40%" y="-200%" width="180%" height="500%"><feGaussianBlur stdDeviation="3"/></filter>
+  </defs>
+  <ellipse cx="99" cy="108" rx="64" ry="5" fill="#152437" opacity=".25" filter="url(#shade)"/>
+  <g transform="translate(103 58) rotate(-6) skewX(-5) scale(1.42 .83)">
+    <rect x="-53" y="-44" width="96" height="96" rx="11" fill="url(#side)" stroke="#101318"/>
+    <rect x="-48" y="-48" width="96" height="96" rx="10" stroke="#0e1114" fill="url(#side)"/>
+    <rect x="-46" y="-46" width="92" height="92" rx="9" fill="#0a0c10"/>
+    <rect x="-42" y="-42" width="84" height="84" rx="6" fill="url(#glass)" stroke="#616875" stroke-width=".5"/>
+    <path d="M-42-35Q-42-42-35-42H31L-42 10Z" fill="#fff" opacity=".05"/>
+    <path d="M-36-30H-6" stroke="#fff" stroke-width="8" stroke-dasharray="4 2"/>
+    <path d="M-6-30H12" stroke="#ffad2c" stroke-width="8" stroke-dasharray="4 2"/>
+    <path d="M12-30H22" stroke="#ff5125" stroke-width="8" stroke-dasharray="4 2"/>
+    <path d="M24-30H36" stroke="#52332e" stroke-width="8" stroke-dasharray="4 2"/>
+    <path d="M-35 16H35" stroke="#454d58"/>
+    <rect x="14" y="21" width="22" height="15" rx="3" fill="#fc572c"/>
+    <g text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-weight="bold">
+      <text y="7" font-size="31" font-style="italic" letter-spacing="-2" transform="scale(.78 1)">5940</text>
+      <text x="-17" y="32" font-size="10" fill="#bec6d4" letter-spacing="2">RPM</text>
+      <text x="25" y="33" font-size="13">4</text>
+    </g>
+  </g>
+</svg>
