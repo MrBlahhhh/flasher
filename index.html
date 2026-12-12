@@ -3,192 +3,188 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ESP32 flasher</title>
-  <meta name="description" content="Put the firmware on a shift light (any car), an R53 dash screen, the R53 K-line + CAN board, the pressure CAN node or the methanol controller from Chrome or Edge, over USB.">
+  <title>Flasher · ESP32 firmware</title>
+  <meta name="description" content="Detect and update ESP32 shift lights, R53 dash screens, K-line and CAN boards, pressure nodes and methanol controllers over USB.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Schibsted+Grotesk:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="style.css">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23132A1F'/%3E%3Ccircle cx='14' cy='32' r='6' fill='%232BF06A'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23FFB000'/%3E%3Ccircle cx='50' cy='32' r='6' fill='%23FF2E2E'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&amp;display=swap">
+  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%2316191e'/%3E%3Cpath d='M13 10h20l-3 6H10zm-4 9h15l-3 6H6zm-4 9h8l-2 4H3z' fill='%23d2fc50'/%3E%3C/svg%3E">
+  <script>
+    try {
+      if (localStorage.getItem("flasher-theme") === "dark") document.documentElement.dataset.theme = "dark";
+    } catch {}
+  </script>
 </head>
 <body>
-  <div id="no-serial" class="banner banner-warn" hidden>
-    This browser can't talk to a USB serial port, so it can't flash. Use Chrome or Edge on a Windows, Mac, Linux or ChromeOS computer. You can still look up devices and builds here.
-  </div>
-  <div id="bench-banner" class="banner banner-danger" hidden>
-    Bench build: not from a published commit. For testing on our own boards only.
-  </div>
-
-  <main class="page">
-    <header class="header">
-      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
-        <rect width="64" height="64" rx="14" fill="#132A1F"/>
-        <rect x="6" y="25" width="52" height="14" rx="7" fill="#08110C"/>
-        <circle cx="12" cy="32" r="3.4" fill="#2BF06A"/>
-        <circle cx="19.4" cy="32" r="3.4" fill="#2BF06A"/>
-        <circle cx="26.8" cy="32" r="3.4" fill="#2BF06A"/>
-        <circle cx="34.2" cy="32" r="3.4" fill="#FFB000"/>
-        <circle cx="41.6" cy="32" r="3.4" fill="#FFB000"/>
-        <circle cx="49" cy="32" r="3.4" fill="#FF2E2E"/>
-      </svg>
-      <div>
-        <h1>Flasher</h1>
-        <p class="subtitle">Firmware for the shift lights, the R53 dash screens, the R53 K-line + CAN board, the pressure CAN node and the methanol controller, straight from the browser.</p>
+  <a class="skip" href="#device-title">Skip to device selection</a>
+  <header class="masthead">
+    <div class="wrap mast-inner">
+      <a class="brand" href="./" aria-label="Flasher home">
+        <svg viewBox="0 0 42 36" aria-hidden="true"><path fill="currentColor" d="M12 3h30l-4 8H8zM7 14h23l-4 8H3zM2.5 25H14l-4 8H0z"/></svg>
+        Flasher
+      </a>
+      <div class="utilities">
+        <span class="usb-state" id="usb-state" role="status">Not connected</span>
+        <button type="button" class="plain help-link" id="help-link" aria-label="Help"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.3"/><path d="M9 9a3 3 0 0 1 6 .4c0 2.2-3 2.4-3 4.3M12 17h.01"/></svg><span>Help</span></button>
+        <button type="button" class="plain theme" id="theme" aria-label="Switch to dark theme"><svg class="icon moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 14.2A9.3 9.3 0 0 1 9.8 3a9.3 9.3 0 1 0 11.2 11.2Z"/></svg><svg class="icon sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
       </div>
-    </header>
+    </div>
+  </header>
+  <main class="wrap">
+    <div id="no-serial" class="banner note-warn" hidden>To flash over USB, open this page in Chrome or Edge on a computer.</div>
+    <div id="bench-banner" class="banner note-bad" hidden>Bench build. This firmware is for testing only and has no published source commit.</div>
 
-    <p class="filter-note" id="filter-note" hidden></p>
+    <section id="step-device" class="hero" aria-label="USB device">
+      <div class="drawing" aria-hidden="true"><img id="device-picked-art" src="esp32.svg" alt="" width="620" height="320"></div>
+      <div class="hero-copy">
+        <div id="device-hint">
+          <h1>Connect your device</h1>
+          <p>Plug your board into this computer with a USB data cable. We'll detect the hardware and find the right firmware.</p>
+        </div>
+        <div id="device-picked" hidden>
+          <p class="eyebrow" id="device-family"></p>
+          <h1 id="device-picked-name"></h1>
+          <p id="device-module"></p>
+          <p class="how" id="device-picked-how"></p>
+        </div>
+        <div class="hero-buttons">
+          <button class="btn btn-connect" id="btn-connect" type="button" disabled><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V3m-3 3 3-3 3 3M6 11v3l6 4m6-9v3l-6 3"/><circle cx="6" cy="10" r="1.6"/><rect x="16.5" y="6" width="3" height="3"/><circle cx="12" cy="20" r="1.8" fill="currentColor"/></svg><span id="connect-text">Connect via USB</span></button>
+          <button class="btn on-dark" type="button" id="change-device" hidden>Change device</button>
+          <button type="button" class="on-dark plain" id="setup-link"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-2-6-3-10-2v15c4-1 7-.4 10 1.5C15 18.6 18 18 22 19V4c-4-1-8 0-10 2v14"/></svg>Setup guide</button>
+        </div>
+        <p class="chip-line" id="chip-line" hidden></p>
+      </div>
+    </section>
+    <div class="feedback" aria-live="polite">
+      <p class="note" id="layout-line" hidden></p>
+      <p class="note note-warn" id="other-line" hidden></p>
+      <p class="note note-bad" id="device-error" hidden></p>
+    </div>
+    <div class="release-panel" id="release-panel" hidden>
+      <section id="step-firmware" aria-label="Firmware">
+        <div class="section-title">
+          <h2>Firmware</h2>
+          <span id="release-version" hidden></span>
+        </div>
+        <fieldset class="variants" id="variant-row" hidden>
+          <legend>Hardware variant</legend>
+          <div class="variant-options" id="variant-options"></div>
+        </fieldset>
+        <label for="release-select" class="field-label">Release</label>
+        <select class="select" id="release-select" disabled><option>Select a device first</option></select>
+        <p id="release-detail"></p>
+        <p class="note" id="release-source"></p>
+      </section>
+      <section id="step-flash" aria-label="Installation">
+        <h2>Install</h2>
+        <p id="flash-hint"></p>
+        <p class="note note-warn" id="release-unverified" hidden></p>
+        <p class="bench-note"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v4m5-4v4M3 8h9v2a4.5 4.5 0 0 1-9 0zM7.5 14.5v2c0 4 4 4 6 4h2c2.5 0 4-1 4-4V11m-2-6h4v6h-4z"/></svg><span>Disconnect the board from the car before flashing.</span></p>
+        <button class="btn btn-primary" id="btn-flash" type="button" disabled>Review &amp; flash <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+      </section>
+    </div>
 
-    <section class="steps" aria-label="Flashing steps">
-      <article class="step" id="step-device">
-        <div class="step-head"><span class="step-num">1</span><h2>Device</h2></div>
-        <div class="step-body">
-          <p id="device-hint">Plug the board into the computer with a USB-C data cable and press Connect. The page reads the chip and works out what it is, or pick it below.</p>
-          <div class="picked" id="device-picked" hidden>
-            <span id="device-picked-art"></span>
-            <div>
-              <div class="name" id="device-picked-name"></div>
-              <div class="how" id="device-picked-how"></div>
-            </div>
+    <section class="library" aria-labelledby="device-title">
+      <div class="section-title">
+        <h2 id="device-title" tabindex="-1">Device library</h2>
+        <button class="plain" id="btn-manual" type="button" disabled><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h3m4 0h13M2 17h13m4 0h3"/><circle cx="7" cy="7" r="2.3"/><circle cx="17" cy="17" r="2.3"/></svg>Advanced picker</button>
+      </div>
+      <p class="filter-note" id="filter-note" hidden></p>
+      <div class="family-buttons" id="family-buttons" aria-busy="true"></div>
+      <noscript>Enable JavaScript to load the device library and firmware.</noscript>
+    </section>
+
+    <section id="guides" class="guides" aria-labelledby="help-title">
+      <h2 id="help-title">Help &amp; guides</h2>
+      <div class="help-list">
+        <details id="setup">
+          <summary><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-2-6-3-10-2v15c4-1 7-.4 10 1.5C15 18.6 18 18 22 19V4c-4-1-8 0-10 2v14"/></svg>Getting started</summary>
+          <div class="answer">
+            <ol>
+              <li>Work on the bench with the board disconnected from the car. Follow the power instructions for your model below.</li>
+              <li>Use Chrome or Edge on a computer. Connect a USB data cable, choose <strong>Connect via USB</strong> and select the serial port.</li>
+              <li>Check the model, variant and release. Choose <strong>Review &amp; flash</strong> to see the options before writing. An update keeps your settings. A fresh install erases the board.</li>
+            </ol>
+            <div id="about-families"></div>
           </div>
-          <fieldset class="variants" id="variant-row" hidden>
-            <legend class="note">Build</legend>
-            <div class="variant-options" id="variant-options"></div>
-          </fieldset>
-          <p class="chip-line" id="chip-line" hidden></p>
-          <p class="note" id="layout-line" hidden></p>
-          <p class="note note-warn" id="other-line" hidden></p>
-          <p class="note note-bad" id="device-error" hidden></p>
-        </div>
-        <div class="step-actions">
-          <button class="btn btn-primary btn-wide" id="btn-connect" type="button">Connect</button>
-        </div>
-        <div class="family-pick">
-          <span class="note">Or pick it:</span>
-          <div class="family-buttons" id="family-buttons"></div>
-        </div>
-        <button class="btn-link" id="btn-manual" type="button">I know what this is</button>
-      </article>
-
-      <article class="step" id="step-firmware">
-        <div class="step-head"><span class="step-num">2</span><h2>Firmware</h2></div>
-        <div class="step-body">
-          <label for="release-select" class="note">Build</label>
-          <select class="select" id="release-select" disabled>
-            <option>Pick a device first</option>
-          </select>
-          <p class="note" id="release-detail"></p>
-          <p class="note note-warn" id="release-unverified" hidden></p>
-          <p class="note" id="release-source"></p>
-        </div>
-      </article>
-
-      <article class="step" id="step-flash">
-        <div class="step-head"><span class="step-num">3</span><h2>Flash</h2></div>
-        <div class="step-body">
-          <p id="flash-hint">Pick a device and a build first.</p>
-        </div>
-        <div class="step-actions">
-          <button class="btn btn-primary btn-big" id="btn-flash" type="button" disabled>Flash</button>
-        </div>
-      </article>
-    </section>
-
-    <section class="info">
-      <div class="card">
-        <h3>Which device</h3>
-        <div id="about-families"></div>
-        <p>The page reads the chip, picks the build itself where it can, and tells you which build the board is already running. Flash it on the bench, disconnected from the car.</p>
-      </div>
-
-      <div class="card">
-        <h3>After flashing</h3>
-        <ol id="after-list"></ol>
-      </div>
-
-      <div class="card">
-        <h3>If it won't connect</h3>
-        <ul>
-          <li>Use a USB <strong>data</strong> cable. A lot of USB-C cables are charge-only and the board never shows up.</li>
-          <li>Close anything else holding the port: a serial monitor, PlatformIO, the Arduino IDE, another flasher tab.</li>
-          <li>Force the bootloader: hold <strong>BOOT</strong>, tap <strong>RST</strong>, let go of BOOT, then press Connect again. Plugging the cable in while holding BOOT does the same. On the SuperMini both buttons are next to the USB-C; on the XIAO they are the two tiny ones marked B and R.</li>
-          <li>A board whose USB-C drives a screen (the K-line + CAN board's screen build, the S3 SuperMini shift light, the pressure node's LCD build) never shows up on its own: hold <strong>BOOT</strong> while you plug it in, then Connect.</li>
-          <li>No driver needed. Every board uses the chip's own USB. In the port list it's usually "USB JTAG/serial debug unit" or "USB Serial Device". The 2.1 and 2.8 screens also have a second USB-C through a CH343 chip; if one port won't connect, try the other.</li>
-          <li>Chrome and Edge on a computer can do this. Firefox and Safari can't, and neither can a phone or a tablet.</li>
-        </ul>
-      </div>
-
-      <div class="card">
-        <h3>Source</h3>
-        <p>Each build names the commit it was built from. The firmware repos are private, so the page shows the commit without a link.</p>
-        <p>The shift light itself, the housing and the assembled version: <a href="https://ryansdesigns.geekopolis.com/shiftlight/" target="_blank" rel="noopener">ryansdesigns.geekopolis.com/shiftlight</a>. More on each car's shift light: <a href="https://mrblahhhh.github.io/car/tech/2026/07/11/r53-esp32-shift-light.html" target="_blank" rel="noopener">the shift light page</a>.</p>
+        </details>
+        <details id="troubleshooting">
+          <summary><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v4m5-4v4M3 8h9v2a4.5 4.5 0 0 1-9 0zM7.5 14.5v2c0 4 4 4 6 4h2c2.5 0 4-1 4-4V11m-2-6h4v6h-4z"/></svg>Connection troubleshooting</summary>
+          <div class="answer">
+            <ul>
+              <li>Check the cable supports data. A charge-only cable powers the board without showing a port.</li>
+              <li>Close other flasher tabs, serial monitors, PlatformIO and the Arduino IDE if they have the port open.</li>
+              <li>To enter the bootloader, hold <strong>BOOT</strong>, tap <strong>RST</strong>, then release <strong>BOOT</strong>. The XIAO labels these buttons B and R. On a SuperMini, both sit beside USB-C.</li>
+              <li>If the USB-C port drives a screen, hold <strong>BOOT</strong> while plugging in the board. This applies to the K-line + CAN screen build, the S3 SuperMini shift light and the pressure node LCD build.</li>
+              <li>Look for “USB JTAG/serial debug unit” or “USB Serial Device”. The 2.1 and 2.8 screens also have a USB-C port through a CH343 chip. If one port fails, try the other.</li>
+            </ul>
+          </div>
+        </details>
+        <details id="after">
+          <summary><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11a9 9 0 1 1-5-7M8 11l4 4 9-11"/></svg>After flashing</summary>
+          <div class="answer"><ol id="after-list"></ol></div>
+        </details>
+        <details>
+          <summary><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-13-4 16"/></svg>Firmware sources &amp; links</summary>
+          <div class="answer">
+            <p>Each release identifies the source commit. Private repositories show the commit ID without a link.</p>
+            <p>Bookmark a device by copying its URL once selected. For example, <a href="#shiftlight/86">#shiftlight/86</a> selects the 86 / BRZ / FR-S shift light.</p>
+            <p><a href="https://ryansdesigns.geekopolis.com/shiftlight/" target="_blank" rel="noopener">Shift light hardware</a> · <a href="https://mrblahhhh.github.io/car/tech/2026/07/11/r53-esp32-shift-light.html" target="_blank" rel="noopener">Supported cars and installation</a></p>
+          </div>
+        </details>
       </div>
     </section>
-
-    <footer class="footer">
-      <p>Every file is checked against its sha256 before anything is written, and read back by md5 after.</p>
-      <p>Flashing uses Espressif's <a href="https://github.com/espressif/esptool-js" target="_blank" rel="noopener">esptool-js</a> (Apache-2.0). Links to one device: add <code>#family/model</code> to this page's address, for example <a href="#shiftlight/86"><code>#shiftlight/86</code></a>.</p>
-    </footer>
   </main>
+  <footer class="wrap footer">
+    <span><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4m-3-8 8 3v6c0 5-3 8-8 11-5-3-8-6-8-11V5z"/></svg>SHA-256 download checks · MD5 readback verification</span>
+    <a href="https://github.com/espressif/esptool-js" target="_blank" rel="noopener">esptool-js · Apache 2.0 <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6H8m10 0v10"/></svg></a>
+  </footer>
 
-  <dialog id="device-dialog" aria-labelledby="device-dialog-title">
+  <dialog id="device-dialog" aria-labelledby="device-dialog-title" aria-describedby="device-dialog-note">
     <div class="modal-head">
-      <h2 id="device-dialog-title">Pick the device</h2>
-      <button class="modal-close" type="button" data-close aria-label="Close">&times;</button>
+      <h2 id="device-dialog-title">Choose a device</h2>
+      <button class="modal-close" type="button" data-close aria-label="Close"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12m0-12L6 18"/></svg></button>
     </div>
     <div class="modal-body">
       <p class="note" id="device-dialog-note"></p>
+      <label class="search" id="picker-search"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="device-search" type="search" autocomplete="off" placeholder="Search models, boards or chips" aria-label="Search models, boards or chips"></label>
       <div id="device-groups"></div>
+      <p id="no-matches" hidden role="status">No matching devices. Try a model name or chip.</p>
     </div>
   </dialog>
 
   <dialog id="flash-dialog" aria-labelledby="flash-dialog-title">
     <div class="modal-head">
-      <h2 id="flash-dialog-title">Flash</h2>
-      <button class="modal-close" type="button" data-close aria-label="Close">&times;</button>
+      <h2 id="flash-dialog-title">Flash firmware</h2>
+      <button class="modal-close" type="button" data-close aria-label="Close"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12m0-12L6 18"/></svg></button>
     </div>
     <div class="modal-body">
-      <div class="flash-summary">
-        <span id="flash-art"></span>
-        <div id="flash-what"></div>
-      </div>
-
+      <div class="flash-summary"><span id="flash-art"></span><div id="flash-what"></div></div>
       <div class="choices" id="flash-choices">
         <label class="choice" id="choice-update">
           <input type="radio" name="mode" value="update" checked>
-          <span>
-            <span class="title">Update</span>
-            <span class="desc" id="update-desc">Writes the new firmware only. Saved settings stay as they are.</span>
-          </span>
+          <span><span class="title">Update</span>
+          <span class="desc" id="update-desc">Install firmware and keep saved settings.</span></span>
         </label>
         <label class="choice choice-danger">
           <input type="radio" name="mode" value="fresh">
-          <span>
-            <span class="title">Fresh install: erases the board</span>
-            <span class="desc">Wipes the whole flash, saved settings included, and writes everything. What a new board needs. It starts on the default settings.</span>
-          </span>
+          <span><span class="title">Fresh install</span>
+          <span class="desc"><strong>Erases the entire board, including saved settings.</strong> Installs all files and starts with default settings. Use this for a new board.</span></span>
         </label>
       </div>
-
       <div class="flash-go">
-        <button class="btn btn-primary btn-big" id="btn-start" type="button">Update now</button>
-        <button class="btn btn-primary btn-big" id="btn-next" type="button" hidden>Flash the next board</button>
+        <button class="btn btn-primary" id="btn-start" type="button">Update now</button>
+        <button class="btn btn-primary" id="btn-next" type="button" hidden>Flash the next board</button>
       </div>
-
       <div class="progress-wrap" id="progress-wrap" hidden>
-        <div class="progress-label"><span id="progress-stage">Starting</span><span id="progress-pct"></span></div>
-        <div class="progress" id="progress"><div class="progress-bar" id="progress-bar"></div></div>
+        <div class="progress-label"><span id="progress-stage" role="status">Starting</span><span id="progress-pct"></span></div>
+        <div class="progress" id="progress" role="progressbar" aria-labelledby="progress-stage"><div class="progress-bar" id="progress-bar"></div></div>
       </div>
-
-      <div class="result" id="result" hidden></div>
-
-      <details class="log" id="log-details">
-        <summary>Serial log</summary>
-        <pre id="log"></pre>
-      </details>
+      <div class="result" id="result" role="status" hidden></div>
+      <details class="log" id="log-details"><summary>Serial log</summary><pre id="log"></pre></details>
     </div>
   </dialog>
-
-  <script type="module" src="flasher.js"></script>
+  <script type="module" src="flasher.js?v=2"></script>
 </body>
 </html>
