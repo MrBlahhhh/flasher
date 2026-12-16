@@ -33,11 +33,11 @@
         "shape": "round"
       },
       "versionLabel": "Screen firmware",
-      "about": "<strong>R53 dash screens.</strong> The Waveshare ESP32-S3 2.1in and 2.8in round LCDs, the 1.75in round AMOLED, the 2.41in AMOLED and the 2.16in square AMOLED (ESP32-S3 or ESP32-C6). Flash the screen on its own, unplugged from the board it runs off. The ESP32-S3 ones all have the same chip, so the first time the page asks which one it is; after that it knows from the firmware. Not sure whether a 2.41 is the V1 or V2 board: flash the V2 build, and if the screen stays dark, the V1. The 2.1, 2.8C and S3 2.16 also have a Bluetooth build, for the R53 Shift Light C3 board or (from 0.1.4) the K-line + CAN board, which takes two Bluetooth screens with the full K-line data; the C6 2.16 is Bluetooth only. A Bluetooth screen pairs with one shift light, and only the paired screen can Save a pressure node setup: to pair a different one, turn the key off and on, then hold the shift light line on the screen's Display page within a minute.",
+      "about": "<strong>R53 dash screens.</strong> The Waveshare ESP32-S3 2.1in and 2.8in round LCDs, the 1.75in round AMOLED, the 2.41in AMOLED and the 2.16in square AMOLED (ESP32-S3 or ESP32-C6). Flash the screen on its own, unplugged from the board it runs off. The ESP32-S3 ones all have the same chip, so the first time the page asks which one it is; after that it knows from the firmware. Not sure whether a 2.41 is the V1 or V2 board: flash the V2 build, and if the screen stays dark, the V1. The 2.1, 2.8C and S3 2.16 also have a Bluetooth build, for the R53 Shift Light C3 board or (from 0.1.4) the K-line + CAN board, which takes two Bluetooth screens with the full K-line data; the C6 2.16 is Bluetooth only. A Bluetooth screen pairs by itself with the first board it finds, preferring a K-line + CAN board. To pair a second screen, or move one to another board, turn the key off and on, then open Display → Pair on the screen within a minute and confirm. Only a paired screen can change presets or Save a pressure node setup.",
       "after": [
         "The screen plays its boot animation and starts on the Gauges page.",
         "A wired screen says <strong>No bridge</strong> until it's plugged into the S3 SuperMini shift light board or the K-line + CAN board's screen build. One USB-C cable between them: the board powers the screen.",
-        "A Bluetooth screen says <strong>Searching</strong>, then pairs with the nearest R53 Shift Light C3 board it hears. Power it from any USB supply."
+        "A Bluetooth screen says <strong>Searching</strong>, then pairs with the nearest K-line + CAN board (bridge 390 or later) or R53 Shift Light C3 board it hears. Power it from any USB supply."
       ]
     },
     {
@@ -366,20 +366,20 @@
       "flashMB": 16,
       "psramMB": 8,
       "spec": "ESP32-S3 · 16 MB flash · 8 MB PSRAM",
-      "blurb": "The 2.1 for the R53 Shift Light C3 board, over Bluetooth with no cable: RPM, coolant, throttle, speed, fuel, an AEM wideband, and boost and timing from a DME with the CAN broadcast patch.",
+      "blurb": "The 2.1 over Bluetooth with no cable. On the K-line + CAN board (bridge 390 or later) it shows everything a wired screen does. On the R53 Shift Light C3 board: RPM, coolant, throttle, speed, fuel, an AEM wideband, and boost and timing from a DME with the CAN broadcast patch.",
       "art": {
         "kind": "screen",
         "shape": "round"
       },
       "updateGroup": "r53-screen/lcd21",
       "variantGroup": "r53-screen/lcd21",
-      "variantLabel": "Bluetooth, for the C3 board",
+      "variantLabel": "Bluetooth",
       "tags": [
         "r53"
       ],
       "ledText": "the screen lights up and says Searching",
       "keepsText": "Its brightness, boost units, graph set and the page it was on stay as they are.",
-      "freshText": "It plays its boot animation, then pairs with the nearest R53 Shift Light C3 board it hears and keeps it. To pair with another one: Display page, hold the shift light line."
+      "freshText": "It plays its boot animation, then pairs with the nearest K-line + CAN board or R53 Shift Light C3 board it hears and keeps it. To pair with another one: restart that board, then Display → Pair within a minute."
     },
     "r53-screen/lcd28c": {
       "family": "r53-screen",
@@ -421,20 +421,20 @@
       "flashMB": 16,
       "psramMB": 8,
       "spec": "ESP32-S3 · 16 MB flash · 8 MB PSRAM",
-      "blurb": "The 2.8C for the R53 Shift Light C3 board, over Bluetooth with no cable: RPM, coolant, throttle, speed, fuel, an AEM wideband, and boost and timing from a DME with the CAN broadcast patch.",
+      "blurb": "The 2.8C over Bluetooth with no cable. On the K-line + CAN board (bridge 390 or later) it shows everything a wired screen does. On the R53 Shift Light C3 board: RPM, coolant, throttle, speed, fuel, an AEM wideband, and boost and timing from a DME with the CAN broadcast patch.",
       "art": {
         "kind": "screen",
         "shape": "round"
       },
       "updateGroup": "r53-screen/lcd28c",
       "variantGroup": "r53-screen/lcd28c",
-      "variantLabel": "Bluetooth, for the C3 board",
+      "variantLabel": "Bluetooth",
       "tags": [
         "r53"
       ],
       "ledText": "the screen lights up and says Searching",
       "keepsText": "Its brightness, boost units, graph set and the page it was on stay as they are.",
-      "freshText": "It plays its boot animation, then pairs with the nearest R53 Shift Light C3 board it hears and keeps it. To pair with another one: Display page, hold the shift light line."
+      "freshText": "It plays its boot animation, then pairs with the nearest K-line + CAN board or R53 Shift Light C3 board it hears and keeps it. To pair with another one: restart that board, then Display → Pair within a minute."
     },
     "r53-screen/amoled175": {
       "family": "r53-screen",
@@ -571,7 +571,7 @@
       "blurb": "The same board, paired over Bluetooth with the R53 Shift Light board. Power it from any USB supply.",
       "updateGroup": "r53-screen/amoled216",
       "variantGroup": "r53-screen/amoled216",
-      "variantLabel": "Bluetooth, for the C3 board",
+      "variantLabel": "Bluetooth",
       "ledText": "the screen lights up and says Searching",
       "freshText": "It plays its boot animation, then says Searching and pairs with the nearest R53 Shift Light board it hears."
     },
