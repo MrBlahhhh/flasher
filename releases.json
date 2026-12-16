@@ -765,6 +765,311 @@
     },
     {
       "series": "r53",
+      "build": 27,
+      "date": "2026-12-16",
+      "bench": false,
+      "notes": "Screen 0.1.9 for the 2.1 and 2.8C: fixes the picture doubling or slipping on the gauges (less PSRAM load, 16 MHz pixel clock on the wired builds). Not yet checked on a screen.",
+      "boards": {
+        "r53-screen/lcd21": {
+          "env": "screen-lcd21",
+          "source": "R53_Mini_Kline_Canbus_Logger_Shiftlight",
+          "sourceRepo": null,
+          "sourceCommit": "157e45a6c73ff45f1e13f7b22e70000aa91ac0f1",
+          "version": "0.1.9",
+          "verified": true,
+          "partitionTable": {
+            "offset": "0x8000",
+            "size": 3072,
+            "md5": "e35927aef5a41f0c06034a1a8ca04462"
+          },
+          "partitions": {
+            "nvs": "0x9000",
+            "phy_init": "0xf000",
+            "factory": "0x10000",
+            "bootclip": "0x710000"
+          },
+          "update": [
+            {
+              "what": "app",
+              "path": "firmware/r53/27/screen-lcd21/screen-lcd21-build27.bin",
+              "offset": "0x10000",
+              "size": 1393616,
+              "md5": "346944c22e57657c9a18cac39a2291f2",
+              "sha256": "60daca7037557250fc7a07157c8284f6f0d11d5a595289fc05283b1306cb27d0"
+            },
+            {
+              "what": "bootclip",
+              "path": "firmware/r53/27/screen-lcd21/bootclip.bin",
+              "offset": "0x710000",
+              "size": 2762997,
+              "md5": "aef43122eea9d8790a3a9a2db7b9ffef",
+              "sha256": "f916c27462d8270157e981a305606bcb9626c84480b978ec474eefed3e5af176"
+            }
+          ],
+          "fresh": [
+            {
+              "what": "bootloader",
+              "path": "firmware/r53/27/screen-lcd21/bootloader.bin",
+              "offset": "0x0",
+              "size": 22288,
+              "md5": "681843049e5d5173f2f1a48bae8d3979",
+              "sha256": "419bfa06e850735951dcefa472258b7e8bf6efdbfcfbb3f6b7c43e75d92e935e"
+            },
+            {
+              "what": "partitions",
+              "path": "firmware/r53/27/screen-lcd21/partitions.bin",
+              "offset": "0x8000",
+              "size": 3072,
+              "md5": "e35927aef5a41f0c06034a1a8ca04462",
+              "sha256": "5b23642c6ede45c3602c23409918b3cda937e683ace36f20b3f182cc29c203a9"
+            },
+            {
+              "what": "app",
+              "path": "firmware/r53/27/screen-lcd21/screen-lcd21-build27.bin",
+              "offset": "0x10000",
+              "size": 1393616,
+              "md5": "346944c22e57657c9a18cac39a2291f2",
+              "sha256": "60daca7037557250fc7a07157c8284f6f0d11d5a595289fc05283b1306cb27d0"
+            },
+            {
+              "what": "bootclip",
+              "path": "firmware/r53/27/screen-lcd21/bootclip.bin",
+              "offset": "0x710000",
+              "size": 2762997,
+              "md5": "aef43122eea9d8790a3a9a2db7b9ffef",
+              "sha256": "f916c27462d8270157e981a305606bcb9626c84480b978ec474eefed3e5af176"
+            }
+          ],
+          "ota": null,
+          "bootClip": true,
+          "screenVersion": "0.1.9"
+        },
+        "r53-screen/lcd21-ble": {
+          "env": "screen-lcd21-ble",
+          "source": "R53_Mini_Kline_Canbus_Logger_Shiftlight",
+          "sourceRepo": null,
+          "sourceCommit": "157e45a6c73ff45f1e13f7b22e70000aa91ac0f1",
+          "version": "0.1.9",
+          "verified": true,
+          "partitionTable": {
+            "offset": "0x8000",
+            "size": 3072,
+            "md5": "e35927aef5a41f0c06034a1a8ca04462"
+          },
+          "partitions": {
+            "nvs": "0x9000",
+            "phy_init": "0xf000",
+            "factory": "0x10000",
+            "bootclip": "0x710000"
+          },
+          "update": [
+            {
+              "what": "app",
+              "path": "firmware/r53/27/screen-lcd21-ble/screen-lcd21-ble-build27.bin",
+              "offset": "0x10000",
+              "size": 1583296,
+              "md5": "49f042eb4e35814e9521dd43943dca1c",
+              "sha256": "c199644f88e8f297bf4067da9360d95f2464632d1795a75249e201bd432eb5eb"
+            },
+            {
+              "what": "bootclip",
+              "path": "firmware/r53/27/screen-lcd21-ble/bootclip.bin",
+              "offset": "0x710000",
+              "size": 2762997,
+              "md5": "aef43122eea9d8790a3a9a2db7b9ffef",
+              "sha256": "f916c27462d8270157e981a305606bcb9626c84480b978ec474eefed3e5af176"
+            }
+          ],
+          "fresh": [
+            {
+              "what": "bootloader",
+              "path": "firmware/r53/27/screen-lcd21-ble/bootloader.bin",
+              "offset": "0x0",
+              "size": 22288,
+              "md5": "5c373b7da6d1caa5330fc199442acbbc",
+              "sha256": "ee3a6168abbaca30560d0d6e0bb64f40449c75f0e538c9b631ac8f8281a75ef0"
+            },
+            {
+              "what": "partitions",
+              "path": "firmware/r53/27/screen-lcd21-ble/partitions.bin",
+              "offset": "0x8000",
+              "size": 3072,
+              "md5": "e35927aef5a41f0c06034a1a8ca04462",
+              "sha256": "5b23642c6ede45c3602c23409918b3cda937e683ace36f20b3f182cc29c203a9"
+            },
+            {
+              "what": "app",
+              "path": "firmware/r53/27/screen-lcd21-ble/screen-lcd21-ble-build27.bin",
+              "offset": "0x10000",
+              "size": 1583296,
+              "md5": "49f042eb4e35814e9521dd43943dca1c",
+              "sha256": "c199644f88e8f297bf4067da9360d95f2464632d1795a75249e201bd432eb5eb"
+            },
+            {
+              "what": "bootclip",
+              "path": "firmware/r53/27/screen-lcd21-ble/bootclip.bin",
+              "offset": "0x710000",
+              "size": 2762997,
+              "md5": "aef43122eea9d8790a3a9a2db7b9ffef",
+              "sha256": "f916c27462d8270157e981a305606bcb9626c84480b978ec474eefed3e5af176"
+            }
+          ],
+          "ota": null,
+          "bootClip": true,
+          "screenVersion": "0.1.9"
+        },
+        "r53-screen/lcd28c": {
+          "env": "screen-lcd28c",
+          "source": "R53_Mini_Kline_Canbus_Logger_Shiftlight",
+          "sourceRepo": null,
+          "sourceCommit": "157e45a6c73ff45f1e13f7b22e70000aa91ac0f1",
+          "version": "0.1.9",
+          "verified": true,
+          "partitionTable": {
+            "offset": "0x8000",
+            "size": 3072,
+            "md5": "e35927aef5a41f0c06034a1a8ca04462"
+          },
+          "partitions": {
+            "nvs": "0x9000",
+            "phy_init": "0xf000",
+            "factory": "0x10000",
+            "bootclip": "0x710000"
+          },
+          "update": [
+            {
+              "what": "app",
+              "path": "firmware/r53/27/screen-lcd28c/screen-lcd28c-build27.bin",
+              "offset": "0x10000",
+              "size": 1393648,
+              "md5": "a69c0f8c634cf021d992292084c01036",
+              "sha256": "f4ff089c58404806944be3b20920aba14c8b65dd280d4dd7b78785ee8ebc9500"
+            },
+            {
+              "what": "bootclip",
+              "path": "firmware/r53/27/screen-lcd28c/bootclip.bin",
+              "offset": "0x710000",
+              "size": 2762997,
+              "md5": "aef43122eea9d8790a3a9a2db7b9ffef",
+              "sha256": "f916c27462d8270157e981a305606bcb9626c84480b978ec474eefed3e5af176"
+            }
+          ],
+          "fresh": [
+            {
+              "what": "bootloader",
+              "path": "firmware/r53/27/screen-lcd28c/bootloader.bin",
+              "offset": "0x0",
+              "size": 22288,
+              "md5": "f22bc4cae4aba31463088cb8f46cd304",
+              "sha256": "312251f56977dc41552352322710c60affd0371e8a827c1769674ab0222196aa"
+            },
+            {
+              "what": "partitions",
+              "path": "firmware/r53/27/screen-lcd28c/partitions.bin",
+              "offset": "0x8000",
+              "size": 3072,
+              "md5": "e35927aef5a41f0c06034a1a8ca04462",
+              "sha256": "5b23642c6ede45c3602c23409918b3cda937e683ace36f20b3f182cc29c203a9"
+            },
+            {
+              "what": "app",
+              "path": "firmware/r53/27/screen-lcd28c/screen-lcd28c-build27.bin",
+              "offset": "0x10000",
+              "size": 1393648,
+              "md5": "a69c0f8c634cf021d992292084c01036",
+              "sha256": "f4ff089c58404806944be3b20920aba14c8b65dd280d4dd7b78785ee8ebc9500"
+            },
+            {
+              "what": "bootclip",
+              "path": "firmware/r53/27/screen-lcd28c/bootclip.bin",
+              "offset": "0x710000",
+              "size": 2762997,
+              "md5": "aef43122eea9d8790a3a9a2db7b9ffef",
+              "sha256": "f916c27462d8270157e981a305606bcb9626c84480b978ec474eefed3e5af176"
+            }
+          ],
+          "ota": null,
+          "bootClip": true,
+          "screenVersion": "0.1.9"
+        },
+        "r53-screen/lcd28c-ble": {
+          "env": "screen-lcd28c-ble",
+          "source": "R53_Mini_Kline_Canbus_Logger_Shiftlight",
+          "sourceRepo": null,
+          "sourceCommit": "157e45a6c73ff45f1e13f7b22e70000aa91ac0f1",
+          "version": "0.1.9",
+          "verified": true,
+          "partitionTable": {
+            "offset": "0x8000",
+            "size": 3072,
+            "md5": "e35927aef5a41f0c06034a1a8ca04462"
+          },
+          "partitions": {
+            "nvs": "0x9000",
+            "phy_init": "0xf000",
+            "factory": "0x10000",
+            "bootclip": "0x710000"
+          },
+          "update": [
+            {
+              "what": "app",
+              "path": "firmware/r53/27/screen-lcd28c-ble/screen-lcd28c-ble-build27.bin",
+              "offset": "0x10000",
+              "size": 1583328,
+              "md5": "78a8760ae5009b7c933643b5dc802b85",
+              "sha256": "5ec0ee934257ec222d1e588ee681f24815f88a5d775a5fe8681cdfa752abe2d2"
+            },
+            {
+              "what": "bootclip",
+              "path": "firmware/r53/27/screen-lcd28c-ble/bootclip.bin",
+              "offset": "0x710000",
+              "size": 2762997,
+              "md5": "aef43122eea9d8790a3a9a2db7b9ffef",
+              "sha256": "f916c27462d8270157e981a305606bcb9626c84480b978ec474eefed3e5af176"
+            }
+          ],
+          "fresh": [
+            {
+              "what": "bootloader",
+              "path": "firmware/r53/27/screen-lcd28c-ble/bootloader.bin",
+              "offset": "0x0",
+              "size": 22288,
+              "md5": "a4012df7b01da11b756ed4947022aab2",
+              "sha256": "bc003a05b56b0a6b28aac3ce7af3d2aeb93753815366c3b17e6b1168ab38232e"
+            },
+            {
+              "what": "partitions",
+              "path": "firmware/r53/27/screen-lcd28c-ble/partitions.bin",
+              "offset": "0x8000",
+              "size": 3072,
+              "md5": "e35927aef5a41f0c06034a1a8ca04462",
+              "sha256": "5b23642c6ede45c3602c23409918b3cda937e683ace36f20b3f182cc29c203a9"
+            },
+            {
+              "what": "app",
+              "path": "firmware/r53/27/screen-lcd28c-ble/screen-lcd28c-ble-build27.bin",
+              "offset": "0x10000",
+              "size": 1583328,
+              "md5": "78a8760ae5009b7c933643b5dc802b85",
+              "sha256": "5ec0ee934257ec222d1e588ee681f24815f88a5d775a5fe8681cdfa752abe2d2"
+            },
+            {
+              "what": "bootclip",
+              "path": "firmware/r53/27/screen-lcd28c-ble/bootclip.bin",
+              "offset": "0x710000",
+              "size": 2762997,
+              "md5": "aef43122eea9d8790a3a9a2db7b9ffef",
+              "sha256": "f916c27462d8270157e981a305606bcb9626c84480b978ec474eefed3e5af176"
+            }
+          ],
+          "ota": null,
+          "bootClip": true,
+          "screenVersion": "0.1.9"
+        }
+      }
+    },
+    {
+      "series": "r53",
       "build": 26,
       "date": "2026-12-12",
       "bench": false,
@@ -919,302 +1224,6 @@
           ],
           "ota": null,
           "firmwareBuild": 393
-        },
-        "r53-screen/lcd21": {
-          "env": "screen-lcd21",
-          "source": "R53_Mini_Kline_Canbus_Logger_Shiftlight",
-          "sourceRepo": null,
-          "sourceCommit": "7633597c8e9f18d9c90ec15b7c1cf7fe812bc2ff",
-          "version": "0.1.8",
-          "verified": true,
-          "partitionTable": {
-            "offset": "0x8000",
-            "size": 3072,
-            "md5": "e35927aef5a41f0c06034a1a8ca04462"
-          },
-          "partitions": {
-            "nvs": "0x9000",
-            "phy_init": "0xf000",
-            "factory": "0x10000",
-            "bootclip": "0x710000"
-          },
-          "update": [
-            {
-              "what": "app",
-              "path": "firmware/r53/26/screen-lcd21/screen-lcd21-build26.bin",
-              "offset": "0x10000",
-              "size": 1393568,
-              "md5": "76c7e92800be807260ebed54299eda16",
-              "sha256": "1eb7bb102c3b78ae20f1c67ebb02fa11b5319f1103f1b630b437d660a92c8255"
-            },
-            {
-              "what": "bootclip",
-              "path": "firmware/r53/26/screen-lcd21/bootclip.bin",
-              "offset": "0x710000",
-              "size": 2762997,
-              "md5": "aef43122eea9d8790a3a9a2db7b9ffef",
-              "sha256": "f916c27462d8270157e981a305606bcb9626c84480b978ec474eefed3e5af176"
-            }
-          ],
-          "fresh": [
-            {
-              "what": "bootloader",
-              "path": "firmware/r53/26/screen-lcd21/bootloader.bin",
-              "offset": "0x0",
-              "size": 22288,
-              "md5": "bd9660cff065720d7f15811515252ae2",
-              "sha256": "a7127e240f52b526be3d3b012a072539e6b9f551cb9ad943049aa6e1f69269bb"
-            },
-            {
-              "what": "partitions",
-              "path": "firmware/r53/26/screen-lcd21/partitions.bin",
-              "offset": "0x8000",
-              "size": 3072,
-              "md5": "e35927aef5a41f0c06034a1a8ca04462",
-              "sha256": "5b23642c6ede45c3602c23409918b3cda937e683ace36f20b3f182cc29c203a9"
-            },
-            {
-              "what": "app",
-              "path": "firmware/r53/26/screen-lcd21/screen-lcd21-build26.bin",
-              "offset": "0x10000",
-              "size": 1393568,
-              "md5": "76c7e92800be807260ebed54299eda16",
-              "sha256": "1eb7bb102c3b78ae20f1c67ebb02fa11b5319f1103f1b630b437d660a92c8255"
-            },
-            {
-              "what": "bootclip",
-              "path": "firmware/r53/26/screen-lcd21/bootclip.bin",
-              "offset": "0x710000",
-              "size": 2762997,
-              "md5": "aef43122eea9d8790a3a9a2db7b9ffef",
-              "sha256": "f916c27462d8270157e981a305606bcb9626c84480b978ec474eefed3e5af176"
-            }
-          ],
-          "ota": null,
-          "bootClip": true,
-          "screenVersion": "0.1.8"
-        },
-        "r53-screen/lcd21-ble": {
-          "env": "screen-lcd21-ble",
-          "source": "R53_Mini_Kline_Canbus_Logger_Shiftlight",
-          "sourceRepo": null,
-          "sourceCommit": "7633597c8e9f18d9c90ec15b7c1cf7fe812bc2ff",
-          "version": "0.1.8",
-          "verified": true,
-          "partitionTable": {
-            "offset": "0x8000",
-            "size": 3072,
-            "md5": "e35927aef5a41f0c06034a1a8ca04462"
-          },
-          "partitions": {
-            "nvs": "0x9000",
-            "phy_init": "0xf000",
-            "factory": "0x10000",
-            "bootclip": "0x710000"
-          },
-          "update": [
-            {
-              "what": "app",
-              "path": "firmware/r53/26/screen-lcd21-ble/screen-lcd21-ble-build26.bin",
-              "offset": "0x10000",
-              "size": 1583264,
-              "md5": "d550ad6045fade5322fb129537dc9561",
-              "sha256": "bfef6894932afa9d99d62f0f12c68f23c2a2324d2f447b3cd22a2f3e72ec0a35"
-            },
-            {
-              "what": "bootclip",
-              "path": "firmware/r53/26/screen-lcd21-ble/bootclip.bin",
-              "offset": "0x710000",
-              "size": 2762997,
-              "md5": "aef43122eea9d8790a3a9a2db7b9ffef",
-              "sha256": "f916c27462d8270157e981a305606bcb9626c84480b978ec474eefed3e5af176"
-            }
-          ],
-          "fresh": [
-            {
-              "what": "bootloader",
-              "path": "firmware/r53/26/screen-lcd21-ble/bootloader.bin",
-              "offset": "0x0",
-              "size": 22288,
-              "md5": "27f337c0a8a44e36e706ca52010ef4fb",
-              "sha256": "0a48e2b579757ac621b96aa9ee625f8f414171d8ac40b1a8b763c622d423ff9f"
-            },
-            {
-              "what": "partitions",
-              "path": "firmware/r53/26/screen-lcd21-ble/partitions.bin",
-              "offset": "0x8000",
-              "size": 3072,
-              "md5": "e35927aef5a41f0c06034a1a8ca04462",
-              "sha256": "5b23642c6ede45c3602c23409918b3cda937e683ace36f20b3f182cc29c203a9"
-            },
-            {
-              "what": "app",
-              "path": "firmware/r53/26/screen-lcd21-ble/screen-lcd21-ble-build26.bin",
-              "offset": "0x10000",
-              "size": 1583264,
-              "md5": "d550ad6045fade5322fb129537dc9561",
-              "sha256": "bfef6894932afa9d99d62f0f12c68f23c2a2324d2f447b3cd22a2f3e72ec0a35"
-            },
-            {
-              "what": "bootclip",
-              "path": "firmware/r53/26/screen-lcd21-ble/bootclip.bin",
-              "offset": "0x710000",
-              "size": 2762997,
-              "md5": "aef43122eea9d8790a3a9a2db7b9ffef",
-              "sha256": "f916c27462d8270157e981a305606bcb9626c84480b978ec474eefed3e5af176"
-            }
-          ],
-          "ota": null,
-          "bootClip": true,
-          "screenVersion": "0.1.8"
-        },
-        "r53-screen/lcd28c": {
-          "env": "screen-lcd28c",
-          "source": "R53_Mini_Kline_Canbus_Logger_Shiftlight",
-          "sourceRepo": null,
-          "sourceCommit": "7633597c8e9f18d9c90ec15b7c1cf7fe812bc2ff",
-          "version": "0.1.8",
-          "verified": true,
-          "partitionTable": {
-            "offset": "0x8000",
-            "size": 3072,
-            "md5": "e35927aef5a41f0c06034a1a8ca04462"
-          },
-          "partitions": {
-            "nvs": "0x9000",
-            "phy_init": "0xf000",
-            "factory": "0x10000",
-            "bootclip": "0x710000"
-          },
-          "update": [
-            {
-              "what": "app",
-              "path": "firmware/r53/26/screen-lcd28c/screen-lcd28c-build26.bin",
-              "offset": "0x10000",
-              "size": 1393600,
-              "md5": "d163135c10126fe2eb187ef49a62b12e",
-              "sha256": "9ea1b0213c3b3064d5de8b1e9d16ea2b7a3e1bde35a30cb63ef287823d90a59a"
-            },
-            {
-              "what": "bootclip",
-              "path": "firmware/r53/26/screen-lcd28c/bootclip.bin",
-              "offset": "0x710000",
-              "size": 2762997,
-              "md5": "aef43122eea9d8790a3a9a2db7b9ffef",
-              "sha256": "f916c27462d8270157e981a305606bcb9626c84480b978ec474eefed3e5af176"
-            }
-          ],
-          "fresh": [
-            {
-              "what": "bootloader",
-              "path": "firmware/r53/26/screen-lcd28c/bootloader.bin",
-              "offset": "0x0",
-              "size": 22288,
-              "md5": "572785dd8d5fd3fc7ec42968986aa597",
-              "sha256": "4aa3763c38d3e3826dd8e533610b254c086cf67533591ea6bf5a4326c9784775"
-            },
-            {
-              "what": "partitions",
-              "path": "firmware/r53/26/screen-lcd28c/partitions.bin",
-              "offset": "0x8000",
-              "size": 3072,
-              "md5": "e35927aef5a41f0c06034a1a8ca04462",
-              "sha256": "5b23642c6ede45c3602c23409918b3cda937e683ace36f20b3f182cc29c203a9"
-            },
-            {
-              "what": "app",
-              "path": "firmware/r53/26/screen-lcd28c/screen-lcd28c-build26.bin",
-              "offset": "0x10000",
-              "size": 1393600,
-              "md5": "d163135c10126fe2eb187ef49a62b12e",
-              "sha256": "9ea1b0213c3b3064d5de8b1e9d16ea2b7a3e1bde35a30cb63ef287823d90a59a"
-            },
-            {
-              "what": "bootclip",
-              "path": "firmware/r53/26/screen-lcd28c/bootclip.bin",
-              "offset": "0x710000",
-              "size": 2762997,
-              "md5": "aef43122eea9d8790a3a9a2db7b9ffef",
-              "sha256": "f916c27462d8270157e981a305606bcb9626c84480b978ec474eefed3e5af176"
-            }
-          ],
-          "ota": null,
-          "bootClip": true,
-          "screenVersion": "0.1.8"
-        },
-        "r53-screen/lcd28c-ble": {
-          "env": "screen-lcd28c-ble",
-          "source": "R53_Mini_Kline_Canbus_Logger_Shiftlight",
-          "sourceRepo": null,
-          "sourceCommit": "7633597c8e9f18d9c90ec15b7c1cf7fe812bc2ff",
-          "version": "0.1.8",
-          "verified": true,
-          "partitionTable": {
-            "offset": "0x8000",
-            "size": 3072,
-            "md5": "e35927aef5a41f0c06034a1a8ca04462"
-          },
-          "partitions": {
-            "nvs": "0x9000",
-            "phy_init": "0xf000",
-            "factory": "0x10000",
-            "bootclip": "0x710000"
-          },
-          "update": [
-            {
-              "what": "app",
-              "path": "firmware/r53/26/screen-lcd28c-ble/screen-lcd28c-ble-build26.bin",
-              "offset": "0x10000",
-              "size": 1583296,
-              "md5": "916df03fc4685914e3f9d3b1cd411fbd",
-              "sha256": "68bbe778de4c90c832286f520f728247c5044a8ba7f50abd8c024f2edf288262"
-            },
-            {
-              "what": "bootclip",
-              "path": "firmware/r53/26/screen-lcd28c-ble/bootclip.bin",
-              "offset": "0x710000",
-              "size": 2762997,
-              "md5": "aef43122eea9d8790a3a9a2db7b9ffef",
-              "sha256": "f916c27462d8270157e981a305606bcb9626c84480b978ec474eefed3e5af176"
-            }
-          ],
-          "fresh": [
-            {
-              "what": "bootloader",
-              "path": "firmware/r53/26/screen-lcd28c-ble/bootloader.bin",
-              "offset": "0x0",
-              "size": 22288,
-              "md5": "7378706ccf92f431c2746fafff62163b",
-              "sha256": "930cf0aa91e795c59b2890cc6a0d3be0ef60ba7d14bc48f658a3d00995559dd2"
-            },
-            {
-              "what": "partitions",
-              "path": "firmware/r53/26/screen-lcd28c-ble/partitions.bin",
-              "offset": "0x8000",
-              "size": 3072,
-              "md5": "e35927aef5a41f0c06034a1a8ca04462",
-              "sha256": "5b23642c6ede45c3602c23409918b3cda937e683ace36f20b3f182cc29c203a9"
-            },
-            {
-              "what": "app",
-              "path": "firmware/r53/26/screen-lcd28c-ble/screen-lcd28c-ble-build26.bin",
-              "offset": "0x10000",
-              "size": 1583296,
-              "md5": "916df03fc4685914e3f9d3b1cd411fbd",
-              "sha256": "68bbe778de4c90c832286f520f728247c5044a8ba7f50abd8c024f2edf288262"
-            },
-            {
-              "what": "bootclip",
-              "path": "firmware/r53/26/screen-lcd28c-ble/bootclip.bin",
-              "offset": "0x710000",
-              "size": 2762997,
-              "md5": "aef43122eea9d8790a3a9a2db7b9ffef",
-              "sha256": "f916c27462d8270157e981a305606bcb9626c84480b978ec474eefed3e5af176"
-            }
-          ],
-          "ota": null,
-          "bootClip": true,
-          "screenVersion": "0.1.8"
         },
         "r53-screen/amoled175": {
           "env": "screen-amoled175",
