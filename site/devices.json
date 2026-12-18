@@ -33,7 +33,7 @@
         "shape": "round"
       },
       "versionLabel": "Screen firmware",
-      "about": "<strong>R53 dash screens.</strong> The Waveshare ESP32-S3 2.1in and 2.8in round LCDs, the 1.75in round AMOLED, the 2.41in AMOLED and the 2.16in square AMOLED (ESP32-S3 or ESP32-C6). Flash the screen on its own, unplugged from the board it runs off. The ESP32-S3 ones all have the same chip, so the first time the page asks which one it is; after that it knows from the firmware. Not sure whether a 2.41 is the V1 or V2 board: flash the V2 build, and if the screen stays dark, the V1. The 2.1, 2.8C and S3 2.16 also have a Bluetooth build, for the R53 Shift Light C3 board or (from 0.1.4) the K-line + CAN board, which takes two Bluetooth screens with the full K-line data; the C6 2.16 is Bluetooth only. A Bluetooth screen pairs by itself with the first board it finds, preferring a K-line + CAN board. To pair a second screen, or move one to another board, turn the key off and on, then open Display → Pair on the screen within a minute and confirm. Only a paired screen can change presets or Save a pressure node setup.",
+      "about": "<strong>R53 dash screens.</strong> The Waveshare ESP32-S3 2.1in and 2.8in round LCDs, the 1.75in round AMOLED, the 2.41in AMOLED, the 2.16in square AMOLED (ESP32-S3 or ESP32-C6) and the Guition 4.0in square LCD (Bluetooth). Flash the screen on its own, unplugged from the board it runs off. The ESP32-S3 ones all have the same chip, so the first time the page asks which one it is; after that it knows from the firmware. Not sure whether a 2.41 is the V1 or V2 board: flash the V2 build, and if the screen stays dark, the V1. The 2.1, 2.8C and S3 2.16 also have a Bluetooth build, for the R53 Shift Light C3 board or (from 0.1.4) the K-line + CAN board, which takes two Bluetooth screens with the full K-line data; the C6 2.16 is Bluetooth only. A Bluetooth screen pairs by itself with the first board it finds, preferring a K-line + CAN board. To pair a second screen, or move one to another board, turn the key off and on, then open Display → Pair on the screen within a minute and confirm. Only a paired screen can change presets or Save a pressure node setup.",
       "after": [
         "The screen plays its boot animation and starts on the Gauges page.",
         "A wired screen says <strong>No bridge</strong> until it's plugged into the S3 SuperMini shift light board or the K-line + CAN board's screen build. One USB-C cable between them: the board powers the screen.",
@@ -429,6 +429,31 @@
       "updateGroup": "r53-screen/lcd28c",
       "variantGroup": "r53-screen/lcd28c",
       "variantLabel": "Bluetooth",
+      "tags": [
+        "r53"
+      ],
+      "ledText": "the screen lights up and says Searching",
+      "keepsText": "Its brightness, boost units, graph set and the page it was on stay as they are.",
+      "freshText": "It plays its boot animation, then pairs with the nearest K-line + CAN board or R53 Shift Light C3 board it hears and keeps it. To pair with another one: restart that board, then Display → Pair within a minute."
+    },
+    "r53-screen/guition4848-ble": {
+      "family": "r53-screen",
+      "series": "r53",
+      "source": "R53_Mini_Kline_Canbus_Logger_Shiftlight",
+      "env": "screen-guition4848-ble",
+      "name": "Dash screen, Guition 4.0in square LCD, Bluetooth",
+      "short": "4.0in square LCD, Bluetooth",
+      "module": "Guition ESP32-S3-4848S040",
+      "chip": "ESP32-S3",
+      "flashMB": 16,
+      "psramMB": 8,
+      "spec": "ESP32-S3 · 16 MB flash · 8 MB PSRAM",
+      "blurb": "480 × 480 square IPS with touch, over Bluetooth with no cable. On the K-line + CAN board (bridge 390 or later) it shows everything a wired screen does. On the R53 Shift Light C3 board: RPM, coolant, throttle, speed, fuel, an AEM wideband, and boost and timing from a DME with the CAN broadcast patch. Flash it through its own USB-C. Bluetooth only for now: its USB chip doesn't talk to the boards over a cable yet.",
+      "art": {
+        "kind": "screen",
+        "shape": "square"
+      },
+      "updateGroup": "r53-screen/guition4848",
       "tags": [
         "r53"
       ],

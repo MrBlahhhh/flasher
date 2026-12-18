@@ -6,8 +6,9 @@ computer, over Web Serial with Espressif's esptool-js (pinned to 0.7.0 on jsDeli
 - **Shift light**, for every car: the R53 (C3 board, or the S3 SuperMini board that drives a dash
   screen), 86 / BRZ / FR-S, BMW E8x, BMW E9x, Haltech, MINI F55 / F56 / F57
 - **R53 dash screens**: the Waveshare 2.1 and 2.8C round LCDs (wired and Bluetooth builds), the
-  1.75 round AMOLED, the 2.41 AMOLED (V2 and V1), and the square 2.16 AMOLED
-  (wired or Bluetooth on ESP32-S3, wired on ESP32-C6)
+  1.75 round AMOLED, the 2.41 AMOLED (V2 and V1), the square 2.16 AMOLED
+  (wired or Bluetooth on ESP32-S3, wired on ESP32-C6), and the Guition 4.0 square LCD (Bluetooth;
+  its CH340 USB can't carry the wired link yet)
 - **R53 K-line + CAN board** (XIAO ESP32-S3), plain and dash screen builds
 - **Pressure CAN node** (ESP32-S3-WROOM-1-N4), plain and LCD builds shared by Rev H and Rev I
 - **F56 methanol controller** and its round display
