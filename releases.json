@@ -765,6 +765,89 @@
     },
     {
       "series": "r53",
+      "build": 28,
+      "date": "2026-12-17",
+      "bench": false,
+      "notes": "Screen 0.1.10: the Guition 4.0in square LCD over Bluetooth, bench-checked",
+      "boards": {
+        "r53-screen/guition4848-ble": {
+          "env": "screen-guition4848-ble",
+          "source": "R53_Mini_Kline_Canbus_Logger_Shiftlight",
+          "sourceRepo": null,
+          "sourceCommit": "c577edb141960b4a5257f8ac4bd3f2a70eb7dc2f",
+          "version": "0.1.10",
+          "verified": true,
+          "partitionTable": {
+            "offset": "0x8000",
+            "size": 3072,
+            "md5": "e35927aef5a41f0c06034a1a8ca04462"
+          },
+          "partitions": {
+            "nvs": "0x9000",
+            "phy_init": "0xf000",
+            "factory": "0x10000",
+            "bootclip": "0x710000"
+          },
+          "update": [
+            {
+              "what": "app",
+              "path": "firmware/r53/28/screen-guition4848-ble/screen-guition4848-ble-build28.bin",
+              "offset": "0x10000",
+              "size": 1591152,
+              "md5": "eb18bcc322c0b402717a30b3d67b9682",
+              "sha256": "6a8f67f2fb78feb6d80683851111f77d83bb447a3d620b1c4e56f30d2ce645e3"
+            },
+            {
+              "what": "bootclip",
+              "path": "firmware/r53/28/screen-guition4848-ble/bootclip.bin",
+              "offset": "0x710000",
+              "size": 16,
+              "md5": "8d79cbc9a4ecdde112fc91ba625b13c2",
+              "sha256": "5ac6a5945f16500911219129984ba8b387a06f24fe383ce4e81a73294065461b"
+            }
+          ],
+          "fresh": [
+            {
+              "what": "bootloader",
+              "path": "firmware/r53/28/screen-guition4848-ble/bootloader.bin",
+              "offset": "0x0",
+              "size": 22272,
+              "md5": "bec41ab0b4a200f357d896b2638d5789",
+              "sha256": "bc1b3de036babadaf6515d43507f08197ce6cf545562228b83e310936001ae7b"
+            },
+            {
+              "what": "partitions",
+              "path": "firmware/r53/28/screen-guition4848-ble/partitions.bin",
+              "offset": "0x8000",
+              "size": 3072,
+              "md5": "e35927aef5a41f0c06034a1a8ca04462",
+              "sha256": "5b23642c6ede45c3602c23409918b3cda937e683ace36f20b3f182cc29c203a9"
+            },
+            {
+              "what": "app",
+              "path": "firmware/r53/28/screen-guition4848-ble/screen-guition4848-ble-build28.bin",
+              "offset": "0x10000",
+              "size": 1591152,
+              "md5": "eb18bcc322c0b402717a30b3d67b9682",
+              "sha256": "6a8f67f2fb78feb6d80683851111f77d83bb447a3d620b1c4e56f30d2ce645e3"
+            },
+            {
+              "what": "bootclip",
+              "path": "firmware/r53/28/screen-guition4848-ble/bootclip.bin",
+              "offset": "0x710000",
+              "size": 16,
+              "md5": "8d79cbc9a4ecdde112fc91ba625b13c2",
+              "sha256": "5ac6a5945f16500911219129984ba8b387a06f24fe383ce4e81a73294065461b"
+            }
+          ],
+          "ota": null,
+          "bootClip": false,
+          "screenVersion": "0.1.10"
+        }
+      }
+    },
+    {
+      "series": "r53",
       "build": 27,
       "date": "2026-12-16",
       "bench": false,
