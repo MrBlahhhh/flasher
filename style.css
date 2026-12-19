@@ -150,6 +150,14 @@ p, li, code, .name, .spec, .module, .blurb { overflow-wrap: anywhere; }
 #step-flash .note-warn { color: var(--warn); font-size: 14px; }
 #release-source { font: 12px/1.6 var(--mono); margin-top: 12px; }
 #release-detail { margin-top: 15px; }
+.changelog { margin-top: 14px; border-top: 1px solid var(--border); }
+.changelog summary { min-height: 48px; font-size: 14px; }
+.changelog ol { list-style: none; margin: 0; padding: 0 0 4px; max-height: 340px; overflow-y: auto; }
+.changelog li { padding: 10px 0; color: var(--secondary); font-size: 14px; line-height: 1.55; }
+.changelog li + li { border-top: 1px solid var(--border); }
+.changelog-head { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 3px; }
+.changelog-head strong { color: var(--ink); font-weight: 600; }
+.changelog-head time { font: 12px/1.9 var(--mono); white-space: nowrap; }
 #release-version { font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 7px; background: var(--muted); }
 #step-flash .bench-note { display: flex; gap: 9px; align-items: flex-start; color: var(--secondary); font-size: 13px; }
 #btn-flash { width: 100%; margin-top: auto; }

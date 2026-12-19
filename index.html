@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&amp;display=swap">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%2316191e'/%3E%3Cpath d='M13 10h20l-3 6H10zm-4 9h15l-3 6H6zm-4 9h8l-2 4H3z' fill='%23d2fc50'/%3E%3C/svg%3E">
   <script>
     try {
@@ -75,6 +75,10 @@
         <select class="select" id="release-select" disabled><option>Select a device first</option></select>
         <p id="release-detail"></p>
         <p class="note" id="release-source"></p>
+        <details class="changelog" id="changelog" hidden>
+          <summary>Changelog</summary>
+          <ol id="changelog-list"></ol>
+        </details>
       </section>
       <section id="step-flash" aria-label="Installation">
         <h2>Install</h2>
@@ -185,6 +189,6 @@
       <details class="log" id="log-details"><summary>Serial log</summary><pre id="log"></pre></details>
     </div>
   </dialog>
-  <script type="module" src="flasher.js?v=4"></script>
+  <script type="module" src="flasher.js?v=5"></script>
 </body>
 </html>

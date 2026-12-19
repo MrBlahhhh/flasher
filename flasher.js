@@ -38,6 +38,7 @@ let lastResetAt = 0;
 const state = {
   catalog: null,       // devices.json
   manifest: null,      // releases.json
+  changelog: [],       // changelog.json: every build ever published, newest first
   deviceId: null,
   // How the device was chosen: "link" (#family/model), "picker", "hand" ("Advanced picker"),
   // "chip" (the only device this chip can be) or "firmware" (a published build is on it).
@@ -476,7 +477,32 @@ async function loadData() {
   }
   DEVICES = state.catalog.devices;
   FAMILIES = Object.fromEntries(state.catalog.families.map((family) => [family.id, family]));
+  // The changelog only adds history under the release notes: the page works without it.
+  fetchJson("changelog.json")
+    .then((changelog) => {
+      state.changelog = changelog.entries || [];
+      render();
+    })
+    .catch(() => {});
   return true;
+}
+
+// The builds that carried this device, newest first, each with its own version and notes.
+let changelogShown = null;
+function renderChangelog(id) {
+  const entries = id ? state.changelog.filter((entry) => id in entry.boards) : [];
+  const box = $("changelog");
+  box.hidden = entries.length === 0;
+  const key = `${id}:${state.changelog.length}`;
+  if (changelogShown === key) return;
+  changelogShown = key;
+  const versionLabel = (id && familyOf(id)?.versionLabel) || "Version";
+  $("changelog-list").innerHTML = entries.map((entry) => {
+    const version = entry.boards[id];
+    const title = version ? `${versionLabel} ${version} · build ${entry.build}` : `Build ${entry.build}`;
+    return `<li><p class="changelog-head"><strong>${escapeHtml(title)}</strong><time>${escapeHtml(entry.date || "")}</time></p>
+      <p>${escapeHtml(entry.notes || "")}</p></li>`;
+  }).join("");
 }
 
 async function fetchJson(path) {
@@ -956,6 +982,8 @@ function render() {
         ? `Source: <a href="${escapeHtml(repo)}/tree/${escapeHtml(commit)}" target="_blank" rel="noopener">${escapeHtml(repo.split("/").pop())}@${escapeHtml(commit.slice(0, 7))}</a>`
         : `Source: ${escapeHtml(plan.source || device.source)}@${escapeHtml(commit.slice(0, 7))}, a private repo.`;
   }
+
+  renderChangelog(device && !device.comingSoon ? id : null);
 
   const canFlash = !!plan && canConnect && !state.busy && !mismatch;
   $("btn-flash").disabled = !canFlash;

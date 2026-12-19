@@ -1,0 +1,334 @@
+{
+  "schema": 1,
+  "entries": [
+    {
+      "series": "r53",
+      "build": 30,
+      "date": "2026-12-19",
+      "notes": "Screen 0.1.13: Display, Decimal shows numbers with a comma (1,5). Also from 0.1.12: hold a reading to pick what it shows, splash.jpg from the TF card, a Boost dial style, and psi/°C and bar/°C units",
+      "boards": {
+        "r53-screen/lcd21": "0.1.13",
+        "r53-screen/lcd21-ble": "0.1.13",
+        "r53-screen/lcd28c": "0.1.13",
+        "r53-screen/lcd28c-ble": "0.1.13",
+        "r53-screen/guition4848-ble": "0.1.13",
+        "r53-screen/amoled175": "0.1.13",
+        "r53-screen/amoled241": "0.1.13",
+        "r53-screen/amoled241v1": "0.1.13",
+        "r53-screen/amoled216": "0.1.13",
+        "r53-screen/amoled216-ble": "0.1.13",
+        "r53-screen/amoled216c6": "0.1.13"
+      }
+    },
+    {
+      "series": "r53",
+      "build": 29,
+      "date": "2026-12-19",
+      "notes": "Screen 0.1.12: hold a reading to pick what it shows, splash.jpg from the TF card, a Boost dial style, and psi/°C and bar/°C units",
+      "boards": {
+        "r53-screen/lcd21": "0.1.12",
+        "r53-screen/lcd21-ble": "0.1.12",
+        "r53-screen/lcd28c": "0.1.12",
+        "r53-screen/lcd28c-ble": "0.1.12",
+        "r53-screen/guition4848-ble": "0.1.12",
+        "r53-screen/amoled175": "0.1.12",
+        "r53-screen/amoled241": "0.1.12",
+        "r53-screen/amoled241v1": "0.1.12",
+        "r53-screen/amoled216": "0.1.12",
+        "r53-screen/amoled216-ble": "0.1.12",
+        "r53-screen/amoled216c6": "0.1.12"
+      }
+    },
+    {
+      "series": "r53",
+      "build": 28,
+      "date": "2026-12-17",
+      "notes": "Screen 0.1.10: the Guition 4.0in square LCD over Bluetooth, bench-checked",
+      "boards": {
+        "r53-screen/guition4848-ble": "0.1.10"
+      }
+    },
+    {
+      "series": "r53",
+      "build": 27,
+      "date": "2026-12-16",
+      "notes": "Screen 0.1.9 for the 2.1 and 2.8C: fixes the picture doubling or slipping on the gauges (less PSRAM load, 16 MHz pixel clock on the wired builds). Not yet checked on a screen.",
+      "boards": {
+        "r53-screen/lcd21": "0.1.9",
+        "r53-screen/lcd21-ble": "0.1.9",
+        "r53-screen/lcd28c": "0.1.9",
+        "r53-screen/lcd28c-ble": "0.1.9"
+      }
+    },
+    {
+      "series": "r53",
+      "build": 26,
+      "date": "2026-12-12",
+      "notes": "Bridge 393 + screen 0.1.8: demo data is marked so screens never show or log it as real, car status keeps updating over Bluetooth, smoother gauges and correct warning colours",
+      "boards": {
+        "r53-bridge/plain": "393",
+        "r53-bridge/screen": "393"
+      }
+    },
+    {
+      "series": "pressure-node",
+      "build": 2,
+      "date": "2026-12-12",
+      "notes": "Board Test in Pressure Node for Android 0.6.0 checks the board's inputs and outputs with a loopback harness. Rev H and Rev I use the same firmware.",
+      "boards": {
+        "pressure-node/plain": "0.5.0",
+        "pressure-node/lcd": "0.5.0"
+      }
+    },
+    {
+      "series": "r53",
+      "build": 25,
+      "date": "2026-12-11",
+      "notes": "Dash 0.1.7 adds four layouts, larger touch controls, a full-width round tach, a status footer and a graph with Hold and Resume. Bridge 392 adds Demo and the Bluetooth connection fix. The new layouts still need testing on physical panels.",
+      "boards": {
+        "r53-bridge/plain": "392",
+        "r53-bridge/screen": "392",
+        "r53-screen/lcd21": "0.1.7",
+        "r53-screen/lcd21-ble": "0.1.7",
+        "r53-screen/lcd28c": "0.1.7",
+        "r53-screen/lcd28c-ble": "0.1.7",
+        "r53-screen/amoled175": "0.1.7",
+        "r53-screen/amoled241": "0.1.7",
+        "r53-screen/amoled241v1": "0.1.7",
+        "r53-screen/amoled216": "0.1.7",
+        "r53-screen/amoled216-ble": "0.1.7",
+        "r53-screen/amoled216c6": "0.1.7"
+      }
+    },
+    {
+      "series": "r53",
+      "build": 24,
+      "date": "2026-12-10",
+      "notes": "Bridge 390 and screens 0.1.4: the K-line + CAN board drives two Bluetooth dash screens beside the phone and the wired one, with the K-line values, no DME patch needed. Update the board and its Bluetooth screens together. Not yet run on the car.",
+      "boards": {
+        "r53-bridge/plain": "390",
+        "r53-bridge/screen": "390",
+        "r53-screen/lcd21": "0.1.4",
+        "r53-screen/lcd21-ble": "0.1.4",
+        "r53-screen/lcd28c": "0.1.4",
+        "r53-screen/lcd28c-ble": "0.1.4",
+        "r53-screen/amoled175": "0.1.4",
+        "r53-screen/amoled241": "0.1.4",
+        "r53-screen/amoled241v1": "0.1.4",
+        "r53-screen/amoled216": "0.1.4",
+        "r53-screen/amoled216-ble": "0.1.4",
+        "r53-screen/amoled216c6": "0.1.4"
+      }
+    },
+    {
+      "series": "r53",
+      "build": 23,
+      "date": "2026-12-10",
+      "notes": "Only the paired dash screen can Save a pressure node setup through the shift light: to pair another, turn the key off and on, then hold the shift light line on the screen within a minute. Not yet tested on a car.",
+      "boards": {
+        "shiftlight/r53": null,
+        "shiftlight/r53-s3": null
+      }
+    },
+    {
+      "series": "r53",
+      "build": 22,
+      "date": "2026-12-10",
+      "notes": "Screens 0.1.3: the Waveshare 2.16in AMOLED (S3 wired and Bluetooth, C6 Bluetooth), and Bluetooth screens pair with their shift light for the Pressure Node page's Save. Not yet run on the car or the 2.16 boards.",
+      "boards": {
+        "r53-screen/lcd21": "0.1.3",
+        "r53-screen/lcd21-ble": "0.1.3",
+        "r53-screen/lcd28c": "0.1.3",
+        "r53-screen/lcd28c-ble": "0.1.3",
+        "r53-screen/amoled175": "0.1.3",
+        "r53-screen/amoled241": "0.1.3",
+        "r53-screen/amoled241v1": "0.1.3",
+        "r53-screen/amoled216": "0.1.3",
+        "r53-screen/amoled216-ble": "0.1.3",
+        "r53-screen/amoled216c6": "0.1.3"
+      }
+    },
+    {
+      "series": "r53",
+      "build": 21,
+      "date": "2026-12-10",
+      "notes": "Bluetooth Save for the dash screen's Pressure Node page (setup writes go to the node through the shift light), and node frames on the S3 SuperMini's wired screen link. Save not yet tested on a car.",
+      "boards": {
+        "shiftlight/r53": null,
+        "shiftlight/r53-s3": null
+      }
+    },
+    {
+      "series": "r53",
+      "build": 20,
+      "date": "2026-12-10",
+      "notes": "Bridge 389 and screens 0.1.2: the Pressure Node page (eight readings, set up a channel from the screen), the amber night palette, and the write guard before a broadcast erase. Not yet run on the car.",
+      "boards": {
+        "r53-bridge/plain": "389",
+        "r53-bridge/screen": "389"
+      }
+    },
+    {
+      "series": "pressure-node",
+      "build": 1,
+      "date": "2026-12-10",
+      "notes": "First pressure node build on the flasher: firmware 0.4.9, with channel setups shared on CAN and CRC-checked writes from a screen.",
+      "boards": {
+        "pressure-node/plain": "0.4.9",
+        "pressure-node/lcd": "0.4.9"
+      }
+    },
+    {
+      "series": "methanol",
+      "build": 1,
+      "date": "2026-12-10",
+      "notes": "Controller 0.5.43-ptcan (F56 PT-CAN) and its round 2.1in screen 0.1.17: the builds on the cars now.",
+      "boards": {
+        "methanol/controller": "0.5.43-ptcan",
+        "methanol/screen-lcd21": "0.1.17"
+      }
+    },
+    {
+      "series": "haltech",
+      "build": 2,
+      "date": "2026-12-10",
+      "notes": "Only the paired dash screen can Save a pressure node setup through the shift light: to pair another, turn the key off and on, then hold the shift light line on the screen within a minute. Not yet tested on a car.",
+      "boards": {
+        "shiftlight/haltech": null
+      }
+    },
+    {
+      "series": "haltech",
+      "build": 1,
+      "date": "2026-12-10",
+      "notes": "Bluetooth Save for the dash screen's Pressure Node page (setup writes go to the node through the shift light), and node frames on the S3 SuperMini's wired screen link. Save not yet tested on a car.",
+      "boards": {
+        "shiftlight/haltech": null
+      }
+    },
+    {
+      "series": "f56",
+      "build": 2,
+      "date": "2026-12-10",
+      "notes": "Only the paired dash screen can Save a pressure node setup through the shift light: to pair another, turn the key off and on, then hold the shift light line on the screen within a minute. Not yet tested on a car.",
+      "boards": {
+        "shiftlight/f56": null
+      }
+    },
+    {
+      "series": "f56",
+      "build": 1,
+      "date": "2026-12-10",
+      "notes": "Bluetooth Save for the dash screen's Pressure Node page (setup writes go to the node through the shift light), and node frames on the S3 SuperMini's wired screen link. Save not yet tested on a car.",
+      "boards": {
+        "shiftlight/f56": null
+      }
+    },
+    {
+      "series": "e9x",
+      "build": 2,
+      "date": "2026-12-10",
+      "notes": "Only the paired dash screen can Save a pressure node setup through the shift light: to pair another, turn the key off and on, then hold the shift light line on the screen within a minute. Not yet tested on a car.",
+      "boards": {
+        "shiftlight/e9x": null
+      }
+    },
+    {
+      "series": "e9x",
+      "build": 1,
+      "date": "2026-12-10",
+      "notes": "Bluetooth Save for the dash screen's Pressure Node page (setup writes go to the node through the shift light), and node frames on the S3 SuperMini's wired screen link. Save not yet tested on a car.",
+      "boards": {
+        "shiftlight/e9x": null
+      }
+    },
+    {
+      "series": "e8x",
+      "build": 2,
+      "date": "2026-12-10",
+      "notes": "Only the paired dash screen can Save a pressure node setup through the shift light: to pair another, turn the key off and on, then hold the shift light line on the screen within a minute. Not yet tested on a car.",
+      "boards": {
+        "shiftlight/e8x": null
+      }
+    },
+    {
+      "series": "e8x",
+      "build": 1,
+      "date": "2026-12-10",
+      "notes": "Bluetooth Save for the dash screen's Pressure Node page (setup writes go to the node through the shift light), and node frames on the S3 SuperMini's wired screen link. Save not yet tested on a car.",
+      "boards": {
+        "shiftlight/e8x": null
+      }
+    },
+    {
+      "series": "86",
+      "build": 7,
+      "date": "2026-12-10",
+      "notes": "Only the paired dash screen can Save a pressure node setup through the shift light: to pair another, turn the key off and on, then hold the shift light line on the screen within a minute. Not yet tested on a car.",
+      "boards": {
+        "shiftlight/86": null
+      }
+    },
+    {
+      "series": "86",
+      "build": 6,
+      "date": "2026-12-10",
+      "notes": "Bluetooth Save for the dash screen's Pressure Node page (setup writes go to the node through the shift light), and node frames on the S3 SuperMini's wired screen link. Save not yet tested on a car.",
+      "boards": {
+        "shiftlight/86": null
+      }
+    },
+    {
+      "series": "r53",
+      "build": 19,
+      "date": "2026-11-30",
+      "notes": "Dash screens: coolant and IAT in F, boost in psi; a Bluetooth build for the 2.8C. The wired 2.1 and 2.8C run off the S3 SuperMini shift light board (build 18) or the K-line + CAN board's screen build; the Bluetooth ones pair with the C3 board.",
+      "boards": {
+        "r53-screen/lcd21": "0.1.1",
+        "r53-screen/lcd21-ble": "0.1.1",
+        "r53-screen/lcd28c": "0.1.1",
+        "r53-screen/lcd28c-ble": "0.1.1",
+        "r53-screen/amoled175": "0.1.1",
+        "r53-screen/amoled241": "0.1.1",
+        "r53-screen/amoled241v1": "0.1.1"
+      }
+    },
+    {
+      "series": "r53",
+      "build": 18,
+      "date": "2026-11-30",
+      "notes": "The shift light board with an ESP32-S3 SuperMini in place of the C3, driving a wired 2.1 or 2.8C dash screen from its USB-C. Burn the module's UART_PRINT_CONTROL eFuse before it goes on the car. Not yet run on a car.",
+      "boards": {
+        "shiftlight/r53-s3": null
+      }
+    },
+    {
+      "series": "r53",
+      "build": 17,
+      "date": "2026-11-26",
+      "notes": "K-line + CAN bridge firmware 387. With a DME carrying the CAN broadcast patch it reads boost, timing, knock, IAT and the rest off CAN into the SD log and the dash screen, and leaves the K-line alone while the broadcast arrives. Sends the dash lights' level to the dash screen (Dim with dash lights). A program write goes on when the ECU's program isn't the backup's and says so, and reads back only the signature at the end. Update keeps your settings.",
+      "boards": {
+        "r53-bridge/plain": "387",
+        "r53-bridge/screen": "387"
+      }
+    },
+    {
+      "series": "r53",
+      "build": 9,
+      "date": "2026-11-15",
+      "notes": "Reversed strip: a switch in the Shift Light app (1.12) for a strip mounted end for end, so the bar fills from the other end. Update keeps your thresholds and colours.",
+      "boards": {
+        "shiftlight/r53": null
+      }
+    },
+    {
+      "series": "86",
+      "build": 5,
+      "date": "2026-11-15",
+      "notes": "Reversed strip: a switch in the Shift Light app (1.12) for a strip mounted end for end, so the bar fills from the other end. Update keeps your thresholds and colours.",
+      "boards": {
+        "shiftlight/86": null
+      }
+    }
+  ]
+}
