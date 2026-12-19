@@ -231,6 +231,23 @@ series' devices; each device is offered its newest build.
   board reports). See esp32-shift-light-twins' README, "Updating over Bluetooth".
 - `migratedFrom` marks the builds copied in from the old site.
 
+## changelog.json
+
+Prune drops replaced builds from `releases.json`, so the history lives in its own file. Each
+publish adds its release here (bench builds don't), and nothing removes it. The page lists a
+device's entries, newest first, under **Changelog** below the release notes.
+
+```json
+{ "schema": 1, "entries": [
+  { "series": "r53", "build": 30, "date": "2026-12-19", "notes": "Screen 0.1.13: ...",
+    "boards": { "r53-screen/amoled175": "0.1.13", "r53-screen/lcd21": "0.1.13" } }
+]}
+```
+
+`boards` maps each device the build carried to its `version` (null when it has none).
+`python3 publish/changelog.py` rebuilds the file from the site's git history, every
+`releases.json` ever committed; it ran once on 2026-12-19 to fill in the builds from before.
+
 ## Publishing
 
 Each publisher refuses uncommitted changes in the source that goes into the image (and warns if

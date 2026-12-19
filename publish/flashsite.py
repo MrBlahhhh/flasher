@@ -356,9 +356,38 @@ def stage_bootclip(built, dest, env, part, rel):
 
 def add_release(site, manifest, series, build, boards, notes, date, bench):
     manifest["releases"] = [r for r in manifest["releases"] if not (r["series"] == series and r["build"] == build)]
-    manifest["releases"].append({"series": series, "build": build, "date": date, "bench": bench,
-                                 "notes": notes, "boards": boards})
+    release = {"series": series, "build": build, "date": date, "bench": bench, "notes": notes, "boards": boards}
+    manifest["releases"].append(release)
     save_manifest(site, manifest)
+    if not bench:
+        changelog = load_changelog(site)
+        log_release(changelog, release)
+        save_changelog(site, changelog)
+
+
+# The page's per-device changelog: every build ever published with its notes, which prune leaves
+# alone. Only the version per device is kept, not the images. publish/changelog.py rebuilds it
+# from the site's git history.
+def load_changelog(site):
+    path = site / "changelog.json"
+    if path.exists():
+        return json.loads(path.read_text())
+    return {"schema": 1, "entries": []}
+
+
+def log_release(changelog, release):
+    """Add a release, or replace the entry for the same series and build."""
+    series, build = release["series"], release["build"]
+    changelog["entries"] = [e for e in changelog["entries"] if not (e["series"] == series and e["build"] == build)]
+    changelog["entries"].append({
+        "series": series, "build": build, "date": release.get("date"), "notes": release.get("notes", ""),
+        "boards": {device: entry.get("version") for device, entry in release["boards"].items()},
+    })
+
+
+def save_changelog(site, changelog):
+    changelog["entries"].sort(key=lambda e: (e["date"] or "", e["series"], e["build"]), reverse=True)
+    (site / "changelog.json").write_text(json.dumps(changelog, indent=2, ensure_ascii=False) + "\n")
 
 
 # ---------------------------------------------------------------- prune and verify
