@@ -76,6 +76,13 @@ plain or LCD). Choose between them under Hardware variant in the Firmware panel.
 Set `pickVariants: true` on a family in `site/devices.json` to show its individual builds in the
 family picker as well. The pressure node uses this so both USB roles are clear before selection.
 Both builds appear in the R53 library. Link directly to `#pressure-node/plain` or `#pressure-node/lcd`.
+The K-line + CAN board does too, since 2026-12-20: its picker asks "Is a dash screen plugged into
+its USB-C?" (the family's `pickPrompt`, with `pickNote` under it) and each build's blurb starts
+with the answer. Before, the family card went straight to the plain build, and a customer's fresh
+install put it over the screen build, so the screen said No bridge.
+
+A board picked by hand that runs its group's other build gets a warning, not a note, with a
+button to keep the build it runs.
 
 **Review & flash** offers two options.
 

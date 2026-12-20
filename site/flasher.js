@@ -377,7 +377,7 @@ function openPicker({ mode, family, ids, title, note }) {
     list = Object.keys(DEVICES).filter((id) => DEVICES[id].family === family && visible(id)
       && (FAMILIES[family].pickVariants || defaultVariant(id) === id));
     title = title || FAMILIES[family].pickPrompt;
-    note = note || (family === "shiftlight"
+    note = note || FAMILIES[family].pickNote || (family === "shiftlight"
       ? "Several models share a chip. Choose your setup. Flasher checks the chip and flash size before writing."
       : "Flasher checks the chip and flash size before writing.");
   } else if (mode === "candidates") {
@@ -937,13 +937,19 @@ function render() {
     $("btn-switch").addEventListener("click", () => choose(other.deviceId, "firmware"));
   }
   $("layout-line").hidden = !layout || !!other;
-  if (layout && !other) {
-    const sibling = running && running.deviceId !== id ? DEVICES[running.deviceId] : null;
+  const sibling = layout && layout !== "other" && !other && running && running.deviceId !== id ? DEVICES[running.deviceId] : null;
+  // Picked by hand while the board runs its other build: usually a wrong pick, not a switch (a
+  // customer's K-line + CAN board got the plain build over the screen one, 2026-12-20). Say it as
+  // a warning, with the way back one click away.
+  $("layout-line").classList.toggle("note-warn", !!sibling);
+  if (sibling) {
+    $("layout-line").innerHTML = `This board runs the other build, "${escapeHtml(sibling.variantLabel || sibling.name)}" (build ${running.build}). Flashing switches it to ${device.variantLabel ? `"${escapeHtml(device.variantLabel)}"` : "this one"}; its settings stay.
+      <button class="btn-link" type="button" id="btn-keep-variant">Keep "${escapeHtml(sibling.variantLabel || sibling.short)}"</button>`;
+    $("btn-keep-variant").addEventListener("click", () => choose(running.deviceId, "firmware"));
+  } else if (layout && !other) {
     $("layout-line").textContent = layout === "other"
       ? "New board or other firmware on it: it needs a fresh install."
-      : sibling
-        ? `Running its other build (${sibling.variantLabel || sibling.name}), build ${running.build}. Update switches it to ${device.variantLabel ? `"${device.variantLabel}"` : "this one"} and keeps its settings.`
-        : !running
+      : !running
           ? "Has this firmware's layout, running a build this page doesn't list. Update keeps its settings."
           : running.build === latest
             ? `Running build ${running.build}, the latest. Nothing to upgrade; Update would reinstall it and keep its settings.`
