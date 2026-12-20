@@ -3,6 +3,25 @@
   "entries": [
     {
       "series": "r53",
+      "build": 31,
+      "date": "2026-12-20",
+      "notes": "Screen 0.1.14: fixes the Boost dial. Its face numbers drew blank, and swiping back to it from another page could freeze the screen halfway.",
+      "boards": {
+        "r53-screen/lcd21": "0.1.14",
+        "r53-screen/lcd21-ble": "0.1.14",
+        "r53-screen/lcd28c": "0.1.14",
+        "r53-screen/lcd28c-ble": "0.1.14",
+        "r53-screen/guition4848-ble": "0.1.14",
+        "r53-screen/amoled175": "0.1.14",
+        "r53-screen/amoled241": "0.1.14",
+        "r53-screen/amoled241v1": "0.1.14",
+        "r53-screen/amoled216": "0.1.14",
+        "r53-screen/amoled216-ble": "0.1.14",
+        "r53-screen/amoled216c6": "0.1.14"
+      }
+    },
+    {
+      "series": "r53",
       "build": 30,
       "date": "2026-12-19",
       "notes": "Screen 0.1.13: Display, Decimal shows numbers with a comma (1,5). Also from 0.1.12: hold a reading to pick what it shows, splash.jpg from the TF card, a Boost dial style, and psi/°C and bar/°C units",
