@@ -43,7 +43,9 @@
     {
       "id": "r53-bridge",
       "name": "R53 K-line + CAN board",
-      "pickPrompt": "Which build?",
+      "pickPrompt": "Is a dash screen plugged into its USB-C?",
+      "pickNote": "The board's USB-C either talks to a dash screen or to a computer, never both, so each has its own build. Bluetooth dash screens work with either.",
+      "pickVariants": true,
       "art": {
         "kind": "module",
         "label": "S3",
@@ -280,7 +282,7 @@
       "flashMB": 8,
       "psramMB": 8,
       "spec": "ESP32-S3 · 8 MB flash · 8 MB PSRAM",
-      "blurb": "Rev C, with the XIAO soldered flat: K-line, CAN, wideband and the shift light on one board.",
+      "blurb": "No: nothing on its USB-C, or a Bluetooth dash screen. K-line, CAN, wideband and the shift light on the rev C board, the XIAO soldered flat.",
       "art": {
         "kind": "module",
         "label": "S3",
@@ -309,7 +311,7 @@
       "flashMB": 8,
       "psramMB": 8,
       "spec": "ESP32-S3 · 8 MB flash · 8 MB PSRAM",
-      "blurb": "The same rev C board, built to drive a Waveshare dash screen on the XIAO's USB-C. Its serial console moves to D4 and D5.",
+      "blurb": "Yes: a Waveshare dash screen on a cable to the XIAO's USB-C. Everything the plain build does, with the board's serial console on D4 and D5.",
       "art": {
         "kind": "module",
         "label": "S3",
