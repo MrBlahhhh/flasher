@@ -1,5 +1,5 @@
 // One flasher for every device: the shift light for each car, the R53 dash screens, the R53
-// K-line + CAN board, pressure CAN node and methanol devices. Uses Web Serial with
+// K-line + CAN board, pressure CAN node, methanol devices and the Student IMSA Adaptor. Uses Web Serial with
 // esptool-js, works out which device it is from the chip and the firmware already on it, and
 // writes a build listed in releases.json. What each device is lives in devices.json; the builds
 // are added by the publishers in the flasher repo (publish/). The repo's README has the story.
@@ -16,6 +16,8 @@ async function esptool() {
 
 const BAUD_FLASH = 921600;
 const BAUD_ROM = 115200;
+// The CH340K on the Student IMSA Adaptor: half speed, the rate its own USB page uses.
+const CH340K = { vendor: 0x1a86, product: 0x7522, baud: 460800 };
 
 // Pulse EN with the boot strap left high (GPIO9 on the C3 and C6, GPIO0 on the S3), so the chip
 // boots its firmware. On the chip's own USB-Serial/JTAG RTS drives EN and DTR the strap, and a
@@ -180,9 +182,10 @@ async function openLoader() {
   state.port = await findPort();
   state.portInfo = state.port.getInfo();
   state.transport = new Transport(state.port, false);
+  const slow = state.portInfo.usbVendorId === CH340K.vendor && state.portInfo.usbProductId === CH340K.product;
   state.loader = new ESPLoader({
     transport: state.transport,
-    baudrate: BAUD_FLASH,
+    baudrate: slow ? CH340K.baud : BAUD_FLASH,
     romBaudrate: BAUD_ROM,
     terminal,
   });
@@ -364,6 +367,8 @@ function showDeviceError(text) {
 }
 
 function chipText(chip) {
+  // A plain ESP32's PSRAM is a chip of its own, which the bootloader can't see.
+  if (chip.name === "ESP32" && !chip.psramMB) return `${chip.name}, ${chip.flashMB || "?"} MB flash`;
   return `${chip.name}, ${chip.flashMB || "?"} MB flash, ${chip.psramMB ? chip.psramMB + " MB" : "no"} PSRAM`;
 }
 
@@ -728,8 +733,8 @@ async function startFlash(nextBoard = false) {
     setStage("Done", 1);
     showResult(true, (mode === "fresh"
       ? `Build ${release.build} installed and verified on the ${escapeHtml(device.name)}, <code>${escapeHtml(mac)}</code>.
-         ${escapeHtml(device.freshText)} Away from the car ${escapeHtml(device.ledText)}.`
-      : `Build ${release.build} written and verified on <code>${escapeHtml(mac)}</code>. Its saved settings are kept. Away from the car ${escapeHtml(device.ledText)}.`)
+         ${escapeHtml(device.freshText)} ${readyText(device)}`
+      : `Build ${release.build} written and verified on <code>${escapeHtml(mac)}</code>. Its saved settings are kept. ${readyText(device)}`)
       + (device.afterText ? ` <strong>${escapeHtml(device.afterText)}</strong>` : ""));
     $("btn-start").hidden = true;
     $("btn-next").hidden = false;
@@ -831,6 +836,11 @@ async function download(file) {
   if (sha256 !== file.sha256) throw new Refusal(`${file.path} failed its checksum. Reload the page and try again.`);
   log(`Downloaded ${file.path}, ${data.length} bytes, sha256 ok`);
   return { data, address: parseInt(file.offset, 16) };
+}
+
+// What to look for once it's flashed: the device's own sentence, or what its LED does on the bench.
+function readyText(device) {
+  return escapeHtml(device.readyText || `Away from the car ${device.ledText}.`);
 }
 
 function shortName(file) {
@@ -990,6 +1000,8 @@ function render() {
   }
 
   renderChangelog(device && !device.comingSoon ? id : null);
+  renderWifi(device, plan);
+  $("bench-text").textContent = device?.benchText || "Disconnect the board from the car before flashing.";
 
   const canFlash = !!plan && canConnect && !state.busy && !mismatch;
   $("btn-flash").disabled = !canFlash;
@@ -1006,12 +1018,30 @@ function render() {
   renderAfter();
 }
 
+// A device that takes its app over its own Wi-Fi page: the same file Update writes, to download on
+// a phone, and the steps. Works in every browser, so it's all a phone gets.
+let wifiShown = null;
+function renderWifi(device, plan) {
+  const app = device?.wifi && plan?.update.find((file) => file.what === "app");
+  $("step-wifi").hidden = !app;
+  if (!app || wifiShown === app.path) return;
+  wifiShown = app.path;
+  $("wifi-title").textContent = device.wifi.title;
+  $("wifi-steps").innerHTML = device.wifi.steps.map((step) => `<li>${escapeHtml(step)}</li>`).join("");
+  const link = $("wifi-download");
+  link.href = app.path;
+  link.download = app.path.split("/").pop();
+  $("wifi-button").textContent = device.wifi.button;
+  $("wifi-file").textContent = `${link.download} · ${(app.size / 1e6).toFixed(1)} MB`;
+}
+
 const FAMILY_ART = {
   shiftlight: "shift.svg",
   "r53-screen": "dash.svg",
   "r53-bridge": "bridge.svg",
   "pressure-node": "pressure.svg",
   methanol: "methanol.svg",
+  "student-imsa": "student-imsa.svg",
 };
 
 function deviceImage(device) {
@@ -1180,6 +1210,8 @@ async function init() {
   });
   if (!("serial" in navigator)) {
     $("no-serial").hidden = false;
+    // On a phone the download is the one thing here that works, so it goes first.
+    $("release-panel").prepend($("step-wifi"));
     $("device-hint").querySelector("h1").textContent = "Find your firmware";
     $("device-hint").querySelector("p").textContent = "Choose your device to check the latest version, release notes and hardware options.";
   }

@@ -2,6 +2,15 @@
   "schema": 1,
   "entries": [
     {
+      "series": "student-imsa",
+      "build": 1,
+      "date": "2026-12-24",
+      "notes": "First release, for the Rev B board. Every power-on starts at volume 5 of 16, and new versions install from a phone or over USB.",
+      "boards": {
+        "student-imsa/rev-b": "0.2.0"
+      }
+    },
+    {
       "series": "r53",
       "build": 31,
       "date": "2026-12-20",

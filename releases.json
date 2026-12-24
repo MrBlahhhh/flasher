@@ -1916,6 +1916,88 @@
           }
         }
       }
+    },
+    {
+      "series": "student-imsa",
+      "build": 1,
+      "date": "2026-12-24",
+      "bench": false,
+      "notes": "First release, for the Rev B board. Every power-on starts at volume 5 of 16, and new versions install from a phone or over USB.",
+      "boards": {
+        "student-imsa/rev-b": {
+          "env": "rev-b",
+          "source": "student-imsa-adaptor",
+          "sourceRepo": null,
+          "sourceCommit": "44a67185e41379a6f5e3d4680e92312b4a105032",
+          "version": "0.2.0",
+          "verified": false,
+          "partitionTable": {
+            "offset": "0x8000",
+            "size": 3072,
+            "md5": "4cd3d136a0f0dab593dfe6bfdce95520"
+          },
+          "partitions": {
+            "nvs": "0x9000",
+            "otadata": "0xf000",
+            "ota_0": "0x20000",
+            "ota_1": "0x320000"
+          },
+          "update": [
+            {
+              "what": "app",
+              "path": "firmware/student-imsa/1/rev-b/student-imsa-0.2.0.bin",
+              "offset": "0x20000",
+              "size": 917492,
+              "md5": "4a565e43079ca02c9f2d0c9fae5a8504",
+              "sha256": "336cc6c75a7a48d2998883e8f972518e5bb9c8922cce20824b0e3efee4562b9c"
+            },
+            {
+              "what": "otadata",
+              "path": "firmware/student-imsa/1/rev-b/ota_data_initial.bin",
+              "offset": "0xf000",
+              "size": 8192,
+              "md5": "84d04c9d6cc8ef35bf825d51a5277699",
+              "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f"
+            }
+          ],
+          "fresh": [
+            {
+              "what": "bootloader",
+              "path": "firmware/student-imsa/1/rev-b/bootloader.bin",
+              "offset": "0x1000",
+              "size": 26224,
+              "md5": "1947cdc7b0a4788468f6b1add4c3ec5f",
+              "sha256": "d21394b94c1feb7d89941e073fab2940e4a867ed2e77a522b0c0ad82dc0bf377"
+            },
+            {
+              "what": "partitions",
+              "path": "firmware/student-imsa/1/rev-b/partitions.bin",
+              "offset": "0x8000",
+              "size": 3072,
+              "md5": "4cd3d136a0f0dab593dfe6bfdce95520",
+              "sha256": "456e1ceb0b963c9dec67ab3b7533295ca204932af1073fcd5ddcf54b795b2021"
+            },
+            {
+              "what": "otadata",
+              "path": "firmware/student-imsa/1/rev-b/ota_data_initial.bin",
+              "offset": "0xf000",
+              "size": 8192,
+              "md5": "84d04c9d6cc8ef35bf825d51a5277699",
+              "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f"
+            },
+            {
+              "what": "app",
+              "path": "firmware/student-imsa/1/rev-b/student-imsa-0.2.0.bin",
+              "offset": "0x20000",
+              "size": 917492,
+              "md5": "4a565e43079ca02c9f2d0c9fae5a8504",
+              "sha256": "336cc6c75a7a48d2998883e8f972518e5bb9c8922cce20824b0e3efee4562b9c"
+            }
+          ],
+          "ota": null,
+          "verifiedNote": "Not yet run on a real adaptor. So far it's only been tested in an ESP32 emulator."
+        }
+      }
     }
   ]
 }

@@ -88,6 +88,27 @@
         "The board restarts on its own, disarmed, as it does on every boot.",
         "Open the Methanol Controller app, connect, and check the config and curve before you Arm."
       ]
+    },
+    {
+      "id": "student-imsa",
+      "name": "Student IMSA Adaptor",
+      "pickPrompt": "Which adaptor?",
+      "art": {
+        "kind": "module",
+        "label": "ESP32",
+        "color": "#d9480f"
+      },
+      "versionLabel": "Firmware",
+      "about": "<strong>Student IMSA Adaptor.</strong> The wireless amp for one helmet headset, Rev B board, with an ESP32-WROVER-IE (16 MB flash). Take the helmet off and unplug the headset before you update. A phone does it over Wi-Fi with the file from this page and needs no app. A computer does it over the USB-C in the tail cap, and that also works on a new, blank board. The port shows up as USB Serial or CH340. Windows may need WCH's CH340 driver. If the page can't connect, use <strong>BOOT</strong>: it sits behind the small dimple on top of the tail cap. Open the dimple with a 1 mm drill bit turned by hand, hold the button with a toothpick while you plug in USB, and let go after two seconds.",
+      "after": [
+        "Over USB: unplug the cable and switch the adaptor on with the power key.",
+        "Over Wi-Fi: it starts the new version by itself. Leave it on for half a minute. If the new version doesn't work, the old one comes back.",
+        "It starts at volume 5 of 16, as at every power-on. After a fresh install, pair it with the base again."
+      ],
+      "link": {
+        "text": "The adaptor's page",
+        "href": "https://mrblahhhh.github.io/car/tech/2026/12/23/student-imsa-adaptor.html"
+      }
     }
   ],
   "devices": {
@@ -730,6 +751,40 @@
       "ledText": "the screen plays its boot clip and waits for the controller",
       "keepsText": "Its brightness, night hours, boot clip choice and page stay as they are.",
       "freshText": "It plays the boot clip, then waits for the controller's link."
+    },
+    "student-imsa/rev-b": {
+      "family": "student-imsa",
+      "series": "student-imsa",
+      "source": "student-imsa-adaptor",
+      "env": "rev-b",
+      "name": "Student IMSA Adaptor, Rev B",
+      "short": "Student IMSA Adaptor",
+      "module": "ESP32-WROVER-IE-N16R8",
+      "chip": "ESP32",
+      "flashMB": 16,
+      "psramMB": null,
+      "spec": "ESP32 · 16 MB flash",
+      "blurb": "The wireless amp for one helmet headset. Update it from a phone over Wi-Fi, or over USB-C.",
+      "art": {
+        "kind": "module",
+        "label": "ESP32",
+        "color": "#d9480f"
+      },
+      "updateGroup": "student-imsa",
+      "benchText": "Take the helmet off and unplug the headset before flashing.",
+      "readyText": "Unplug the cable and switch it on with the power key.",
+      "keepsText": "The base it's paired with stays paired.",
+      "freshText": "It has no paired base now, so pair it with the base.",
+      "wifi": {
+        "title": "Update from a phone",
+        "button": "Download the update file",
+        "steps": [
+          "Download the file to the phone.",
+          "With the adaptor off, hold − and the power key together until its light turns purple.",
+          "Join the Wi-Fi network IMSA-XXXXXX-UPDATE. It has no password. If the phone says there's no internet, stay connected.",
+          "Open 192.168.4.1 in the browser, choose the file and press Install."
+        ]
+      }
     }
   }
 }

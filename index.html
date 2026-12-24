@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Flasher · ESP32 firmware</title>
-  <meta name="description" content="Detect and update ESP32 shift lights, R53 dash screens, K-line and CAN boards, pressure nodes and methanol controllers over USB.">
+  <meta name="description" content="Detect and update ESP32 shift lights, R53 dash screens, K-line and CAN boards, pressure nodes, methanol controllers and the Student IMSA Adaptor over USB.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&amp;display=swap">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%2316191e'/%3E%3Cpath d='M13 10h20l-3 6H10zm-4 9h15l-3 6H6zm-4 9h8l-2 4H3z' fill='%23d2fc50'/%3E%3C/svg%3E">
   <script>
     try {
@@ -84,8 +84,18 @@
         <h2>Install</h2>
         <p id="flash-hint"></p>
         <p class="note note-warn" id="release-unverified" hidden></p>
-        <p class="bench-note"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v4m5-4v4M3 8h9v2a4.5 4.5 0 0 1-9 0zM7.5 14.5v2c0 4 4 4 6 4h2c2.5 0 4-1 4-4V11m-2-6h4v6h-4z"/></svg><span>Disconnect the board from the car before flashing.</span></p>
+        <p class="bench-note"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v4m5-4v4M3 8h9v2a4.5 4.5 0 0 1-9 0zM7.5 14.5v2c0 4 4 4 6 4h2c2.5 0 4-1 4-4V11m-2-6h4v6h-4z"/></svg><span id="bench-text">Disconnect the board from the car before flashing.</span></p>
         <button class="btn btn-primary" id="btn-flash" type="button" disabled>Review &amp; flash <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+      </section>
+      <section id="step-wifi" aria-labelledby="wifi-title" hidden>
+        <div>
+          <h2 id="wifi-title"></h2>
+          <ol id="wifi-steps"></ol>
+        </div>
+        <div class="wifi-get">
+          <a class="btn btn-primary" id="wifi-download" download><span id="wifi-button"></span></a>
+          <p class="note" id="wifi-file"></p>
+        </div>
       </section>
     </div>
 
@@ -121,7 +131,7 @@
               <li>Close other flasher tabs, serial monitors, PlatformIO and the Arduino IDE if they have the port open.</li>
               <li>To enter the bootloader, hold <strong>BOOT</strong>, tap <strong>RST</strong>, then release <strong>BOOT</strong>. The XIAO labels these buttons B and R. On a SuperMini, both sit beside USB-C.</li>
               <li>If the USB-C port drives a screen, hold <strong>BOOT</strong> while plugging in the board. This applies to the K-line + CAN screen build, the S3 SuperMini shift light and the pressure node LCD build.</li>
-              <li>Look for “USB JTAG/serial debug unit” or “USB Serial Device”. The 2.1 and 2.8 screens also have a USB-C port through a CH343 chip. If one port fails, try the other.</li>
+              <li>Look for “USB JTAG/serial debug unit” or “USB Serial Device”. The 2.1 and 2.8 screens also have a USB-C port through a CH343 chip. If one port fails, try the other. The Student IMSA Adaptor shows up as “USB Serial” or “CH340”.</li>
             </ul>
           </div>
         </details>
@@ -189,6 +199,6 @@
       <details class="log" id="log-details"><summary>Serial log</summary><pre id="log"></pre></details>
     </div>
   </dialog>
-  <script type="module" src="flasher.js?v=6"></script>
+  <script type="module" src="flasher.js?v=7"></script>
 </body>
 </html>

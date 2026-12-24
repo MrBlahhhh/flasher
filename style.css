@@ -161,6 +161,13 @@ p, li, code, .name, .spec, .module, .blurb { overflow-wrap: anywhere; }
 #release-version { font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 7px; background: var(--muted); }
 #step-flash .bench-note { display: flex; gap: 9px; align-items: flex-start; color: var(--secondary); font-size: 13px; }
 #btn-flash { width: 100%; margin-top: auto; }
+#step-wifi:not([hidden]) { grid-column: 1/-1; border-top: 1px solid var(--border); display: grid; grid-template-columns: subgrid; align-items: center; }
+#step-wifi ol { margin: 12px 0 0; color: var(--secondary); font-size: 15px; line-height: 1.6; }
+#step-wifi li + li { margin-top: 5px; }
+#step-wifi:first-child { border-top: 0; border-bottom: 1px solid var(--border); }
+.wifi-get { padding-left: 32px; }
+.wifi-get .btn { width: 100%; text-decoration: none; }
+.wifi-get .note { margin-top: 9px; font: 12px/1.6 var(--mono); text-align: center; overflow-wrap: anywhere; }
 .variants { margin: 0; padding: 0; border: none; min-width: 0; }
 .variants legend, .field-label { display: block; font-weight: 600; font-size: 14px; padding: 18px 0 7px; }
 .variant-options { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -176,7 +183,7 @@ p, li, code, .name, .spec, .module, .blurb { overflow-wrap: anywhere; }
 .library, .guides { margin-top: 36px; }
 #device-title, details { scroll-margin-top: 20px; }
 .family-buttons {
-  margin-top: 14px; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(185px,100%),1fr)); gap: 15px;
+  margin-top: 14px; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(165px,100%),1fr)); gap: 15px;
 }
 .family-buttons[aria-busy=true] { min-height: 202px; }
 .family-buttons[aria-busy=true]::before { content: "Loading devices…"; color: var(--secondary); }
@@ -280,13 +287,14 @@ html:has(dialog[open]) { overflow: hidden; }
   .hero { padding: 36px; min-height: 280px; }
   .hero-copy { width: 55%; }
   .drawing { width: 47%; }
-  .family-buttons { gap: 12px; grid-template-columns: repeat(auto-fit,minmax(min(155px,100%),1fr)); }
+  .family-buttons { gap: 12px; grid-template-columns: repeat(3,minmax(0,1fr)); }
   .btn-family { padding-inline: 14px; }
   .family-name { font-size: 15px; }
   .family-art, .family-art img { height: 104px; }
 }
 @media (max-width: 900px) {
-  .family-buttons { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .wifi-get { padding-left: 23px; }
+  .wifi-get .btn { padding-inline: 10px; }
   .drawing { width: 46%; }
   .hero-copy { width: 58%; }
   .hero-buttons { gap: 18px; }
@@ -312,6 +320,7 @@ html:has(dialog[open]) { overflow: hidden; }
   .btn { padding-inline: 15px; font-size: 14px; }
   .release-panel { grid-template-columns: minmax(0,1fr); }
   #step-flash { border: 0; border-top: 1px solid var(--border); }
+  .wifi-get { padding: 18px 0 0; }
   h2 { font-size: 21px; }
   .library, .guides { margin-top: 25px; }
   .family-buttons { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin-top: 10px; }
@@ -327,7 +336,7 @@ html:has(dialog[open]) { overflow: hidden; }
   .device-card { display: grid; grid-template-columns: 60px minmax(0,1fr); gap: 5px 14px; }
   .device-card svg, .device-card img { grid-row: 1 / 4; width: 58px; height: 58px; margin: 0; }
   .device-card img { object-fit: cover; }
-  .device-card img[src="bridge.svg"], .device-card img[src="pressure.svg"], .device-card img[src="methanol.svg"], .device-card img[src="rect.svg"] { object-fit: contain; }
+  .device-card img[src="bridge.svg"], .device-card img[src="pressure.svg"], .device-card img[src="methanol.svg"], .device-card img[src="rect.svg"], .device-card img[src="student-imsa.svg"] { object-fit: contain; }
   .device-card .module, .device-card .blurb { margin: 0; }
   .device-card .blurb, .badges { grid-column: 1/-1; }
   .modal-body .note, .flash-summary { font-size: 14px; }
