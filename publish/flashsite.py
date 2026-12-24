@@ -22,7 +22,7 @@ PAGE_DIR = ROOT / "site"
 PAGE_FILES = [
     "index.html", "flasher.js", "style.css", "devices.json",
     "esp32.svg", "shift.svg", "dash.svg", "square.svg", "rect.svg",
-    "bridge.svg", "pressure.svg", "methanol.svg",
+    "bridge.svg", "pressure.svg", "methanol.svg", "student-imsa.svg",
 ]
 DEFAULT_SITE = Path(os.environ.get("FLASHER_SITE", ROOT.parent / "flasher-pages")).expanduser()
 OTA_KEY = Path("~/.config/methanol-keys/shiftlight-ota-signing.pem").expanduser()
@@ -241,12 +241,13 @@ def copy_page(site):
 
 
 def stage_board(site, series, build, device_id, device, built, commit, *, app_name=None, version=None,
-                verified=True, verified_note=None, ota=None, extra=None):
+                verified=True, verified_note=None, ota=None, extra=None, otadata_image=None):
     """Copy one device's images out of a PlatformIO build dir into the site and return its
     manifest entry. Checks the chip id of each image, reads the partition table for where the app,
     otadata, NVS and a boot clip live, and makes sure Update never writes over NVS.
 
-    ota: (signing key, firmware repo) to sign the app for Bluetooth updates, or None."""
+    ota: (signing key, firmware repo) to sign the app for Bluetooth updates, or None.
+    otadata_image: the project's own 8 KB otadata, in place of Arduino's boot_app0.bin."""
     env, chip = device["env"], device["chip"]
     dest = site / "firmware" / series / str(build) / env
     if dest.exists():
@@ -262,9 +263,9 @@ def stage_board(site, series, build, device_id, device, built, commit, *, app_na
     desc = check_image(dest / app_name, chip, app=True)
     table = read_partitions(dest / "partitions.bin")
 
-    app_part = table.get("app0") or table.get("factory")
+    app_part = table.get("app0") or table.get("ota_0") or table.get("factory")
     if not app_part:
-        fail(f"{env}: no app0 or factory partition")
+        fail(f"{env}: no app0, ota_0 or factory partition")
     app_offset, app_room = app_part[2], app_part[3]
     app_size = (dest / app_name).stat().st_size
     if app_size > app_room:
@@ -283,8 +284,11 @@ def stage_board(site, series, build, device_id, device, built, commit, *, app_na
         # goes after the app: if the write stops in between, it still names what booted before.
         if table["otadata"][3] != 0x2000:
             fail(f"{env}: otadata is {table['otadata'][3]} bytes, not 8 KB")
-        shutil.copyfile(boot_app0(), dest / "boot_app0.bin")
-        otadata = describe(dest / "boot_app0.bin", "otadata", table["otadata"][2], rel("boot_app0.bin"))
+        selector = otadata_image or boot_app0()
+        if selector.stat().st_size != 0x2000:
+            fail(f"{selector} is not 8 KB")
+        shutil.copyfile(selector, dest / selector.name)
+        otadata = describe(dest / selector.name, "otadata", table["otadata"][2], rel(selector.name))
         update.append(otadata)
         fresh.append(otadata)
     fresh.append(app)

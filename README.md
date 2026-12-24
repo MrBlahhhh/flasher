@@ -12,6 +12,7 @@ computer, over Web Serial with Espressif's esptool-js (pinned to 0.7.0 on jsDeli
 - **R53 K-line + CAN board** (XIAO ESP32-S3), plain and dash screen builds
 - **Pressure CAN node** (ESP32-S3-WROOM-1-N4), plain and LCD builds shared by Rev H and Rev I
 - **F56 methanol controller** and its round display
+- **Student IMSA Adaptor** (ESP32-WROVER-IE), over USB or with a file to download for a phone
 
 Live at **https://mrblahhhh.github.io/flasher/**. It replaced the R53 flasher at
 https://mrblahhhh.github.io/esp32-shift-light-R53-mini/ (and its per-car pages such as `86/`) on
@@ -28,6 +29,7 @@ publish/              the publishers (Linux, Python 3)
   publish_shiftlight.py a shift light, one car at a time
   publish_pressure.py   the pressure CAN node
   publish_methanol.py   the F56 methanol controller and its round screen
+  publish_student_imsa.py  the Student IMSA Adaptor
   prune.py              keep each device's newest build
   check_site.py         check every file the manifest names, and the Bluetooth signatures
   migrate_legacy.py     one-off: what the old site had, copied in unchanged (2026-12-10)
@@ -115,6 +117,11 @@ chip and a device that was detected rather than chosen (a disconnect within 5 s 
 reset is the board re-enumerating, and is ignored). A board unplugged mid-flash with a detected
 device has to be read again with Connect before the next try.
 
+**A phone download.** A device with a `wifi` block (the Student IMSA Adaptor) takes new firmware
+over a Wi-Fi page of its own. The page then shows the steps and a download button for the app in
+the manifest's `update` list, the same file USB Update writes. It works in every browser, and
+where there's no Web Serial it comes first.
+
 **A batch.** After a good flash, "Flash the next board" asks for the port again, reads the chip
 (it has to fit the same device; it's a new board, so there's no MAC to match) and flashes in the
 same mode.
@@ -176,6 +183,9 @@ shows them) and devices keyed by `family/model`, which is also the deep link.
   its `env`, `flashMB` and `psramMB`, drop `comingSoon`, and publish it with publish_r53.py
   (a `projectDir` field overrides where in the R53 repo its PlatformIO project is).
 - `art.kind`: `module`, `screen` (`shape` round or rect), `node`, `strip`. Plain drawings.
+- `wifi`: `{ title, button, steps }`, for a device that installs its app over its own Wi-Fi page
+  (above). `readyText` replaces "Away from the car" plus `ledText` after a flash, and `benchText`
+  replaces "Disconnect the board from the car before flashing."
 - Text fields are plain text, except a family's `about` and `after`, which are HTML.
 
 ## releases.json
@@ -309,6 +319,16 @@ builds their own core dir:
 ```sh
 PLATFORMIO_CORE_DIR=~/.platformio-methanol python3 ~/work/flasher/publish/publish_methanol.py --notes "..."
 PLATFORMIO_CORE_DIR=~/.platformio-methanol python3 ~/work/flasher/publish/publish_shiftlight.py --car 86 --notes "..."
+```
+
+**The Student IMSA Adaptor**, from the release that `firmware/package.sh` built and signed in
+student-imsa-adaptor (default `~/work/student-imsa-adaptor`). It builds nothing. It checks that the
+release is no older than its source and that the app's signature matches the adaptor's public key,
+because adaptors refuse anything else over Wi-Fi. Its otadata is the project's own blank one, not
+Arduino's. Marked not yet run on a real adaptor until `--verified`:
+
+```sh
+python3 ~/work/flasher/publish/publish_student_imsa.py --notes "What changed, one line"
 ```
 
 **A bench test** from a working tree: `--bench --site /tmp/flasher` (never the live site). No
