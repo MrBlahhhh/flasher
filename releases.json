@@ -1919,17 +1919,17 @@
     },
     {
       "series": "student-imsa",
-      "build": 1,
-      "date": "2026-12-24",
+      "build": 2,
+      "date": "2026-12-25",
       "bench": false,
-      "notes": "First release, for the Rev B board. Every power-on starts at volume 5 of 16, and new versions install from a phone or over USB.",
+      "notes": "For Rev B and Rev C boards. The chip sleeps while the adaptor charges switched off, so the cell stays cooler. A large wrong update file is refused without a restart. If the radio's supply drops too low, the adaptor restarts sooner instead of misbehaving.",
       "boards": {
         "student-imsa/rev-b": {
           "env": "rev-b",
           "source": "student-imsa-adaptor",
           "sourceRepo": null,
-          "sourceCommit": "44a67185e41379a6f5e3d4680e92312b4a105032",
-          "version": "0.2.0",
+          "sourceCommit": "633cba977e50ec4cabaf6d0bf68be9e73cd2a72e",
+          "version": "0.3.0",
           "verified": false,
           "partitionTable": {
             "offset": "0x8000",
@@ -1945,15 +1945,15 @@
           "update": [
             {
               "what": "app",
-              "path": "firmware/student-imsa/1/rev-b/student-imsa-0.2.0.bin",
+              "path": "firmware/student-imsa/2/rev-b/student-imsa-0.3.0.bin",
               "offset": "0x20000",
               "size": 917492,
-              "md5": "4a565e43079ca02c9f2d0c9fae5a8504",
-              "sha256": "336cc6c75a7a48d2998883e8f972518e5bb9c8922cce20824b0e3efee4562b9c"
+              "md5": "773508d192888b24e2d10da590c82268",
+              "sha256": "5fe54cd6f5f768003054234164e4fe1fe39bc62448fa8afb5c53c8ae850fd9f3"
             },
             {
               "what": "otadata",
-              "path": "firmware/student-imsa/1/rev-b/ota_data_initial.bin",
+              "path": "firmware/student-imsa/2/rev-b/ota_data_initial.bin",
               "offset": "0xf000",
               "size": 8192,
               "md5": "84d04c9d6cc8ef35bf825d51a5277699",
@@ -1963,15 +1963,15 @@
           "fresh": [
             {
               "what": "bootloader",
-              "path": "firmware/student-imsa/1/rev-b/bootloader.bin",
+              "path": "firmware/student-imsa/2/rev-b/bootloader.bin",
               "offset": "0x1000",
               "size": 26224,
-              "md5": "1947cdc7b0a4788468f6b1add4c3ec5f",
-              "sha256": "d21394b94c1feb7d89941e073fab2940e4a867ed2e77a522b0c0ad82dc0bf377"
+              "md5": "6aab250d076520e6c16733fd63368e1b",
+              "sha256": "b4d0dcc4be18d760e9509e8604390a10902dd93cce406b4fd53b6bade63b3216"
             },
             {
               "what": "partitions",
-              "path": "firmware/student-imsa/1/rev-b/partitions.bin",
+              "path": "firmware/student-imsa/2/rev-b/partitions.bin",
               "offset": "0x8000",
               "size": 3072,
               "md5": "4cd3d136a0f0dab593dfe6bfdce95520",
@@ -1979,7 +1979,7 @@
             },
             {
               "what": "otadata",
-              "path": "firmware/student-imsa/1/rev-b/ota_data_initial.bin",
+              "path": "firmware/student-imsa/2/rev-b/ota_data_initial.bin",
               "offset": "0xf000",
               "size": 8192,
               "md5": "84d04c9d6cc8ef35bf825d51a5277699",
@@ -1987,11 +1987,11 @@
             },
             {
               "what": "app",
-              "path": "firmware/student-imsa/1/rev-b/student-imsa-0.2.0.bin",
+              "path": "firmware/student-imsa/2/rev-b/student-imsa-0.3.0.bin",
               "offset": "0x20000",
               "size": 917492,
-              "md5": "4a565e43079ca02c9f2d0c9fae5a8504",
-              "sha256": "336cc6c75a7a48d2998883e8f972518e5bb9c8922cce20824b0e3efee4562b9c"
+              "md5": "773508d192888b24e2d10da590c82268",
+              "sha256": "5fe54cd6f5f768003054234164e4fe1fe39bc62448fa8afb5c53c8ae850fd9f3"
             }
           ],
           "ota": null,

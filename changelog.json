@@ -3,6 +3,15 @@
   "entries": [
     {
       "series": "student-imsa",
+      "build": 2,
+      "date": "2026-12-25",
+      "notes": "For Rev B and Rev C boards. The chip sleeps while the adaptor charges switched off, so the cell stays cooler. A large wrong update file is refused without a restart. If the radio's supply drops too low, the adaptor restarts sooner instead of misbehaving.",
+      "boards": {
+        "student-imsa/rev-b": "0.3.0"
+      }
+    },
+    {
+      "series": "student-imsa",
       "build": 1,
       "date": "2026-12-24",
       "notes": "First release, for the Rev B board. Every power-on starts at volume 5 of 16, and new versions install from a phone or over USB.",
