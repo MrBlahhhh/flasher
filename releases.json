@@ -765,6 +765,90 @@
     },
     {
       "series": "r53",
+      "build": 32,
+      "date": "2026-12-27",
+      "bench": false,
+      "notes": "Screen 0.1.15 for the wired Waveshare 1.75-inch AMOLED. Starts USB before the SD card check and retries failed startup to address \u201cNo bridge\u201d. USB status and byte counts are at the bottom of Display. Test release awaiting in-car confirmation. Leave bridge 393 unchanged.",
+      "boards": {
+        "r53-screen/amoled175": {
+          "env": "screen-amoled175",
+          "source": "R53_Mini_Kline_Canbus_Logger_Shiftlight",
+          "sourceRepo": null,
+          "sourceCommit": "2f25e682f8c473ebb6aec339f8a1dddf3945e66c",
+          "version": "0.1.15",
+          "verified": false,
+          "partitionTable": {
+            "offset": "0x8000",
+            "size": 3072,
+            "md5": "e35927aef5a41f0c06034a1a8ca04462"
+          },
+          "partitions": {
+            "nvs": "0x9000",
+            "phy_init": "0xf000",
+            "factory": "0x10000",
+            "bootclip": "0x710000"
+          },
+          "update": [
+            {
+              "what": "app",
+              "path": "firmware/r53/32/screen-amoled175/screen-amoled175-build32.bin",
+              "offset": "0x10000",
+              "size": 1407696,
+              "md5": "0cfeb69c998859d2f8f32a92b9ae4a6c",
+              "sha256": "5a82d9ae1556dd8dc20f4caffc70a69529880cbc09dd27a9c13e653052e78e96"
+            },
+            {
+              "what": "bootclip",
+              "path": "firmware/r53/32/screen-amoled175/bootclip.bin",
+              "offset": "0x710000",
+              "size": 16,
+              "md5": "8d79cbc9a4ecdde112fc91ba625b13c2",
+              "sha256": "5ac6a5945f16500911219129984ba8b387a06f24fe383ce4e81a73294065461b"
+            }
+          ],
+          "fresh": [
+            {
+              "what": "bootloader",
+              "path": "firmware/r53/32/screen-amoled175/bootloader.bin",
+              "offset": "0x0",
+              "size": 22272,
+              "md5": "154ef33656ee74cbfbec0c7f74755abc",
+              "sha256": "61bf4f33b30bdaf4d5942c462c60db35d69f41ee9d2613614e1a0623670432ef"
+            },
+            {
+              "what": "partitions",
+              "path": "firmware/r53/32/screen-amoled175/partitions.bin",
+              "offset": "0x8000",
+              "size": 3072,
+              "md5": "e35927aef5a41f0c06034a1a8ca04462",
+              "sha256": "5b23642c6ede45c3602c23409918b3cda937e683ace36f20b3f182cc29c203a9"
+            },
+            {
+              "what": "app",
+              "path": "firmware/r53/32/screen-amoled175/screen-amoled175-build32.bin",
+              "offset": "0x10000",
+              "size": 1407696,
+              "md5": "0cfeb69c998859d2f8f32a92b9ae4a6c",
+              "sha256": "5a82d9ae1556dd8dc20f4caffc70a69529880cbc09dd27a9c13e653052e78e96"
+            },
+            {
+              "what": "bootclip",
+              "path": "firmware/r53/32/screen-amoled175/bootclip.bin",
+              "offset": "0x710000",
+              "size": 16,
+              "md5": "8d79cbc9a4ecdde112fc91ba625b13c2",
+              "sha256": "5ac6a5945f16500911219129984ba8b387a06f24fe383ce4e81a73294065461b"
+            }
+          ],
+          "ota": null,
+          "bootClip": false,
+          "screenVersion": "0.1.15",
+          "verifiedNote": "Test firmware. The wired USB fix is awaiting confirmation on the car."
+        }
+      }
+    },
+    {
+      "series": "r53",
       "build": 31,
       "date": "2026-12-20",
       "bench": false,
@@ -1130,80 +1214,6 @@
             {
               "what": "bootclip",
               "path": "firmware/r53/31/screen-guition4848-ble/bootclip.bin",
-              "offset": "0x710000",
-              "size": 16,
-              "md5": "8d79cbc9a4ecdde112fc91ba625b13c2",
-              "sha256": "5ac6a5945f16500911219129984ba8b387a06f24fe383ce4e81a73294065461b"
-            }
-          ],
-          "ota": null,
-          "bootClip": false,
-          "screenVersion": "0.1.14"
-        },
-        "r53-screen/amoled175": {
-          "env": "screen-amoled175",
-          "source": "R53_Mini_Kline_Canbus_Logger_Shiftlight",
-          "sourceRepo": null,
-          "sourceCommit": "d9f5f964beeb31abbbe1222c0c1c08795eb91986",
-          "version": "0.1.14",
-          "verified": true,
-          "partitionTable": {
-            "offset": "0x8000",
-            "size": 3072,
-            "md5": "e35927aef5a41f0c06034a1a8ca04462"
-          },
-          "partitions": {
-            "nvs": "0x9000",
-            "phy_init": "0xf000",
-            "factory": "0x10000",
-            "bootclip": "0x710000"
-          },
-          "update": [
-            {
-              "what": "app",
-              "path": "firmware/r53/31/screen-amoled175/screen-amoled175-build31.bin",
-              "offset": "0x10000",
-              "size": 1406960,
-              "md5": "807df085a0fe6a5aba8225ed89538f48",
-              "sha256": "9eec118a0f4c63c79adfb74b865edebbc4a2b95f0a9d22af593968478e2b1eb9"
-            },
-            {
-              "what": "bootclip",
-              "path": "firmware/r53/31/screen-amoled175/bootclip.bin",
-              "offset": "0x710000",
-              "size": 16,
-              "md5": "8d79cbc9a4ecdde112fc91ba625b13c2",
-              "sha256": "5ac6a5945f16500911219129984ba8b387a06f24fe383ce4e81a73294065461b"
-            }
-          ],
-          "fresh": [
-            {
-              "what": "bootloader",
-              "path": "firmware/r53/31/screen-amoled175/bootloader.bin",
-              "offset": "0x0",
-              "size": 22272,
-              "md5": "154ef33656ee74cbfbec0c7f74755abc",
-              "sha256": "61bf4f33b30bdaf4d5942c462c60db35d69f41ee9d2613614e1a0623670432ef"
-            },
-            {
-              "what": "partitions",
-              "path": "firmware/r53/31/screen-amoled175/partitions.bin",
-              "offset": "0x8000",
-              "size": 3072,
-              "md5": "e35927aef5a41f0c06034a1a8ca04462",
-              "sha256": "5b23642c6ede45c3602c23409918b3cda937e683ace36f20b3f182cc29c203a9"
-            },
-            {
-              "what": "app",
-              "path": "firmware/r53/31/screen-amoled175/screen-amoled175-build31.bin",
-              "offset": "0x10000",
-              "size": 1406960,
-              "md5": "807df085a0fe6a5aba8225ed89538f48",
-              "sha256": "9eec118a0f4c63c79adfb74b865edebbc4a2b95f0a9d22af593968478e2b1eb9"
-            },
-            {
-              "what": "bootclip",
-              "path": "firmware/r53/31/screen-amoled175/bootclip.bin",
               "offset": "0x710000",
               "size": 16,
               "md5": "8d79cbc9a4ecdde112fc91ba625b13c2",

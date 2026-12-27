@@ -2,6 +2,15 @@
   "schema": 1,
   "entries": [
     {
+      "series": "r53",
+      "build": 32,
+      "date": "2026-12-27",
+      "notes": "Screen 0.1.15 for the wired Waveshare 1.75-inch AMOLED. Starts USB before the SD card check and retries failed startup to address “No bridge”. USB status and byte counts are at the bottom of Display. Test release awaiting in-car confirmation. Leave bridge 393 unchanged.",
+      "boards": {
+        "r53-screen/amoled175": "0.1.15"
+      }
+    },
+    {
       "series": "student-imsa",
       "build": 2,
       "date": "2026-12-25",
