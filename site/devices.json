@@ -55,7 +55,8 @@
       "about": "<strong>R53 K-line + CAN board.</strong> The wideband, K-line and CAN board, rev C, with a Seeed XIAO ESP32-S3 soldered flat and its USB-C over the top edge. Plug the cable into the XIAO with the 12 V disconnected: power it from USB or 12 V, never both. It takes a second build that drives a Waveshare dash screen on the XIAO's USB-C. In that build the USB-C belongs to the screen, so to flash the board again, hold <strong>BOOT</strong> on the XIAO while you plug it in. Since build 390 either build also serves two Bluetooth dash screens (the 2.1, 2.8C and 2.16 Bluetooth builds, screen firmware 0.1.4 on) beside the phone and a wired screen, with the K-line values: update the board and its Bluetooth screens together.",
       "after": [
         "The board restarts on its own. Away from the car the orange LED on the XIAO blinks once a second: \"no CAN\", which is what it should say on the bench.",
-        "Set up the shift light in the R53 Shift app and the K-line polling from R53 Logger. An update keeps both."
+        "Set up the shift light in the R53 Shift app and the K-line polling from R53 Logger. An update keeps both.",
+        "For the optional KITT scanner on bridge 394 with a wired dash screen, download <a href=\"downloads/R53-Shift-Light-1.14.apk\" download>Shift Light 1.14 for Android (APK)</a>. Connect to the bridge and open <strong>Shift light → Idle scanner</strong>. The scanner starts off. Use <strong>Apply</strong> to try it and <strong>Save</strong> to keep the setting."
       ]
     },
     {

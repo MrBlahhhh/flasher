@@ -1,6 +1,6 @@
 """What every publisher shares: the site, its manifest, and the checks on each image.
 
-The site is the gh-pages worktree of this repo (default ~/work/flasher-pages, or $FLASHER_SITE).
+GitHub Pages serves docs/ on main. Use --site or $FLASHER_SITE for a scratch copy.
 The page (site/ in this repo) is copied into it on every publish. Builds go in releases.json and
 their images under firmware/<series>/<build>/<env>/. README.md has the manifest format.
 """
@@ -24,7 +24,8 @@ PAGE_FILES = [
     "esp32.svg", "shift.svg", "dash.svg", "square.svg", "rect.svg",
     "bridge.svg", "pressure.svg", "methanol.svg", "student-imsa.svg",
 ]
-DEFAULT_SITE = Path(os.environ.get("FLASHER_SITE", ROOT.parent / "flasher-pages")).expanduser()
+LIVE_SITE = ROOT / "docs"
+DEFAULT_SITE = Path(os.environ.get("FLASHER_SITE", LIVE_SITE)).expanduser()
 OTA_KEY = Path("~/.config/methanol-keys/shiftlight-ota-signing.pem").expanduser()
 PIO = Path("~/.platformio/penv/bin/pio").expanduser()
 BOOT_APP0 = Path("~/.platformio/packages/framework-arduinoespressif32/tools/partitions/boot_app0.bin").expanduser()
@@ -205,12 +206,14 @@ def devices_from(catalog, source):
 
 
 def open_site(path, bench):
-    """The site worktree, refusing a live publish into one that's behind its remote."""
+    """Refuse test images on Pages and live publishes from a stale checkout."""
     site = Path(path).expanduser().resolve()
-    if bench and site == DEFAULT_SITE.resolve():
+    if bench and site in (LIVE_SITE.resolve(), DEFAULT_SITE.resolve()):
         fail("a bench build goes into a scratch --site, never the live site")
     site.mkdir(parents=True, exist_ok=True)
-    if (site / ".git").exists():
+    if site == LIVE_SITE.resolve() and git(ROOT, "branch", "--show-current") != "main":
+        fail("publish docs/ from main")
+    if site == LIVE_SITE.resolve() or (site / ".git").exists():
         git(site, "fetch", "-q", check=False)
         behind = git(site, "rev-list", "--count", "HEAD..@{u}", check=False)
         if behind and behind != "0":
@@ -495,12 +498,13 @@ def finish(site, catalog, built_text):
         say(f"  {line}")
     if problems:
         fail("the site doesn't check out; fix it before pushing")
-    say(f"\n{built_text} in {site}.\nTry it: cd {site} && python3 -m http.server 8000, then http://localhost:8000 in Chrome or Edge."
-        f"\nPut it live: cd {site} && git add -A && git commit -m '<what>' && git push")
+    say(f"\n{built_text} in {site}.\nTry it: cd {site} && python3 -m http.server 8000, then http://localhost:8000 in Chrome or Edge.")
+    if site == LIVE_SITE.resolve():
+        say(f"Review git status in {ROOT}, then commit docs/ and any site/ changes and push main.")
 
 
 def common_args(parser):
-    parser.add_argument("--site", type=Path, default=DEFAULT_SITE, help=f"gh-pages worktree (default {DEFAULT_SITE})")
+    parser.add_argument("--site", type=Path, default=DEFAULT_SITE, help=f"output directory (default {DEFAULT_SITE})")
     parser.add_argument("--notes", required=True, help="what changed, one line; shown on the page")
     parser.add_argument("--build", type=int, help="replace this build instead of adding the next one")
     parser.add_argument("--date", default=datetime.date.today().isoformat())

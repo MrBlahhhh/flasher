@@ -2,7 +2,7 @@
 """Drop the builds a newer one has replaced: each device keeps only its newest build. The
 publishers run this after every build they add; run it by hand after editing releases.json.
 
-    python3 publish/prune.py [--site ~/work/flasher-pages]
+    python3 publish/prune.py [--site ~/work/flasher/docs]
 
 Then commit and push the site. Git keeps every old image in the site's history.
 """

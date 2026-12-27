@@ -1,0 +1,103 @@
+<svg viewBox="0 0 620 320" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <defs>
+    <linearGradient id="pcb" x2=".4" y2="1"><stop stop-color="#3c474f"/><stop offset=".45" stop-color="#202933"/><stop offset="1" stop-color="#11171e"/></linearGradient>
+    <linearGradient id="metal" x1=".1" x2=".85" y2="1"><stop stop-color="#f1f4f8"/><stop offset=".23" stop-color="#aeb7c4"/><stop offset=".5" stop-color="#808c99"/><stop offset=".76" stop-color="#cdd3da"/><stop offset="1" stop-color="#98a4b2"/></linearGradient>
+    <linearGradient id="wall" x2="1" y2=".2"><stop stop-color="#9aa4b0"/><stop offset=".27" stop-color="#444951"/><stop offset=".33" stop-color="#e7ebee"/><stop offset=".4" stop-color="#676d74"/><stop offset="1" stop-color="#404850"/></linearGradient>
+    <linearGradient id="gold" x2=".2" y2="1"><stop stop-color="#f6e3ac"/><stop offset=".4" stop-color="#d9bd73"/><stop offset="1" stop-color="#92764b"/></linearGradient>
+    <linearGradient id="trace" x2="1" y2=".3"><stop stop-color="#cbf568" stop-opacity="0"/><stop offset=".56" stop-color="#d1fa81" stop-opacity=".85"/><stop offset="1" stop-color="#c8f665" stop-opacity=".18"/></linearGradient>
+    <filter id="shadow" x="-.4" y="-.6" width="1.8" height="2.2"><feGaussianBlur stdDeviation="13"/></filter>
+    <filter id="bloom" x="-3" y="-3" width="7" height="7"><feGaussianBlur stdDeviation="5"/></filter>
+    <rect id="base" width="320" height="156" rx="11"/>
+    <g id="pin">
+      <circle r="5.65" fill="url(#gold)" stroke="#060a0d" stroke-width="1.2"/>
+      <circle r="3.6" fill="#06090d"/><path d="M-3 1Q0 5 3 1" stroke="#7f765c" fill="none"/>
+    </g>
+    <g id="pins"><use xlink:href="#pin" x="25"/><use xlink:href="#pin" x="43"/><use xlink:href="#pin" x="61"/><use xlink:href="#pin" x="79"/><use xlink:href="#pin" x="97"/><use xlink:href="#pin" x="115"/><use xlink:href="#pin" x="133"/><use xlink:href="#pin" x="151"/><use xlink:href="#pin" x="169"/><use xlink:href="#pin" x="187"/><use xlink:href="#pin" x="205"/><use xlink:href="#pin" x="223"/><use xlink:href="#pin" x="241"/><use xlink:href="#pin" x="259"/><use xlink:href="#pin" x="277"/><use xlink:href="#pin" x="295"/></g>
+    <g id="mount"><circle r="6.5" fill="#21252a" stroke="#a6aab2"/><circle r="4.8" fill="#0a0e13"/></g>
+    <g id="cap">
+      <rect width="11" height="5" rx="1" y="1" fill="#070a0c"/>
+      <rect width="11" height="4" rx=".7" fill="url(#metal)"/><path d="M2.5 0h6v4h-6z" fill="#161b21"/>
+    </g>
+    <g id="pad"><rect width="5.5" height="7" rx="1" fill="url(#gold)" stroke="#151a22" stroke-width=".4"/></g>
+    <g id="pads"><use xlink:href="#pad" x="0"/><use xlink:href="#pad" x="8"/><use xlink:href="#pad" x="16"/><use xlink:href="#pad" x="24"/><use xlink:href="#pad" x="32"/><use xlink:href="#pad" x="40"/><use xlink:href="#pad" x="48"/><use xlink:href="#pad" x="56"/><use xlink:href="#pad" x="64"/><use xlink:href="#pad" x="72"/><use xlink:href="#pad" x="80"/><use xlink:href="#pad" x="88"/><use xlink:href="#pad" x="96"/></g>
+    <g id="button">
+      <rect width="27" height="22" rx="3" fill="#020709"/><rect x="3" y="-4" width="27" height="21" rx="3" fill="url(#metal)" stroke="#363d45"/>
+      <circle cx="16" cy="6" r="8.4" fill="#15191f"/><circle cx="18" cy="3" r="7" fill="#05080c"/>
+      <circle cx="19" cy="2" r="6.6" fill="url(#pcb)" stroke="#afb7c2" stroke-width=".6"/>
+      <path d="M5-2h2m19 0h2M5 14h2m19 0h2" stroke="#242733" stroke-width="2"/>
+    </g>
+    <path id="cross" d="M-5 0H5M0-5V5" stroke="#a4aebc" stroke-opacity=".65"/>
+    <g id="light"><circle r="5.5" fill="#cbfe44" filter="url(#bloom)"/><circle r="2.45" fill="#d4fe60"/></g>
+    <rect id="can" x="181" y="35" width="102" height="86" rx="4"/>
+    <g id="port"><rect x="-4" y="57" width="38" height="42" rx="5"/></g>
+  </defs>
+
+  <!-- Board traces on the drafting grid -->
+  <use xlink:href="#cross" x="118" y="43"/><use xlink:href="#cross" x="547" y="43"/><use xlink:href="#cross" x="118" y="270"/><use xlink:href="#cross" x="547" y="270"/><use xlink:href="#cross" x="25" y="142"/><use xlink:href="#cross" x="489" y="292"/>
+  <g stroke="url(#trace)" fill="none" stroke-width="1.1">
+    <path d="M8 231H103L161 173H256M53 91H132L165 124H225M285 206H418L452 240H519L568 191H619"/>
+    <path d="M0 221H98L156 163H214M38 81H136L171 116H237M308 199H419L453 232H493M314 65H512L546 99H628"/>
+    <path d="M136 34H212L253 75H375M230 211H343L411 279H492M392 122H513L553 162H614"/>
+  </g>
+  <g fill="#a2b597"><circle cx="493" cy="232" r="2"/><circle cx="553" cy="162" r="2"/><circle cx="136" cy="81" r="2"/><circle cx="411" cy="279" r="2"/><circle cx="212" cy="34" r="2"/><circle cx="98" cy="221" r="2"/></g>
+  <use xlink:href="#light" x="103" y="231"/><use xlink:href="#light" x="165" y="124"/><use xlink:href="#light" x="519" y="240"/><use xlink:href="#light" x="512" y="65"/>
+  <g transform="matrix(1.016 -.436 .78 .72 98 162)">
+    <use xlink:href="#base" transform="translate(-15 22)" fill="#000" opacity=".8" filter="url(#shadow)"/>
+    <use xlink:href="#base" transform="translate(-7 10)" fill="#080c10" stroke="#05070a" stroke-width="2"/>
+    <use xlink:href="#base" transform="translate(-5 7)" fill="#2d343c" stroke="#76808b"/>
+    <use xlink:href="#base" transform="translate(-4 5)" fill="#0a1016" stroke="#0a1016" stroke-width="2"/>
+    <use xlink:href="#base" fill="url(#pcb)" stroke="#8b96a2" stroke-width="1.65"/>
+    <rect x="3" y="3" width="314" height="150" rx="9" stroke="#717e88" stroke-width=".65" fill="none"/>
+    <g fill="none" stroke="#778891" opacity=".45" stroke-width=".9">
+      <path transform="translate(0 0)" d="M37 73H84L110 99H162L196 65"/><path transform="translate(4 -3)" d="M37 73H84L110 99H162L196 65"/><path transform="translate(8 -6)" d="M37 73H84L110 99H162L196 65"/><path transform="translate(12 -9)" d="M37 73H84L110 99H162L196 65"/><path transform="translate(16 -12)" d="M37 73H84L110 99H162L196 65"/><path transform="translate(20 -15)" d="M37 73H84L110 99H162L196 65"/>
+      <path transform="translate(0 0)" d="M44 123V95L68 71H91L135 27V12"/><path transform="translate(6 3)" d="M44 123V95L68 71H91L135 27V12"/><path transform="translate(12 6)" d="M44 123V95L68 71H91L135 27V12"/><path transform="translate(18 9)" d="M44 123V95L68 71H91L135 27V12"/><path transform="translate(24 12)" d="M44 123V95L68 71H91L135 27V12"/><path transform="translate(30 15)" d="M44 123V95L68 71H91L135 27V12"/>
+      <path d="M78 32h30l28 28h51M60 141V117L114 63H166M99 141V128L114 113H161M142 115l10 10v18M173 16v12l10 10h45"/>
+    </g>
+    <use xlink:href="#mount" x="11" y="11"/><use xlink:href="#mount" x="309" y="11"/><use xlink:href="#mount" x="11" y="145"/><use xlink:href="#mount" x="309" y="145"/>
+    <use xlink:href="#pins" x="0" y="11"/><use xlink:href="#pins" x="0" y="145"/>
+    <g fill="#dbe0e4" font-family="monospace" font-weight="600" font-size="6.4" text-anchor="middle"><text y="25"><tspan x="25">VIN</tspan><tspan x="43">GND</tspan><tspan x="61">D13</tspan><tspan x="79">D12</tspan><tspan x="97">D14</tspan><tspan x="115">D27</tspan><tspan x="133">D26</tspan><tspan x="151">D25</tspan><tspan x="169">D33</tspan><tspan x="187">D32</tspan><tspan x="205">D35</tspan><tspan x="223">D34</tspan><tspan x="241">VN</tspan><tspan x="259">VP</tspan><tspan x="277">EN</tspan><tspan x="295">3V3</tspan></text>
+<text y="136"><tspan x="25">3V3</tspan><tspan x="43">GND</tspan><tspan x="61">D15</tspan><tspan x="79">D2</tspan><tspan x="97">D4</tspan><tspan x="115">RX2</tspan><tspan x="133">TX2</tspan><tspan x="151">D5</tspan><tspan x="169">D18</tspan><tspan x="187">D19</tspan><tspan x="205">D21</tspan><tspan x="223">RX0</tspan><tspan x="241">TX0</tspan><tspan x="259">D22</tspan><tspan x="277">D23</tspan><tspan x="295">GND</tspan></text></g>
+    <use xlink:href="#cap" x="41" y="57"/><use xlink:href="#cap" x="41" y="64"/><use xlink:href="#cap" x="41" y="88"/><use xlink:href="#cap" x="41" y="95"/><use xlink:href="#cap" x="55" y="32"/><use xlink:href="#cap" x="55" y="39"/><use xlink:href="#cap" x="73" y="34"/><use xlink:href="#cap" x="70" y="49"/><use xlink:href="#cap" x="61" y="107"/><use xlink:href="#cap" x="61" y="116"/><use xlink:href="#cap" x="86" y="113"/><use xlink:href="#cap" x="107" y="113"/><use xlink:href="#cap" x="115" y="38"/><use xlink:href="#cap" x="115" y="46"/><use xlink:href="#cap" x="117" y="98"/><use xlink:href="#cap" x="132" y="98"/><use xlink:href="#cap" x="151" y="34"/><use xlink:href="#cap" x="152" y="41"/><use xlink:href="#cap" x="149" y="92"/><use xlink:href="#cap" x="149" y="100"/><use xlink:href="#cap" x="126" y="112"/><use xlink:href="#cap" x="148" y="117"/>
+    <use xlink:href="#button" x="12" y="32"/><use xlink:href="#button" x="12" y="107"/>
+    <text fill="#e2e5e8" font-size="7" font-weight="600" font-family="Arial"><tspan x="45" y="51">EN</tspan><tspan x="12" y="101">BOOT</tspan><tspan x="126" y="88">USB</tspan></text>
+    <path fill="#0b1017" d="M83 33h26v17H83zM132 33h12v22h-12zM135 65h20v12h-20z"/>
+    <path d="M85 31h25v16H85zM134 31h12v22h-12zM137 63h20v12h-20z" fill="#212428" stroke="#727984"/>
+    <g transform="translate(89 74) rotate(45)">
+      <path transform="rotate(0)" stroke="#e7e7dc" stroke-width="1.35" d="M-13-15v-5m4 5v-5m4 5v-5m4 5v-5m4 5v-5m4 5v-5m4 5v-5"/><path transform="rotate(90)" stroke="#e7e7dc" stroke-width="1.35" d="M-13-15v-5m4 5v-5m4 5v-5m4 5v-5m4 5v-5m4 5v-5m4 5v-5"/><path transform="rotate(180)" stroke="#e7e7dc" stroke-width="1.35" d="M-13-15v-5m4 5v-5m4 5v-5m4 5v-5m4 5v-5m4 5v-5m4 5v-5"/><path transform="rotate(270)" stroke="#e7e7dc" stroke-width="1.35" d="M-13-15v-5m4 5v-5m4 5v-5m4 5v-5m4 5v-5m4 5v-5m4 5v-5"/>
+      <rect x="-16" y="-16" width="32" height="32" rx="1" fill="#0c1015"/>
+      <rect x="-15" y="-19" width="32" height="32" rx="1" fill="#171d23" stroke="#71777e"/>
+      <circle cx="-10" cy="-14" r="1.75" fill="#737b85"/>
+      <text text-anchor="middle" fill="#8794a0" font-size="6" font-family="monospace">CP2102</text>
+    </g>
+    <path fill="#0a0e10" stroke="#bec5c9" d="M165 29h152v98H165z"/>
+    <path d="M278 115h26V102h-9V91h14V79h-14V67h14V55h-14V43h14v-9h-27v9" stroke="url(#gold)" stroke-width="3.4" fill="none"/>
+    <path d="M171 34h112v88H171z" fill="#111820" stroke="#77818e"/>
+    <use xlink:href="#pads" x="175" y="26"/><use xlink:href="#pads" x="175" y="123"/>
+    <g transform="translate(171 30) rotate(90)"><use xlink:href="#pads"/></g>
+    <!-- Nickel shield -->
+    <use xlink:href="#can" transform="translate(-10 6)" fill="#010509" stroke="#020508" stroke-width="3"/>
+    <use xlink:href="#can" transform="translate(-8 6)" fill="url(#wall)" stroke="#828791"/>
+    <use xlink:href="#can" transform="translate(-3 0)" fill="url(#wall)" stroke="url(#wall)" stroke-width="7"/>
+    <use xlink:href="#can" transform="translate(0 -4)" fill="url(#metal)" stroke="#d8dee5" stroke-width="1.5"/>
+    <g fill="#37434d" font-family="Arial,sans-serif">
+      <text x="193" y="72" font-size="23" font-weight="700" letter-spacing="-1.3">ESP32</text>
+      <text x="194" y="84" font-size="8.2" letter-spacing="1.5">WROOM-32</text>
+      <path d="M194 46h30m-30 3h16M194 99h40m-40 3h32m-32 3h36" stroke="#465460" stroke-width="1.5"/>
+      <g transform="translate(252 88)" stroke="#424d58" stroke-width="2"><path d="M0 1h6v4H0zm14 0h6v4h-6zM0 15h6v4H0z" fill="none"/><path d="M0 8h5m-3 3h8m0-11v9h6m2 0h3m-12 2h6m3 0v5m-10-2h6m-4 3v3m4-2h7"/></g>
+    </g>
+    <rect x="121" y="62" width="11" height="8" fill="url(#metal)"/>
+    <rect x="122" y="62" width="9" height="8" fill="#c0ff20" filter="url(#bloom)"/>
+    <rect x="123" y="62" width="7" height="8" fill="#e1ff77"/>
+    <!-- USB-C shell and tongue -->
+    <use xlink:href="#port" transform="translate(-9 10)" fill="#070b0f"/>
+    <use xlink:href="#port" transform="translate(-6 7)" fill="url(#wall)" stroke="url(#wall)" stroke-width="8"/>
+    <use xlink:href="#port" fill="url(#metal)" stroke="#e1e5e8"/>
+    <path d="M22 64V92M26 62V94" stroke="#6a737e" fill="none" stroke-width="1.2"/>
+    <path d="M7 67h6v4H7zm0 19h6v4H7z" fill="#616c76"/>
+    <g transform="matrix(.72 -.95 0 1 -15 72)">
+      <rect width="15" height="40" rx="6" fill="#080b0f" stroke="#c6cfd7" stroke-width="2.5"/>
+      <rect width="4" height="29" x="5" y="6" rx="1" fill="#646a74"/>
+      <path d="M6 8V33" stroke="#f8d283" stroke-width="2" stroke-dasharray="1 1"/>
+    </g>
+  </g>
+</svg>

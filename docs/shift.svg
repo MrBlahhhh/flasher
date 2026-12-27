@@ -1,0 +1,22 @@
+<svg viewBox="0 0 200 124" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <defs>
+    <linearGradient id="side" x2=".1" y2="1"><stop stop-color="#545a62"/><stop offset="1" stop-color="#0c0f13"/></linearGradient>
+    <linearGradient id="rim" x2=".2" y2="1"><stop stop-color="#8d949f"/><stop offset=".3" stop-color="#424853"/><stop offset="1" stop-color="#151921"/></linearGradient>
+    <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".33"/><stop offset=".55" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-opacity=".15"/></linearGradient>
+    <filter id="shade" x="-40%" y="-100%" width="180%" height="300%"><feGaussianBlur stdDeviation="4"/></filter>
+    <g id="screw"><circle r="3.3" stroke="#434a52" stroke-width=".8"/><circle r="2" fill="#b1b7be"/><path d="M-1.2 0h2.4" stroke="#171a20"/></g>
+    <g id="bar"><rect fill="#42eb92" x="25" y="49" width="8.7" height="20" rx="1.8"/><rect fill="#42eb92" x="36" y="49" width="8.7" height="20" rx="1.8"/><rect fill="#42eb92" x="47" y="49" width="8.7" height="20" rx="1.8"/><rect fill="#42eb92" x="58" y="49" width="8.7" height="20" rx="1.8"/><rect fill="#c3ee38" x="69" y="49" width="8.7" height="20" rx="1.8"/><rect fill="#ffd438" x="80" y="49" width="8.7" height="20" rx="1.8"/><rect fill="#ffd438" x="91" y="49" width="8.7" height="20" rx="1.8"/><rect fill="#ff9b26" x="102" y="49" width="8.7" height="20" rx="1.8"/><rect fill="#ff5724" x="113" y="49" width="8.7" height="20" rx="1.8"/><rect fill="#ff3c26" x="124" y="49" width="8.7" height="20" rx="1.8"/><rect fill="#ff3028" x="135" y="49" width="8.7" height="20" rx="1.8"/><rect fill="#ff3028" x="146" y="49" width="8.7" height="20" rx="1.8"/></g>
+  </defs>
+  <g transform="rotate(-12 100 62) skewX(7) translate(3 0)">
+    <rect x="10" y="62" width="161" height="25" rx="10" fill="#152437" opacity=".35" filter="url(#shade)"/>
+    <rect x="6" y="48" width="168" height="35" rx="7" fill="#0b0e14"/>
+    <rect x="6" y="46" width="168" height="35" rx="7" fill="url(#side)"/>
+    <rect x="6" y="41" width="168" height="35" rx="7" fill="url(#rim)" stroke="#222831"/>
+    <rect x="8" y="43" width="164" height="31" rx="6" fill="#191c22"/>
+    <use xlink:href="#screw" x="15" y="59"/><use xlink:href="#screw" x="165" y="59"/>
+    <rect x="21" y="46" width="138" height="26" rx="4" stroke="#3b3f46" fill="#050607"/>
+    <use xlink:href="#bar" opacity=".65" filter="url(#shade)"/>
+    <use xlink:href="#bar"/>
+    <rect x="22" y="47" width="136" height="24" rx="4" fill="url(#glass)"/>
+  </g>
+</svg>

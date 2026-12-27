@@ -22,6 +22,7 @@ they were for anything still pointing at them.
 ## The repo
 
 ```
+docs/                 GitHub Pages output on main, including firmware and Android downloads
 site/                 the page: index.html, flasher.js, style.css, devices.json and SVG artwork
 publish/              the publishers (Linux, Python 3)
   flashsite.py          what they share: image checks, partition tables, signing, prune, verify
@@ -35,15 +36,11 @@ publish/              the publishers (Linux, Python 3)
   migrate_legacy.py     one-off: what the old site had, copied in unchanged (2026-12-10)
 ```
 
-**Hosting.** `main` holds the source. The site itself is the orphan `gh-pages` branch, which
-GitHub Pages serves from its root, checked out as a worktree at `~/work/flasher-pages` (the
-publishers' default; `$FLASHER_SITE` or `--site` change it). The images are served from Pages
-itself, not from release assets: a release download doesn't send CORS headers, so the page
-can't `fetch` it (found on the Touge flasher, 2026-09-23). Binaries stay out of `main`.
-
-```sh
-git -C ~/work/flasher worktree add ~/work/flasher-pages gh-pages   # on a new machine
-```
+**Hosting.** GitHub Pages serves `/docs` from `main` at the original flasher URL.
+Pull `main` before publishing. The publishers copy the page from `site/` and update the
+manifest, changelog and firmware in `docs/`. Keep versioned Android downloads under
+`docs/downloads/` so firmware pruning leaves them available. Use `--site` for a scratch copy.
+The public firmware files share the flasher’s origin so the browser can fetch them directly.
 
 ## What the page does
 
@@ -277,7 +274,11 @@ each device's newest build** (git keeps the old images in the site's history), a
 file in the manifest. It refuses to publish into a site that's behind its remote. Then:
 
 ```sh
-cd ~/work/flasher-pages && git add -A && git commit -m "R53 build 20: ..." && git push
+cd ~/work/flasher
+git status --short
+git add -- docs
+git commit -m "Publish R53 build 33"
+git push origin main
 ```
 
 **R53 K-line + CAN board and dash screens**, from the private R53 repo (default
@@ -348,5 +349,5 @@ python3 ~/work/flasher/publish/prune.py
 ## Adding a device
 
 Add it to `site/devices.json` (family, series, source, env, chip, flash, PSRAM, the words), and
-for a new source repo, a publisher in `publish/` built on `flashsite.py`. Commit and push `main`;
-the next publish copies the page to the site. Nothing in `flasher.js` names a device.
+for a new source repo, a publisher in `publish/` built on `flashsite.py`. Include the page source and the generated `docs/` files in the same commit on `main`.
+Nothing in `flasher.js` names a device.

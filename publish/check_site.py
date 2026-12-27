@@ -5,7 +5,7 @@ every Bluetooth update the way a board will: the image's appended SHA-256 is the
 the signature verifies against src/ota_key.h (needs the `cryptography` package).
 
     python3 publish/check_site.py
-    python3 publish/check_site.py --site ~/work/flasher-pages --twins ~/work/esp32-shift-light-twins
+    python3 publish/check_site.py --site ~/work/flasher/docs --twins ~/work/esp32-shift-light-twins
 """
 import argparse
 import base64
