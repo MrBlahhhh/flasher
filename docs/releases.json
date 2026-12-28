@@ -765,10 +765,95 @@
     },
     {
       "series": "r53",
+      "build": 34,
+      "date": "2026-12-27",
+      "bench": false,
+      "notes": "Bridge 395 for the wired dash screen adds Release K-line in Shift Light 1.15 for Android. Use INPA while CAN stays live. Polling stays paused even if the phone disconnects. Unplug the diagnostic cable before resuming or restarting the bridge. No screen update needed.",
+      "boards": {
+        "r53-bridge/screen": {
+          "env": "xiao_esp32s3_lcd",
+          "source": "R53_Mini_Kline_Canbus_Logger_Shiftlight",
+          "sourceRepo": null,
+          "sourceCommit": "aede6995201be291f2716e7ddb5d3cbb052d23dd",
+          "version": "395",
+          "verified": false,
+          "partitionTable": {
+            "offset": "0x8000",
+            "size": 3072,
+            "md5": "801ba71678a964614657a6d8fbc6baca"
+          },
+          "partitions": {
+            "nvs": "0x9000",
+            "otadata": "0xe000",
+            "app0": "0x10000",
+            "app1": "0x340000",
+            "spiffs": "0x670000",
+            "coredump": "0x7f0000"
+          },
+          "update": [
+            {
+              "what": "app",
+              "path": "firmware/r53/34/xiao_esp32s3_lcd/bridge-xiao_esp32s3_lcd-build34.bin",
+              "offset": "0x10000",
+              "size": 991680,
+              "md5": "197af16446e9f00f4300af888b527971",
+              "sha256": "1c5032ed2188b5b0737df23449fb243697859c94be92fcf0ef28ab51c140fa16"
+            },
+            {
+              "what": "otadata",
+              "path": "firmware/r53/34/xiao_esp32s3_lcd/boot_app0.bin",
+              "offset": "0xe000",
+              "size": 8192,
+              "md5": "e6327541e2dc394ca2c3b3280ac0f39f",
+              "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0"
+            }
+          ],
+          "fresh": [
+            {
+              "what": "bootloader",
+              "path": "firmware/r53/34/xiao_esp32s3_lcd/bootloader.bin",
+              "offset": "0x0",
+              "size": 19984,
+              "md5": "25fa99f15c4941a552b5a83656cbdb53",
+              "sha256": "11e0d446204ff66d7fa903f50b3db73d07ac4b504832e2a7435f2d55b6d3d588"
+            },
+            {
+              "what": "partitions",
+              "path": "firmware/r53/34/xiao_esp32s3_lcd/partitions.bin",
+              "offset": "0x8000",
+              "size": 3072,
+              "md5": "801ba71678a964614657a6d8fbc6baca",
+              "sha256": "1d9cca96de0fe07ad7fc0648b9878ddecd9ce565e38b589ad20fea698ed4c80c"
+            },
+            {
+              "what": "otadata",
+              "path": "firmware/r53/34/xiao_esp32s3_lcd/boot_app0.bin",
+              "offset": "0xe000",
+              "size": 8192,
+              "md5": "e6327541e2dc394ca2c3b3280ac0f39f",
+              "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0"
+            },
+            {
+              "what": "app",
+              "path": "firmware/r53/34/xiao_esp32s3_lcd/bridge-xiao_esp32s3_lcd-build34.bin",
+              "offset": "0x10000",
+              "size": 991680,
+              "md5": "197af16446e9f00f4300af888b527971",
+              "sha256": "1c5032ed2188b5b0737df23449fb243697859c94be92fcf0ef28ab51c140fa16"
+            }
+          ],
+          "ota": null,
+          "firmwareBuild": 395,
+          "verifiedNote": "Test firmware awaiting in-car confirmation. Use Shift Light 1.15 for Android with this wired-screen bridge. No display update is needed."
+        }
+      }
+    },
+    {
+      "series": "r53",
       "build": 33,
       "date": "2026-12-27",
       "bench": false,
-      "notes": "Wired 1.75-inch AMOLED 0.1.16 adds a redder night theme, one decimal for boost in bar or psi, and Display \u2192 RPM step (1 by default, or 10). Bridge 394 with dash screen adds an optional red KITT sweep at stationary idle. Use Shift Light 1.14 for Android to enable it and set the round trip and RPM cutoff.",
+      "notes": "Wired 1.75-inch AMOLED 0.1.16 adds a redder night theme, one decimal for boost in bar or psi, and Display → RPM step (1 by default, or 10). Bridge 394 with dash screen adds an optional red KITT sweep at stationary idle. Use Shift Light 1.14 for Android to enable it and set the round trip and RPM cutoff.",
       "boards": {
         "r53-screen/amoled175": {
           "env": "screen-amoled175",
@@ -844,82 +929,6 @@
           "verifiedNote": "Test firmware awaiting in-car confirmation. The screen update works with bridge 393. Only the optional scanner needs bridge 394.",
           "bootClip": false,
           "screenVersion": "0.1.16"
-        },
-        "r53-bridge/screen": {
-          "env": "xiao_esp32s3_lcd",
-          "source": "R53_Mini_Kline_Canbus_Logger_Shiftlight",
-          "sourceRepo": null,
-          "sourceCommit": "93b7b08c066bbe924288fd0a38db78862f14805a",
-          "version": "394",
-          "verified": false,
-          "partitionTable": {
-            "offset": "0x8000",
-            "size": 3072,
-            "md5": "801ba71678a964614657a6d8fbc6baca"
-          },
-          "partitions": {
-            "nvs": "0x9000",
-            "otadata": "0xe000",
-            "app0": "0x10000",
-            "app1": "0x340000",
-            "spiffs": "0x670000",
-            "coredump": "0x7f0000"
-          },
-          "update": [
-            {
-              "what": "app",
-              "path": "firmware/r53/33/xiao_esp32s3_lcd/bridge-xiao_esp32s3_lcd-build33.bin",
-              "offset": "0x10000",
-              "size": 989984,
-              "md5": "99e780bd3cb0af49d445aa1ee3b066f5",
-              "sha256": "79f2bb0e6073a4eb1ffd3518f2ba87db5433bcf83744a6b82a8930de76f61acf"
-            },
-            {
-              "what": "otadata",
-              "path": "firmware/r53/33/xiao_esp32s3_lcd/boot_app0.bin",
-              "offset": "0xe000",
-              "size": 8192,
-              "md5": "e6327541e2dc394ca2c3b3280ac0f39f",
-              "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0"
-            }
-          ],
-          "fresh": [
-            {
-              "what": "bootloader",
-              "path": "firmware/r53/33/xiao_esp32s3_lcd/bootloader.bin",
-              "offset": "0x0",
-              "size": 19984,
-              "md5": "25fa99f15c4941a552b5a83656cbdb53",
-              "sha256": "11e0d446204ff66d7fa903f50b3db73d07ac4b504832e2a7435f2d55b6d3d588"
-            },
-            {
-              "what": "partitions",
-              "path": "firmware/r53/33/xiao_esp32s3_lcd/partitions.bin",
-              "offset": "0x8000",
-              "size": 3072,
-              "md5": "801ba71678a964614657a6d8fbc6baca",
-              "sha256": "1d9cca96de0fe07ad7fc0648b9878ddecd9ce565e38b589ad20fea698ed4c80c"
-            },
-            {
-              "what": "otadata",
-              "path": "firmware/r53/33/xiao_esp32s3_lcd/boot_app0.bin",
-              "offset": "0xe000",
-              "size": 8192,
-              "md5": "e6327541e2dc394ca2c3b3280ac0f39f",
-              "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0"
-            },
-            {
-              "what": "app",
-              "path": "firmware/r53/33/xiao_esp32s3_lcd/bridge-xiao_esp32s3_lcd-build33.bin",
-              "offset": "0x10000",
-              "size": 989984,
-              "md5": "99e780bd3cb0af49d445aa1ee3b066f5",
-              "sha256": "79f2bb0e6073a4eb1ffd3518f2ba87db5433bcf83744a6b82a8930de76f61acf"
-            }
-          ],
-          "ota": null,
-          "verifiedNote": "Test firmware awaiting in-car confirmation. Select Drives a dash screen. The KITT scanner is off by default.",
-          "firmwareBuild": 394
         }
       }
     },

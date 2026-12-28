@@ -3,6 +3,15 @@
   "entries": [
     {
       "series": "r53",
+      "build": 34,
+      "date": "2026-12-27",
+      "notes": "Bridge 395 for the wired dash screen adds Release K-line in Shift Light 1.15 for Android. Use INPA while CAN stays live. Polling stays paused even if the phone disconnects. Unplug the diagnostic cable before resuming or restarting the bridge. No screen update needed.",
+      "boards": {
+        "r53-bridge/screen": "395"
+      }
+    },
+    {
+      "series": "r53",
       "build": 33,
       "date": "2026-12-27",
       "notes": "Wired 1.75-inch AMOLED 0.1.16 adds a redder night theme, one decimal for boost in bar or psi, and Display → RPM step (1 by default, or 10). Bridge 394 with dash screen adds an optional red KITT sweep at stationary idle. Use Shift Light 1.14 for Android to enable it and set the round trip and RPM cutoff.",
