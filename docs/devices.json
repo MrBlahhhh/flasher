@@ -112,6 +112,23 @@
         "text": "The adaptor's page",
         "href": "https://mrblahhhh.github.io/car/tech/2026/12/23/student-imsa-adaptor.html"
       }
+    },
+    {
+      "id": "instructor-hub",
+      "name": "Instructor Hub",
+      "pickPrompt": "Which hub board are you installing?",
+      "pickNote": "Bench use only. Install the gateway twice, then the screen once. Connect one unwired board at a time.",
+      "art": {
+        "kind": "module",
+        "label": "HUB",
+        "color": "#236960"
+      },
+      "versionLabel": "Release",
+      "about": "<strong>Instructor Hub · bench use only.</strong> Use the same gateway firmware for both seats and the screen firmware for the Waveshare 2.16-EN. Disconnect all jumpers with the power off. Back up each board before a fresh install. The web installer does not save a copy. Choose Update on an existing hub to keep its settings.",
+      "after": [
+        "After the first gateway, choose Flash the next board and select the other ESP32. Install the screen separately with its harness disconnected.",
+        "Unplug all boards before wiring. Ground GPIO13 on the student gateway only. Confirm the same release on all three boards before testing speech."
+      ]
     }
   ],
   "devices": {
@@ -788,6 +805,67 @@
           "Open 192.168.4.1 in the browser, choose the file and press Install."
         ]
       }
+    },
+    "instructor-hub/gateway": {
+      "family": "instructor-hub",
+      "series": "instructor-hub",
+      "source": "track-intercom",
+      "env": "gateway",
+      "name": "Hub gateway · both seats",
+      "short": "Hub gateway",
+      "module": "ESP32-WROOM-32 · dual core",
+      "chip": "ESP32",
+      "flashMB": 4,
+      "psramMB": null,
+      "spec": "Dual-core ESP32 · 4 MB flash · Bluetooth Classic",
+      "blurb": "Install once on each of the two ESP32 boards. The GPIO13 jumper selects the student seat.",
+      "art": {
+        "kind": "module",
+        "label": "ESP32",
+        "color": "#236960"
+      },
+      "updateGroup": "instructor-hub/gateway",
+      "tags": [],
+      "verified": false,
+      "benchOnly": true,
+      "strictMatch": true,
+      "verifiedNote": "Bench use only. Two-helmet testing and hardware qualification are still pending. Keep all three boards on the same release.",
+      "benchText": "Disconnect all jumpers and the screen with power off. Connect one gateway by USB. Back up before erasing.",
+      "readyText": "Once both gateways are installed, unplug them before fitting any wires.",
+      "keepsText": "The headset pairing and volume settings stay on this gateway.",
+      "freshText": "Pair this gateway with its own helmet after wiring.",
+      "requiredFeatures": [
+        "Dual Core",
+        "BT"
+      ]
+    },
+    "instructor-hub/screen": {
+      "family": "instructor-hub",
+      "series": "instructor-hub",
+      "source": "track-intercom",
+      "env": "screen",
+      "name": "Hub screen · Waveshare 2.16-EN",
+      "short": "Hub screen",
+      "module": "Waveshare ESP32-C6-Touch-AMOLED-2.16-EN",
+      "chip": "ESP32-C6",
+      "flashMB": 16,
+      "psramMB": 0,
+      "spec": "ESP32-C6 · 16 MB flash",
+      "blurb": "Install once on the separate intercom display. Check the 2.16-EN model label before flashing.",
+      "art": {
+        "kind": "screen",
+        "shape": "square"
+      },
+      "updateGroup": "instructor-hub/screen",
+      "tags": [],
+      "verified": false,
+      "benchOnly": true,
+      "strictMatch": true,
+      "verifiedNote": "Bench use only. Two-helmet testing and hardware qualification are still pending. Keep all three boards on the same release.",
+      "benchText": "Unplug every screen wire with power off. Leave BAT empty. Connect only this 2.16-EN by USB. Back up before erasing.",
+      "readyText": "Reconnect USB without holding BOOT. “No answer” is expected until the gateways are connected.",
+      "keepsText": "The session lock and phone settings stay on this screen.",
+      "freshText": "The hub starts with default settings."
     }
   }
 }

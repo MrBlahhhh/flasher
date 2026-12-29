@@ -1,5 +1,5 @@
 // One flasher for every device: the shift light for each car, the R53 dash screens, the R53
-// K-line + CAN board, pressure CAN node, methanol devices and the Student IMSA Adaptor. Uses Web Serial with
+// K-line + CAN board, pressure CAN node, methanol devices, Student IMSA Adaptor and Instructor Hub. Uses Web Serial with
 // esptool-js, works out which device it is from the chip and the firmware already on it, and
 // writes a build listed in releases.json. What each device is lives in devices.json; the builds
 // are added by the publishers in the flasher repo (publish/). The repo's README has the story.
@@ -56,6 +56,7 @@ const state = {
   loader: null,
   busy: false,
   writing: false,      // erasing or writing flash: never reset the chip then
+  hubGateways: new Set(), // count distinct gateways, independently of the screen or any other device
   flashedMacs: [],     // every board flashed since the page opened, for a batch
 };
 
@@ -85,11 +86,13 @@ const terminal = {
 function fits(device, chip) {
   if (!device || device.comingSoon || !chip) return false;
   return chip.name === device.chip && chip.flashMB === device.flashMB
-    && (device.psramMB == null || chip.psramMB === device.psramMB);
+    && (device.psramMB == null || chip.psramMB === device.psramMB)
+    && (device.requiredFeatures || []).every((feature) => chip.features?.includes(feature));
 }
 
 // A hand pick: the image has to be for this chip family and fit in its flash.
 function fitsByHand(device, chip) {
+  if (device?.strictMatch) return fits(device, chip);
   return !!device && !device.comingSoon && !!chip && chip.name === device.chip
     && !!chip.flashMB && chip.flashMB >= device.flashMB;
 }
@@ -253,6 +256,7 @@ async function readChip(loader) {
   const psram = features.join(" ").match(/Embedded PSRAM (\d+)MB/);
   return {
     name: loader.chip.CHIP_NAME,
+    features: features.map((feature) => feature.trim()),
     flashMB: flashSize ? parseInt(flashSize, 10) : 0,
     psramMB: psram ? parseInt(psram[1], 10) : 0,
     mac: await loader.chip.readMac(loader),
@@ -322,7 +326,12 @@ async function connectAndDetect() {
       choose(running.deviceId, "firmware");
     } else {
       const groups = [...new Set(candidates.map(defaultVariant))];
-      if (candidates.length === 1) {
+      if (candidates.length === 1 && DEVICES[candidates[0]].strictMatch) {
+        // A generic ESP32 is not proof of the board's purpose.
+        setDevice(null, null);
+        openPicker({ mode: "candidates", ids: candidates, title: "Is this your Instructor Hub?",
+          note: "Check the model. Other products use the same chip. Choose the hub only for a dedicated bench board." });
+      } else if (candidates.length === 1) {
         choose(candidates[0], "chip");
       } else if (candidates.length > 1) {
         // Variants of one board (plain or LCD, wired or Bluetooth) share the chip, and often the
@@ -390,7 +399,7 @@ function openPicker({ mode, family, ids, title, note }) {
   } else {
     list = Object.keys(DEVICES);
     title = "Advanced picker";
-    note = "Use only if auto-detection failed. Selecting a board here skips model matching. The flasher only checks the chip family and available flash space.";
+    note = "Use only if auto-detection failed. Manual selection checks the chip family and available flash space. Instructor Hub boards still require an exact match.";
   }
   $("device-dialog-title").textContent = title || "Pick the device";
   $("device-dialog-note").textContent = note || "";
@@ -448,7 +457,8 @@ function deviceCard(id, source) {
   const badges = [];
   if (device.comingSoon) badges.push(`<span class="badge">Coming soon</span>`);
   else if (!builds.length) badges.push(`<span class="badge">No build yet</span>`);
-  if (device.verified === false) badges.push(`<span class="badge badge-warn">Not verified on the car</span>`);
+  if (device.benchOnly) badges.push(`<span class="badge badge-warn">Bench use only</span>`);
+  else if (device.verified === false) badges.push(`<span class="badge badge-warn">Not verified on the car</span>`);
   card.innerHTML = `${deviceArt(device)}
     <span class="name">${escapeHtml(device.family === "shiftlight" ? device.short : device.name.replace(/^Dash screen, /, ""))}</span>
     <span class="module">${escapeHtml(device.module)}</span>
@@ -530,7 +540,7 @@ function fillReleaseSelect() {
   releases.forEach((release, i) => {
     const option = document.createElement("option");
     option.value = String(i);
-    option.textContent = `Build ${release.build}${i === 0 ? " (latest)" : ""} · ${release.date}${release.bench ? " · bench" : ""}`;
+    option.textContent = `Build ${release.build}${i === 0 ? " (latest)" : ""} · ${release.date}${release.bench || release.boards[state.deviceId].benchOnly ? " · bench" : ""}`;
     select.appendChild(option);
   });
   select.disabled = releases.length < 2;
@@ -564,6 +574,11 @@ function openFlashDialog() {
   $("flash-art").innerHTML = deviceArt(device);
   $("flash-what").innerHTML = `<strong>${escapeHtml(device.name)}</strong> (${escapeHtml(device.module)}), build ${release.build}<br>
     <span class="note">${escapeHtml(howText())}</span>`;
+  if (device.benchOnly) {
+    $("flash-what").insertAdjacentHTML("beforeend",
+      `<p class="note note-warn"><strong>Bench use only.</strong> ${escapeHtml(device.benchText)} This page makes no backup.</p>`);
+  }
+  $("btn-hub-screen").hidden = true;
   $("progress-wrap").hidden = true;
   $("result").hidden = true;
   $("btn-next").hidden = true;
@@ -669,6 +684,13 @@ async function startFlash(nextBoard = false) {
     const plan = release.boards[id];
     if (!plan) throw new Refusal(`Build ${release.build} has no image for the ${device.name}.`);
     checkChipAgainstPick(id);
+    if (nextBoard && id === "instructor-hub/gateway" && state.hubGateways.has(mac)) {
+      throw new Refusal("This gateway was already verified. Choose the other ESP32 for the second seat.");
+    }
+    if (nextBoard && device.benchOnly && mode === "fresh" &&
+        !window.confirm(`Erase all data on the next ${device.name} (${mac})? Check the model and backup first. To keep existing hub settings, cancel and choose Update.`)) {
+      throw new Refusal("Fresh install cancelled.");
+    }
 
     // Update: the app (and, on a board with otadata, otadata pointing the bootloader at app0;
     // a screen also gets its boot clip). Never NVS, which holds the saved settings.
@@ -701,7 +723,11 @@ async function startFlash(nextBoard = false) {
     const doneBefore = images.map((_, i) => images.slice(0, i).reduce((sum, image) => sum + image.data.length, 0));
     setStage("Writing", 0);
     wroteSomething = true;
+    // In 0.7.0 this hook verifies each file before starting the next one.
+    // Check the hub app before changing the OTA selector, then verify the full set below.
+    let writeIndex = 0;
     await loader.writeFlash({
+      calculateMD5Hash: plan.benchOnly ? () => files[writeIndex++].md5 : undefined,
       fileArray: images.map((image) => ({ data: image.data, address: image.address })),
       flashMode: "keep",
       flashFreq: "keep",
@@ -739,6 +765,14 @@ async function startFlash(nextBoard = false) {
     $("btn-start").hidden = true;
     $("btn-next").hidden = false;
     $("btn-next").textContent = `Flash the next board (${state.flashedMacs.length} done)`;
+    if (id === "instructor-hub/gateway") {
+      state.hubGateways.add(mac);
+      $("btn-next").textContent = "Flash the next board · second gateway";
+      if (state.hubGateways.size >= 2) {
+        $("btn-next").hidden = true;
+        $("btn-hub-screen").hidden = false;
+      }
+    }
   } catch (err) {
     log(String(err && err.stack || err));
     const nothing = err instanceof Refusal || !wroteSomething;
@@ -770,7 +804,9 @@ async function startFlash(nextBoard = false) {
     $("btn-start").disabled = !target;
     // Once a batch has started, Start is hidden; a failed board in the batch retries from the
     // next-board button, which asks for the port again.
-    if ($("btn-start").hidden && target) $("btn-next").hidden = false;
+    if ($("btn-start").hidden && target && $("btn-hub-screen").hidden &&
+        id !== "instructor-hub/screen") $("btn-next").hidden = false;
+    if (id === "instructor-hub/screen") $("btn-next").hidden = true;
     render();
   }
 }
@@ -791,6 +827,9 @@ function checkChipAgainstPick(id) {
   }
   if (chip.flashMB < device.flashMB) {
     throw new Refusal(`This chip has ${chip.flashMB} MB of flash and the ${device.name} image needs ${device.flashMB} MB.`);
+  }
+  if (device.strictMatch && !fits(device, chip)) {
+    throw new Refusal(`This installation requires ${device.spec}. Check the board and select the correct USB port.`);
   }
   if (state.pickSource !== "hand" && !fits(device, chip)) {
     throw new Refusal(`The board on this port is an ${chipText(chip)}, and the ${device.name} is ${device.spec}. Press Connect again, or use "Advanced picker" if you're sure.`);
@@ -969,8 +1008,11 @@ function render() {
   $("connect-text").textContent = detecting ? "Connecting…" : connected ? "Connect again" : "Connect via USB";
 
   $("step-firmware").classList.toggle("ready", !!release);
-  $("bench-banner").hidden = !(release && release.bench);
   const plan = device && release && release.boards[id];
+  $("bench-banner").hidden = !(release?.bench || plan?.benchOnly || device?.benchOnly);
+  $("bench-banner").textContent = plan?.benchOnly || device?.benchOnly
+    ? "Bench use only. Instructor Hub firmware is still under test. Do not use it on track."
+    : "Bench build. This firmware is for testing only and has no published source commit.";
   $("release-unverified").hidden = true;
   $("release-version").hidden = !plan;
   if (plan) $("release-version").textContent = plan.version ? `${familyOf(id).versionLabel || "Version"} ${plan.version}` : `Build ${release.build}`;
@@ -1003,7 +1045,8 @@ function render() {
   renderWifi(device, plan);
   $("bench-text").textContent = device?.benchText || "Disconnect the board from the car before flashing.";
 
-  const canFlash = !!plan && canConnect && !state.busy && !mismatch;
+  const needsDetection = device?.strictMatch && !connected;
+  const canFlash = !!plan && canConnect && !state.busy && !mismatch && !needsDetection;
   $("btn-flash").disabled = !canFlash;
   $("step-flash").classList.toggle("ready", canFlash);
   $("flash-hint").classList.toggle("note-warn", mismatch);
@@ -1013,6 +1056,7 @@ function render() {
     ? "Review the selected firmware, then choose Update or Fresh install. Nothing is written until you confirm."
     : !("serial" in navigator)
       ? "Flashing needs Chrome or Edge on a computer."
+      : needsDetection ? "Connect via USB first to check the board and its saved layout."
       : device && !plan ? "Nothing to flash for this device yet." : "Pick a device and a build first.";
 
   renderAfter();
@@ -1225,6 +1269,12 @@ async function init() {
   $("btn-flash").addEventListener("click", openFlashDialog);
   $("btn-start").addEventListener("click", () => startFlash(false));
   $("btn-next").addEventListener("click", () => startFlash(true));
+  $("btn-hub-screen").addEventListener("click", () => {
+    if (state.busy) return;
+    $("flash-dialog").close();
+    state.portInfo = null;
+    choose("instructor-hub/screen", "link");
+  });
   $("flash-choices").addEventListener("change", syncStartButton);
   // The flash dialog stays open while busy: closing it mid-write would hide the only progress
   // there is.

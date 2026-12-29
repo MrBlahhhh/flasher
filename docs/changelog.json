@@ -2,6 +2,16 @@
   "schema": 1,
   "entries": [
     {
+      "series": "instructor-hub",
+      "build": 29,
+      "date": "2026-12-29",
+      "notes": "Bench use only. Load both gateways and the Waveshare screen with release 29. Includes student handover, session lock, volume protection and audio fault reporting.",
+      "boards": {
+        "instructor-hub/gateway": "29",
+        "instructor-hub/screen": "29"
+      }
+    },
+    {
       "series": "r53",
       "build": 34,
       "date": "2026-12-27",

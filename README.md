@@ -13,6 +13,7 @@ computer, over Web Serial with Espressif's esptool-js (pinned to 0.7.0 on jsDeli
 - **Pressure CAN node** (ESP32-S3-WROOM-1-N4), plain and LCD builds shared by Rev H and Rev I
 - **F56 methanol controller** and its round display
 - **Student IMSA Adaptor** (ESP32-WROVER-IE), over USB or with a file to download for a phone
+- **Instructor Hub** ([two gateways](https://mrblahhhh.github.io/flasher/#instructor-hub/gateway) and [one screen](https://mrblahhhh.github.io/flasher/#instructor-hub/screen)), bench use only
 
 Live at **https://mrblahhhh.github.io/flasher/**. It replaced the R53 flasher at
 https://mrblahhhh.github.io/esp32-shift-light-R53-mini/ (and its per-car pages such as `86/`) on
@@ -31,6 +32,7 @@ publish/              the publishers (Linux, Python 3)
   publish_pressure.py   the pressure CAN node
   publish_methanol.py   the F56 methanol controller and its round screen
   publish_student_imsa.py  the Student IMSA Adaptor
+  publish_instructor_hub.py  both Instructor Hub USB targets from the same release
   prune.py              keep each device's newest build
   check_site.py         check every file the manifest names, and the Bluetooth signatures
   migrate_legacy.py     one-off: what the old site had, copied in unchanged (2026-12-10)
@@ -330,6 +332,25 @@ Arduino's. Marked not yet run on a real adaptor until `--verified`:
 
 ```sh
 python3 ~/work/flasher/publish/publish_student_imsa.py --notes "What changed, one line"
+```
+
+**Instructor Hub**, for bench use only. Open [the gateway installer](https://mrblahhhh.github.io/flasher/#instructor-hub/gateway) in desktop Chrome or Edge. Disconnect every jumper with power off. Back up each board first with the private bench kit if needed. The public installer makes no backup. Connect one board by USB, then use **Review & flash**. Choose **Update** on an existing compatible layout to retain NVS. **Fresh install** erases the entire chip. The second gateway uses the same mode, so use Connect separately if the two boards need different modes.
+
+After the first success, use **Flash the next board** for the other gateway. The gateway requires a dual-core original ESP32 with Bluetooth and 4 MB flash. The batch counts distinct MACs. After two successes, **Select hub screen** switches to the [separate screen installer](https://mrblahhhh.github.io/flasher/#instructor-hub/screen). Confirm the Waveshare ESP32-C6-Touch-AMOLED-2.16-EN marking yourself. The R53 display has the same chip and flash size. Disconnect the entire harness, leave BAT empty and use the screen's own USB socket alone. Power off before wiring. Check the running release on the hub after reconnecting. USB verification reads back the written files, not the active OTA slot.
+
+```sh
+python3 publish/publish_instructor_hub.py --repo ~/work/track-intercom --notes "Bench use only. Install both gateways and the matching screen."
+python3 publish/check_site.py
+```
+
+The publisher verifies the pair against the source manifest and embedded gateway, then splits the two release images. It retains the original bootloader offsets, partition sectors, and erased 8 KiB OTA selectors at `0x9000`. Update writes slot zero in place, checks it, then resets the selector. Keep power stable. No helmet, update-test page or saved settings are included. The public release carries its source commit and `benchOnly` on both plans. The separate `--bench` switch remains for local scratch output.
+
+The USB workflow test uses Node 22, jsdom and simulated chips. It exercises the installed page, including an interrupted write, wrong hardware and the two-gateway sequence.
+
+```sh
+deps=$(mktemp -d)
+npm install --prefix "$deps" --ignore-scripts jsdom@26
+NODE_PATH="$deps/node_modules" node publish/test_instructor_hub.cjs docs
 ```
 
 **A bench test** from a working tree: `--bench --site /tmp/flasher` (never the live site). No

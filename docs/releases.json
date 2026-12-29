@@ -449,6 +449,165 @@
       }
     },
     {
+      "series": "instructor-hub",
+      "build": 29,
+      "date": "2026-12-29",
+      "bench": false,
+      "notes": "Bench use only. Load both gateways and the Waveshare screen with release 29. Includes student handover, session lock, volume protection and audio fault reporting.",
+      "boards": {
+        "instructor-hub/gateway": {
+          "env": "gateway",
+          "source": "track-intercom",
+          "sourceRepo": null,
+          "sourceCommit": "6193acab54fb0001de44af4c0b11aa47a8f6a5b4",
+          "version": "29",
+          "verified": false,
+          "partitionTable": {
+            "offset": "0x8000",
+            "size": 4096,
+            "md5": "f31b762e6d89c5a09bc6acbc60997ea0"
+          },
+          "partitions": {
+            "otadata": "0x9000",
+            "phy_init": "0xb000",
+            "ota_0": "0x10000",
+            "ota_1": "0x1f0000",
+            "nvs": "0x3d0000"
+          },
+          "update": [
+            {
+              "what": "app",
+              "path": "firmware/instructor-hub/29/gateway/gateway-build29.bin",
+              "offset": "0x10000",
+              "size": 778160,
+              "md5": "5bc97c73221b77401a2799ac9db46d9d",
+              "sha256": "259a590651049033a86412d975594ad9fd3d6776a04bb7f8bab50488154eb8ec"
+            },
+            {
+              "what": "otadata",
+              "path": "firmware/instructor-hub/29/gateway/ota_data_initial.bin",
+              "offset": "0x9000",
+              "size": 8192,
+              "md5": "84d04c9d6cc8ef35bf825d51a5277699",
+              "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f"
+            }
+          ],
+          "fresh": [
+            {
+              "what": "bootloader",
+              "path": "firmware/instructor-hub/29/gateway/bootloader.bin",
+              "offset": "0x1000",
+              "size": 28672,
+              "md5": "c7e31b79c4e8b393d25dd9824cafc938",
+              "sha256": "3f27af0ce2f280420252b91b610bc7e8ebd4e6191a68838f479e24087e069a9c"
+            },
+            {
+              "what": "partitions",
+              "path": "firmware/instructor-hub/29/gateway/partitions.bin",
+              "offset": "0x8000",
+              "size": 4096,
+              "md5": "f31b762e6d89c5a09bc6acbc60997ea0",
+              "sha256": "898c8aa22050acc473c3387a1c46618f97cc95e8a7c138eb6cbf6c6a508addc5"
+            },
+            {
+              "what": "otadata",
+              "path": "firmware/instructor-hub/29/gateway/ota_data_initial.bin",
+              "offset": "0x9000",
+              "size": 8192,
+              "md5": "84d04c9d6cc8ef35bf825d51a5277699",
+              "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f"
+            },
+            {
+              "what": "app",
+              "path": "firmware/instructor-hub/29/gateway/gateway-build29.bin",
+              "offset": "0x10000",
+              "size": 778160,
+              "md5": "5bc97c73221b77401a2799ac9db46d9d",
+              "sha256": "259a590651049033a86412d975594ad9fd3d6776a04bb7f8bab50488154eb8ec"
+            }
+          ],
+          "ota": null,
+          "verifiedNote": "Bench use only. Two-helmet testing and hardware qualification are still pending. Keep all three boards on the same release.",
+          "benchOnly": true
+        },
+        "instructor-hub/screen": {
+          "env": "screen",
+          "source": "track-intercom",
+          "sourceRepo": null,
+          "sourceCommit": "6193acab54fb0001de44af4c0b11aa47a8f6a5b4",
+          "version": "29",
+          "verified": false,
+          "partitionTable": {
+            "offset": "0x8000",
+            "size": 4096,
+            "md5": "d019a1b934b2249bd5140c9bafda8a7b"
+          },
+          "partitions": {
+            "otadata": "0x9000",
+            "phy_init": "0xb000",
+            "ota_0": "0x10000",
+            "ota_1": "0x610000",
+            "nvs": "0xc10000"
+          },
+          "update": [
+            {
+              "what": "app",
+              "path": "firmware/instructor-hub/29/screen/screen-build29.bin",
+              "offset": "0x10000",
+              "size": 3794224,
+              "md5": "7d8c6d689764912829c66da0c8d12c64",
+              "sha256": "51ebe9eaa24a479568b680da932362d151f6d0739912a6376be7fdf66cc0327e"
+            },
+            {
+              "what": "otadata",
+              "path": "firmware/instructor-hub/29/screen/ota_data_initial.bin",
+              "offset": "0x9000",
+              "size": 8192,
+              "md5": "84d04c9d6cc8ef35bf825d51a5277699",
+              "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f"
+            }
+          ],
+          "fresh": [
+            {
+              "what": "bootloader",
+              "path": "firmware/instructor-hub/29/screen/bootloader.bin",
+              "offset": "0x0",
+              "size": 32768,
+              "md5": "b94f08a794d75837b5caea728f66885e",
+              "sha256": "e7b238b8e8b2a8908791d3d34185bf284faea02db31076b33cf0f1bea94ac6b0"
+            },
+            {
+              "what": "partitions",
+              "path": "firmware/instructor-hub/29/screen/partitions.bin",
+              "offset": "0x8000",
+              "size": 4096,
+              "md5": "d019a1b934b2249bd5140c9bafda8a7b",
+              "sha256": "cbd97bd64fc197da2041da63b081717245358ce3f45e77851749f4e5c1277ac4"
+            },
+            {
+              "what": "otadata",
+              "path": "firmware/instructor-hub/29/screen/ota_data_initial.bin",
+              "offset": "0x9000",
+              "size": 8192,
+              "md5": "84d04c9d6cc8ef35bf825d51a5277699",
+              "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f"
+            },
+            {
+              "what": "app",
+              "path": "firmware/instructor-hub/29/screen/screen-build29.bin",
+              "offset": "0x10000",
+              "size": 3794224,
+              "md5": "7d8c6d689764912829c66da0c8d12c64",
+              "sha256": "51ebe9eaa24a479568b680da932362d151f6d0739912a6376be7fdf66cc0327e"
+            }
+          ],
+          "ota": null,
+          "verifiedNote": "Bench use only. Two-helmet testing and hardware qualification are still pending. Keep all three boards on the same release.",
+          "benchOnly": true
+        }
+      }
+    },
+    {
       "series": "methanol",
       "build": 1,
       "date": "2026-12-10",
@@ -853,7 +1012,7 @@
       "build": 33,
       "date": "2026-12-27",
       "bench": false,
-      "notes": "Wired 1.75-inch AMOLED 0.1.16 adds a redder night theme, one decimal for boost in bar or psi, and Display → RPM step (1 by default, or 10). Bridge 394 with dash screen adds an optional red KITT sweep at stationary idle. Use Shift Light 1.14 for Android to enable it and set the round trip and RPM cutoff.",
+      "notes": "Wired 1.75-inch AMOLED 0.1.16 adds a redder night theme, one decimal for boost in bar or psi, and Display \u2192 RPM step (1 by default, or 10). Bridge 394 with dash screen adds an optional red KITT sweep at stationary idle. Use Shift Light 1.14 for Android to enable it and set the round trip and RPM cutoff.",
       "boards": {
         "r53-screen/amoled175": {
           "env": "screen-amoled175",
